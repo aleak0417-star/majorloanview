@@ -29,6 +29,13 @@
     "loanInterestRatesChart": {
       "title": "Aperçu des Taux d'Intérêt des Prêts",
       "description": "Une comparaison visuelle des taux d'intérêt pour différents types de prêts."
+    },
+    "bankLoanRates": {
+      "title": "Offres de Prêts Bancaires",
+      "description": "Comparez les taux d'intérêt pour divers prêts de différentes banques.",
+      "bankName": "Nom de la Banque",
+      "loanType": "Type de Prêt",
+      "interestRate": "Taux d'Intérêt (%)"
     }
   },
   "loanTypes": {

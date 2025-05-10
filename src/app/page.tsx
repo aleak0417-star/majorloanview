@@ -2,13 +2,14 @@
 "use client";
 
 import { useI18n } from '@/hooks/useI18n';
-import { DASHBOARD_METRICS } from '@/constants/appConstants';
+import { DASHBOARD_METRICS, BANKS_DATA } from '@/constants/appConstants'; // Added BANKS_DATA
 import { MetricCard } from '@/components/dashboard/MetricCard';
 import { AISuggestions } from '@/components/dashboard/AISuggestions';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { Activity } from 'lucide-react';
-import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart'; // New import
+import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
+import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable'; // New import
 
 export default function DashboardPage() {
   const { t } = useI18n();
@@ -52,8 +53,11 @@ export default function DashboardPage() {
       </section>
 
       <section>
-        {/* Placeholder for charts or other visualizations - Replaced with new chart */}
          <LoanInterestRatesChart />
+      </section>
+
+      <section>
+        <BankLoanRatesTable banksData={BANKS_DATA} />
       </section>
     </div>
   );

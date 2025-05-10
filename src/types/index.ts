@@ -19,7 +19,7 @@ export interface LoanType {
   nameKey: string;
   icon?: React.ElementType;
   descriptionKey: string;
-  interestRate: number; // Annual percentage
+  interestRate: number; // Annual percentage - general market rate
   minTenure: number; // In months
   maxTenure: number; // In months
   maxAmount: number;
@@ -39,4 +39,17 @@ export interface LoanApplicationFormState {
     idProof: File | null;
     addressProof: File | null;
   };
+}
+
+export interface BankLoanProduct {
+  loanTypeId: string; // Corresponds to LoanType.id
+  interestRate: number; // Bank-specific interest rate
+  // Add other bank-specific details if needed, e.g., specialOffersKey: string
+}
+
+export interface Bank {
+  id: string;
+  name: string; // Bank's actual name, not a translation key unless necessary
+  logoUrl?: string; // Optional URL for bank logo
+  loanProducts: BankLoanProduct[];
 }

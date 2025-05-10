@@ -1,4 +1,4 @@
-import type { Language, NavItem, LoanMetric, LoanType } from '@/types';
+import type { Language, NavItem, LoanMetric, LoanType, Bank } from '@/types';
 import { Home, User, GraduationCap, Car, Landmark, DollarSign, Percent, FileText, GitCompareArrows, HandCoins } from 'lucide-react';
 
 export const APP_NAME_KEY = "appName";
@@ -66,6 +66,47 @@ export const LOAN_TYPES: LoanType[] = [
     maxAmount: 75000 
   },
 ];
+
+export const BANKS_DATA: Bank[] = [
+  {
+    id: 'prime_financial_corp',
+    name: 'Prime Financial Corp.',
+    loanProducts: [
+      { loanTypeId: 'home', interestRate: 6.15 },
+      { loanTypeId: 'personal', interestRate: 9.75 },
+      { loanTypeId: 'vehicle', interestRate: 7.05 },
+    ]
+  },
+  {
+    id: 'heritage_savings_bank',
+    name: 'Heritage Savings Bank',
+    logoUrl: 'https://picsum.photos/seed/heritagebank/40/40', // example logo
+    loanProducts: [
+      { loanTypeId: 'home', interestRate: 6.00 },
+      { loanTypeId: 'education', interestRate: 7.80 },
+      { loanTypeId: 'personal', interestRate: 10.10 },
+    ]
+  },
+  {
+    id: 'apex_credit_union',
+    name: 'Apex Credit Union',
+    loanProducts: [
+      { loanTypeId: 'personal', interestRate: 9.50 },
+      { loanTypeId: 'vehicle', interestRate: 6.90 },
+      { loanTypeId: 'education', interestRate: 7.95 },
+    ]
+  },
+  {
+    id: 'summit_lending_group',
+    name: 'Summit Lending Group',
+    logoUrl: 'https://picsum.photos/seed/summitlending/40/40', // example logo
+    loanProducts: [
+      { loanTypeId: 'home', interestRate: 6.30 },
+      { loanTypeId: 'vehicle', interestRate: 7.25 },
+    ]
+  }
+];
+
 
 export const SAMPLE_LOAN_DATA_FOR_AI = JSON.stringify({
   total_applications: 1000,

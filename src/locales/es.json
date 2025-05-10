@@ -29,6 +29,13 @@
     "loanInterestRatesChart": {
       "title": "Resumen de Tasas de Interés de Préstamos",
       "description": "Una comparación visual de las tasas de interés para diferentes tipos de préstamos."
+    },
+    "bankLoanRates": {
+      "title": "Ofertas de Préstamos Bancarios",
+      "description": "Compare las tasas de interés para varios préstamos de diferentes bancos.",
+      "bankName": "Nombre del Banco",
+      "loanType": "Tipo de Préstamo",
+      "interestRate": "Tasa de Interés (%)"
     }
   },
   "loanTypes": {

@@ -29,6 +29,13 @@
     "loanInterestRatesChart": {
       "title": "Loan Interest Rates Overview",
       "description": "A visual comparison of interest rates for different loan types."
+    },
+    "bankLoanRates": {
+      "title": "Bank Loan Offerings",
+      "description": "Compare interest rates for various loans from different banks.",
+      "bankName": "Bank Name",
+      "loanType": "Loan Type",
+      "interestRate": "Interest Rate (%)"
     }
   },
   "loanTypes": {
