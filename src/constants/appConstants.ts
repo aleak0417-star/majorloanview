@@ -8,6 +8,28 @@ export const SUPPORTED_LANGUAGES: { code: Language; name: string }[] = [
   { code: 'es', name: 'Español' },
   { code: 'fr', name: 'Français' },
   { code: 'de', name: 'Deutsch' },
+  { code: 'hi', name: 'Hindi' },
+  { code: 'bn', name: 'Bengali' },
+  { code: 'te', name: 'Telugu' },
+  { code: 'mr', name: 'Marathi' },
+  { code: 'ta', name: 'Tamil' },
+  { code: 'ur', name: 'Urdu' },
+  { code: 'gu', name: 'Gujarati' },
+  { code: 'kn', name: 'Kannada' },
+  { code: 'or', name: 'Odia' },
+  { code: 'ml', name: 'Malayalam' },
+  { code: 'pa', name: 'Punjabi' },
+  { code: 'as', name: 'Assamese' },
+  { code: 'sa', name: 'Sanskrit' },
+  { code: 'kok', name: 'Konkani' },
+  { code: 'ne', name: 'Nepali' },
+  { code: 'sd', name: 'Sindhi' },
+  { code: 'mai', name: 'Maithili' },
+  { code: 'doi', name: 'Dogri' },
+  { code: 'ks', name: 'Kashmiri' },
+  { code: 'mni', name: 'Manipuri' },
+  { code: 'brx', name: 'Bodo' },
+  { code: 'sat', name: 'Santali' },
 ];
 
 export const DEFAULT_LANGUAGE: Language = 'en';
@@ -147,5 +169,3 @@ export const SAMPLE_LOAN_DATA_FOR_AI = JSON.stringify({
     },
   },
 });
-
-

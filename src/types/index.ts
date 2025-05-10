@@ -1,4 +1,30 @@
-export type Language = 'en' | 'es' | 'fr' | 'de';
+export type Language =
+  | 'en'
+  | 'es'
+  | 'fr'
+  | 'de'
+  | 'hi'
+  | 'bn'
+  | 'te'
+  | 'mr'
+  | 'ta'
+  | 'ur'
+  | 'gu'
+  | 'kn'
+  | 'or'
+  | 'ml'
+  | 'pa'
+  | 'as'
+  | 'sa'
+  | 'kok'
+  | 'ne'
+  | 'sd'
+  | 'mai'
+  | 'doi'
+  | 'ks'
+  | 'mni'
+  | 'brx'
+  | 'sat';
 
 export interface NavItem {
   href: string;
@@ -53,4 +79,3 @@ export interface Bank {
   logoUrl?: string; // Optional URL for bank logo
   loanProducts: BankLoanProduct[];
 }
-

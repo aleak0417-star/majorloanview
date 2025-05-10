@@ -1,0 +1,147 @@
+{
+  "appName": "LoanView",
+  "nav": {
+    "dashboard": "Dashboard",
+    "applyLoan": "Apply for Loan",
+    "compareLoans": "Compare Loans",
+    "interestRates": "Interest Rates",
+    "downloadReport": "Download Report"
+  },
+  "dashboard": {
+    "title": "Loan Dashboard",
+    "totalLoans": "Total Loans",
+    "avgLoanSize": "Average Loan Size (INR)",
+    "approvalRate": "Approval Rate",
+    "aiSuggestions": {
+      "title": "AI-Powered Localization Insights",
+      "description": "Enter a target demographic to get culturally relevant visualization and interpretation suggestions for the loan data.",
+      "demographicLabel": "Target Demographic",
+      "demographicPlaceholder": "e.g., Young Professionals in Urban Area",
+      "getSuggestions": "Get Suggestions",
+      "visualizationSuggestion": "Visualization Suggestion",
+      "interpretationSuggestion": "Interpretation Suggestion",
+      "noSuggestions": "Enter a demographic and click 'Get Suggestions' to see AI insights.",
+      "loadingSuggestions": "Loading suggestions...",
+      "errorSuggestions": "Could not fetch suggestions. Please try again."
+    },
+    "recentActivity": "Recent Activity",
+    "noRecentActivity": "No recent activity to display.",
+    "loanInterestRatesChart": {
+      "title": "Loan Interest Rates Overview",
+      "description": "A visual comparison of interest rates for different loan types."
+    },
+    "bankLoanRates": {
+      "title": "Bank Loan Offerings",
+      "description": "Compare interest rates for various loans from different banks.",
+      "bankName": "Bank Name",
+      "loanType": "Loan Type",
+      "interestRate": "Interest Rate (%)"
+    }
+  },
+  "loanTypes": {
+    "home": {
+      "name": "Home Loan",
+      "description": "Finance your dream home with competitive rates."
+    },
+    "personal": {
+      "name": "Personal Loan",
+      "description": "Flexible loans for your personal needs."
+    },
+    "education": {
+      "name": "Education Loan",
+      "description": "Invest in your future with our education financing."
+    },
+    "vehicle": {
+      "name": "Vehicle Loan",
+      "description": "Get on the road with our attractive vehicle loans."
+    }
+  },
+  "loanApplication": {
+    "title": "Loan Application",
+    "steps": {
+      "personalDetails": "Personal Details",
+      "incomeDetails": "Income Details",
+      "documentUpload": "Document Upload",
+      "reviewSubmit": "Review & Submit"
+    },
+    "next": "Next",
+    "previous": "Previous",
+    "submit": "Submit Application",
+    "selectLoanType": "Select Loan Type",
+    "personalDetailsForm": {
+      "fullName": "Full Name",
+      "fullNamePlaceholder": "Enter your full name",
+      "email": "Email Address",
+      "emailPlaceholder": "Enter your email",
+      "phone": "Phone Number",
+      "phonePlaceholder": "Enter your phone number"
+    },
+    "incomeDetailsForm": {
+      "monthlyIncome": "Monthly Income (INR)",
+      "monthlyIncomePlaceholder": "Enter your monthly income",
+      "employmentStatus": "Employment Status",
+      "employmentStatusPlaceholder": "Select employment status",
+      "employed": "Employed",
+      "selfEmployed": "Self-Employed",
+      "unemployed": "Unemployed"
+    },
+    "documentUploadForm": {
+      "idProof": "ID Proof",
+      "addressProof": "Address Proof",
+      "uploadHint": "Click or drag file to this area to upload"
+    },
+    "reviewSubmitForm": {
+      "reviewDetails": "Please review your application details before submitting.",
+      "submitting": "Submitting..."
+    },
+    "applicationSubmitted": "Application Submitted!",
+    "applicationSubmittedDesc": "Your loan application has been successfully submitted. We will contact you shortly."
+  },
+  "compareLoans": {
+    "title": "Compare Loan Options",
+    "loanTypeComparison": "Loan Type Comparison",
+    "loanType": "Loan Type",
+    "interestRate": "Interest Rate",
+    "maxTenure": "Max Tenure (Months)",
+    "maxAmount": "Max Amount (INR)",
+    "calculateEMI": "Calculate EMI",
+    "selectForEMI": "Select for EMI Calc",
+    "loanAmount": "Loan Amount",
+    "loanTenure": "Loan Tenure (Months)",
+    "monthlyEMI": "Monthly EMI: {{emi}}",
+    "enterAllDetails": "Please enter Loan Amount, Tenure, and select/enter an Interest Rate.",
+    "clickToCalculateEMI": "Click 'Calculate EMI' to see the monthly payment.",
+    "usingSelectedRate": "Using selected loan type rate: {{rate}}%",
+    "selectOrEnterRate": "Select a loan type from the table above or enter an interest rate manually.",
+    "calculateEMIButton": "Calculate EMI"
+  },
+  "interestRatesPage": {
+    "title": "Current Interest Rates",
+    "loanCategory": "Loan Category",
+    "rate": "Interest Rate (p.a.)",
+    "updatedOn": "Rates updated on {{date}}"
+  },
+  "reportPage": {
+    "title": "Download Dashboard Report",
+    "generateTitle": "Generate PDF Summary",
+    "description": "Click the button below to generate and download a PDF summary of the current loan dashboard data.",
+    "infoText": "The PDF will include key metrics, loan type interest rates, and bank-specific loan offerings.",
+    "downloadButton": "Generate and Download PDF",
+    "imageAlt": "Stylized representation of a financial report",
+    "imageCaption": "Your comprehensive loan data, summarized."
+  },
+  "footer": {
+    "copyRight": "© {{year}} LoanView. All rights reserved."
+  },
+  "formValidation": {
+    "required": "This field is required.",
+    "invalidEmail": "Invalid email address."
+  },
+  "pdf": {
+    "summary": "Summary",
+    "dashboardMetrics": "Dashboard Metrics"
+  },
+  "currency": {
+    "inr": "INR"
+  }
+}
