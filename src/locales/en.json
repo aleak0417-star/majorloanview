@@ -1,3 +1,4 @@
+
 {
   "appName": "LoanView",
   "nav": {
@@ -24,7 +25,11 @@
       "errorSuggestions": "Could not fetch suggestions. Please try again."
     },
     "recentActivity": "Recent Activity",
-    "noRecentActivity": "No recent activity to display."
+    "noRecentActivity": "No recent activity to display.",
+    "loanInterestRatesChart": {
+      "title": "Loan Interest Rates Overview",
+      "description": "A visual comparison of interest rates for different loan types."
+    }
   },
   "loanTypes": {
     "home": {

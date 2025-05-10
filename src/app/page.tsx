@@ -8,6 +8,7 @@ import { AISuggestions } from '@/components/dashboard/AISuggestions';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { Activity } from 'lucide-react';
+import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart'; // New import
 
 export default function DashboardPage() {
   const { t } = useI18n();
@@ -51,22 +52,8 @@ export default function DashboardPage() {
       </section>
 
       <section>
-        {/* Placeholder for charts or other visualizations */}
-         <Card className="shadow-lg">
-          <CardHeader>
-            <CardTitle>Loan Trends</CardTitle>
-          </CardHeader>
-          <CardContent className="flex items-center justify-center">
-             <Image 
-                src="https://picsum.photos/seed/trends/600/300" 
-                alt="Loan trends graph placeholder"
-                width={600}
-                height={300}
-                className="rounded-md"
-                data-ai-hint="finance chart"
-              />
-          </CardContent>
-        </Card>
+        {/* Placeholder for charts or other visualizations - Replaced with new chart */}
+         <LoanInterestRatesChart />
       </section>
     </div>
   );

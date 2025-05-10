@@ -1,3 +1,4 @@
+
 {
   "appName": "LoanView",
   "nav": {
@@ -24,7 +25,11 @@
       "errorSuggestions": "No se pudieron obtener las sugerencias. Inténtalo de nuevo."
     },
     "recentActivity": "Actividad Reciente",
-    "noRecentActivity": "No hay actividad reciente para mostrar."
+    "noRecentActivity": "No hay actividad reciente para mostrar.",
+    "loanInterestRatesChart": {
+      "title": "Resumen de Tasas de Interés de Préstamos",
+      "description": "Una comparación visual de las tasas de interés para diferentes tipos de préstamos."
+    }
   },
   "loanTypes": {
     "home": {
