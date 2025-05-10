@@ -1,0 +1,148 @@
+
+{
+  "appName": "LoanView",
+  "nav": {
+    "dashboard": "Dashboard",
+    "applyLoan": "Kredit Beantragen",
+    "compareLoans": "Kredite Vergleichen",
+    "interestRates": "Zinssätze",
+    "downloadReport": "Bericht Herunterladen"
+  },
+  "dashboard": {
+    "title": "Kredit-Dashboard",
+    "totalLoans": "Gesamtkredite",
+    "avgLoanSize": "Ø Kreditgröße (INR)",
+    "approvalRate": "Genehmigungsrate",
+    "aiSuggestions": {
+      "title": "KI-gestützte Lokalisierungseinblicke",
+      "description": "Geben Sie eine Zielgruppe ein, um kulturell relevante Visualisierungs- und Interpretationsvorschläge für die Kreditdaten zu erhalten.",
+      "demographicLabel": "Zielgruppe",
+      "demographicPlaceholder": "z.B. Junge Berufstätige im städtischen Raum",
+      "getSuggestions": "Vorschläge Erhalten",
+      "visualizationSuggestion": "Visualisierungsvorschlag",
+      "interpretationSuggestion": "Interpretationsvorschlag",
+      "noSuggestions": "Geben Sie eine Zielgruppe ein und klicken Sie auf 'Vorschläge Erhalten', um KI-Einblicke zu sehen.",
+      "loadingSuggestions": "Vorschläge werden geladen...",
+      "errorSuggestions": "Vorschläge konnten nicht abgerufen werden. Bitte versuchen Sie es erneut."
+    },
+    "recentActivity": "Letzte Aktivität",
+    "noRecentActivity": "Keine aktuellen Aktivitäten zum Anzeigen.",
+    "loanInterestRatesChart": {
+      "title": "Übersicht Kreditzinsen",
+      "description": "Ein visueller Vergleich der Zinssätze für verschiedene Kreditarten."
+    },
+    "bankLoanRates": {
+      "title": "Bankkreditangebote",
+      "description": "Vergleichen Sie die Zinssätze für verschiedene Kredite von verschiedenen Banken.",
+      "bankName": "Name der Bank",
+      "loanType": "Kreditart",
+      "interestRate": "Zinssatz (%)"
+    }
+  },
+  "loanTypes": {
+    "home": {
+      "name": "Immobilienkredit",
+      "description": "Finanzieren Sie Ihr Traumhaus zu wettbewerbsfähigen Konditionen."
+    },
+    "personal": {
+      "name": "Privatkredit",
+      "description": "Flexible Kredite für Ihre persönlichen Bedürfnisse."
+    },
+    "education": {
+      "name": "Bildungskredit",
+      "description": "Investieren Sie in Ihre Zukunft mit unserer Bildungsfinanzierung."
+    },
+    "vehicle": {
+      "name": "Fahrzeugkredit",
+      "description": "Starten Sie durch mit unseren attraktiven Fahrzeugkrediten."
+    }
+  },
+  "loanApplication": {
+    "title": "Kreditantrag",
+    "steps": {
+      "personalDetails": "Persönliche Angaben",
+      "incomeDetails": "Einkommensnachweise",
+      "documentUpload": "Dokumentenupload",
+      "reviewSubmit": "Überprüfen & Absenden"
+    },
+    "next": "Weiter",
+    "previous": "Zurück",
+    "submit": "Antrag Absenden",
+    "selectLoanType": "Kreditart Auswählen",
+    "personalDetailsForm": {
+      "fullName": "Vollständiger Name",
+      "fullNamePlaceholder": "Geben Sie Ihren vollständigen Namen ein",
+      "email": "E-Mail-Adresse",
+      "emailPlaceholder": "Geben Sie Ihre E-Mail-Adresse ein",
+      "phone": "Telefonnummer",
+      "phonePlaceholder": "Geben Sie Ihre Telefonnummer ein"
+    },
+    "incomeDetailsForm": {
+      "monthlyIncome": "Monatliches Einkommen (INR)",
+      "monthlyIncomePlaceholder": "Geben Sie Ihr monatliches Einkommen ein",
+      "employmentStatus": "Beschäftigungsstatus",
+      "employmentStatusPlaceholder": "Wählen Sie den Beschäftigungsstatus",
+      "employed": "Angestellt",
+      "selfEmployed": "Selbstständig",
+      "unemployed": "Arbeitslos"
+    },
+    "documentUploadForm": {
+      "idProof": "Identitätsnachweis",
+      "addressProof": "Adressnachweis",
+      "uploadHint": "Klicken oder ziehen Sie eine Datei in diesen Bereich, um sie hochzuladen"
+    },
+    "reviewSubmitForm": {
+      "reviewDetails": "Bitte überprüfen Sie Ihre Antragsdetails vor dem Absenden.",
+      "submitting": "Wird gesendet..."
+    },
+    "applicationSubmitted": "Antrag Gesendet!",
+    "applicationSubmittedDesc": "Ihr Kreditantrag wurde erfolgreich übermittelt. Wir werden Sie in Kürze kontaktieren."
+  },
+  "compareLoans": {
+    "title": "Kreditoptionen Vergleichen",
+    "loanTypeComparison": "Vergleich der Kreditarten",
+    "loanType": "Kreditart",
+    "interestRate": "Zinssatz",
+    "maxTenure": "Max. Laufzeit (Monate)",
+    "maxAmount": "Max. Betrag (INR)",
+    "calculateEMI": "EMI Berechnen",
+    "selectForEMI": "Für EMI-Berechnung Auswählen",
+    "loanAmount": "Kreditbetrag",
+    "loanTenure": "Kreditlaufzeit (Monate)",
+    "monthlyEMI": "Monatliche EMI: {{emi}}",
+    "enterAllDetails": "Bitte geben Sie Kreditbetrag, Laufzeit ein und wählen/geben Sie einen Zinssatz ein.",
+    "clickToCalculateEMI": "Klicken Sie auf 'EMI Berechnen', um die monatliche Zahlung anzuzeigen.",
+    "usingSelectedRate": "Verwendung des ausgewählten Kreditzinssatzes: {{rate}}%",
+    "selectOrEnterRate": "Wählen Sie eine Kreditart aus der obigen Tabelle oder geben Sie einen Zinssatz manuell ein.",
+    "calculateEMIButton": "EMI Berechnen"
+  },
+  "interestRatesPage": {
+    "title": "Aktuelle Zinssätze",
+    "loanCategory": "Kreditkategorie",
+    "rate": "Zinssatz (p.a.)",
+    "updatedOn": "Zinsen aktualisiert am {{date}}"
+  },
+  "reportPage": {
+    "title": "Dashboard-Bericht Herunterladen",
+    "generateTitle": "PDF-Zusammenfassung Erstellen",
+    "description": "Klicken Sie auf die Schaltfläche unten, um eine PDF-Zusammenfassung der aktuellen Dashboard-Daten zu erstellen und herunterzuladen.",
+    "infoText": "Das PDF enthält Kennzahlen, Zinssätze nach Kreditart und bankenspezifische Kreditangebote.",
+    "downloadButton": "PDF Erstellen und Herunterladen",
+    "imageAlt": "Stilisierte Darstellung eines Finanzberichts",
+    "imageCaption": "Ihre umfassenden Kreditdaten, zusammengefasst."
+  },
+  "footer": {
+    "copyRight": "© {{year}} LoanView. Alle Rechte vorbehalten."
+  },
+  "formValidation": {
+    "required": "Dieses Feld ist erforderlich.",
+    "invalidEmail": "Ungültige E-Mail-Adresse."
+  },
+  "pdf": {
+    "summary": "Zusammenfassung",
+    "dashboardMetrics": "Dashboard-Metriken"
+  },
+  "currency": {
+    "inr": "INR"
+  }
+}

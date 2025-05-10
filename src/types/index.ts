@@ -1,4 +1,4 @@
-export type Language = 'en' | 'es' | 'fr';
+export type Language = 'en' | 'es' | 'fr' | 'de';
 
 export interface NavItem {
   href: string;
@@ -53,3 +53,4 @@ export interface Bank {
   logoUrl?: string; // Optional URL for bank logo
   loanProducts: BankLoanProduct[];
 }
+
