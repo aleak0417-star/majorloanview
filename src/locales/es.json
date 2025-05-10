@@ -1,0 +1,113 @@
+{
+  "appName": "LoanView",
+  "nav": {
+    "dashboard": "Tablero",
+    "applyLoan": "Solicitar Préstamo",
+    "compareLoans": "Comparar Préstamos",
+    "interestRates": "Tasas de Interés"
+  },
+  "dashboard": {
+    "title": "Tablero de Préstamos",
+    "totalLoans": "Préstamos Totales",
+    "avgLoanSize": "Tamaño Promedio Préstamo",
+    "approvalRate": "Tasa de Aprobación",
+    "aiSuggestions": {
+      "title": "Perspectivas de Localización con IA",
+      "description": "Ingrese un grupo demográfico objetivo para obtener visualizaciones culturalmente relevantes y sugerencias de interpretación para los datos del préstamo.",
+      "demographicLabel": "Grupo Demográfico Objetivo",
+      "demographicPlaceholder": "Ej: Jóvenes Profesionales en Área Urbana",
+      "getSuggestions": "Obtener Sugerencias",
+      "visualizationSuggestion": "Sugerencia de Visualización",
+      "interpretationSuggestion": "Sugerencia de Interpretación",
+      "noSuggestions": "Ingrese un grupo demográfico y haga clic en 'Obtener Sugerencias' para ver las perspectivas de IA.",
+      "loadingSuggestions": "Cargando sugerencias...",
+      "errorSuggestions": "No se pudieron obtener las sugerencias. Inténtalo de nuevo."
+    },
+    "recentActivity": "Actividad Reciente",
+    "noRecentActivity": "No hay actividad reciente para mostrar."
+  },
+  "loanTypes": {
+    "home": {
+      "name": "Préstamo Hipotecario",
+      "description": "Financie la casa de sus sueños con tasas competitivas."
+    },
+    "personal": {
+      "name": "Préstamo Personal",
+      "description": "Préstamos flexibles para sus necesidades personales."
+    },
+    "education": {
+      "name": "Préstamo Educativo",
+      "description": "Invierta en su futuro con nuestra financiación educativa."
+    },
+    "vehicle": {
+      "name": "Préstamo de Vehículo",
+      "description": "Póngase en marcha con nuestros atractivos préstamos para vehículos."
+    }
+  },
+  "loanApplication": {
+    "title": "Solicitud de Préstamo",
+    "steps": {
+      "personalDetails": "Detalles Personales",
+      "incomeDetails": "Detalles de Ingresos",
+      "documentUpload": "Carga de Documentos",
+      "reviewSubmit": "Revisar y Enviar"
+    },
+    "next": "Siguiente",
+    "previous": "Anterior",
+    "submit": "Enviar Solicitud",
+    "selectLoanType": "Seleccionar Tipo de Préstamo",
+    "personalDetailsForm": {
+      "fullName": "Nombre Completo",
+      "fullNamePlaceholder": "Ingrese su nombre completo",
+      "email": "Correo Electrónico",
+      "emailPlaceholder": "Ingrese su correo electrónico",
+      "phone": "Número de Teléfono",
+      "phonePlaceholder": "Ingrese su número de teléfono"
+    },
+    "incomeDetailsForm": {
+      "monthlyIncome": "Ingreso Mensual",
+      "monthlyIncomePlaceholder": "Ingrese su ingreso mensual",
+      "employmentStatus": "Estado Laboral",
+      "employmentStatusPlaceholder": "Seleccione estado laboral",
+      "employed": "Empleado",
+      "selfEmployed": "Autónomo",
+      "unemployed": "Desempleado"
+    },
+    "documentUploadForm": {
+      "idProof": "Prueba de Identidad",
+      "addressProof": "Prueba de Domicilio",
+      "uploadHint": "Haga clic o arrastre el archivo a esta área para cargar"
+    },
+    "reviewSubmitForm": {
+      "reviewDetails": "Revise los detalles de su solicitud antes de enviar.",
+      "submitting": "Enviando..."
+    },
+    "applicationSubmitted": "¡Solicitud Enviada!",
+    "applicationSubmittedDesc": "Su solicitud de préstamo ha sido enviada con éxito. Nos pondremos en contacto con usted en breve."
+  },
+  "compareLoans": {
+    "title": "Comparar Opciones de Préstamo",
+    "loanType": "Tipo de Préstamo",
+    "interestRate": "Tasa de Interés",
+    "maxTenure": "Plazo Máximo (Meses)",
+    "maxAmount": "Monto Máximo",
+    "calculateEMI": "Calcular EMI",
+    "loanAmount": "Monto del Préstamo",
+    "loanTenure": "Plazo del Préstamo (Meses)",
+    "monthlyEMI": "EMI Mensual: {{emi}}",
+    "enterAmountAndTenure": "Ingrese monto y plazo para calcular EMI."
+  },
+  "interestRatesPage": {
+    "title": "Tasas de Interés Actuales",
+    "loanCategory": "Categoría de Préstamo",
+    "rate": "Tasa de Interés (anual)",
+    "updatedOn": "Tasas actualizadas el {{date}}"
+  },
+  "footer": {
+    "copyRight": "© {{year}} LoanView. Todos los derechos reservados."
+  },
+  "formValidation": {
+    "required": "Este campo es obligatorio.",
+    "invalidEmail": "Dirección de correo electrónico no válida."
+  }
+}
