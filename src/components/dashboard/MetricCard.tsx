@@ -14,7 +14,7 @@ export function MetricCard({ metric }: MetricCardProps) {
   const { labelKey, value, icon: Icon, currency, percentage } = metric;
 
   const displayValue = typeof value === 'number' 
-    ? formatNumber(value, currency ? { style: 'currency', currency: currency.replace('$', 'USD') } : {})
+    ? formatNumber(value, currency ? { style: 'currency', currency: currency } : {})
     : value;
 
   return (
@@ -33,3 +33,4 @@ export function MetricCard({ metric }: MetricCardProps) {
     </Card>
   );
 }
+

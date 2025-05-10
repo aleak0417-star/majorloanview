@@ -20,7 +20,7 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const DASHBOARD_METRICS: LoanMetric[] = [
   { labelKey: 'dashboard.totalLoans', value: 1250, icon: Landmark },
-  { labelKey: 'dashboard.avgLoanSize', value: 15000, icon: DollarSign, currency: '$' },
+  { labelKey: 'dashboard.avgLoanSize', value: 500000, icon: DollarSign, currency: 'INR' }, // Updated to INR
   { labelKey: 'dashboard.approvalRate', value: 75, icon: Percent, percentage: true },
 ];
 
@@ -80,7 +80,7 @@ export const BANKS_DATA: Bank[] = [
   {
     id: 'heritage_savings_bank',
     name: 'Heritage Savings Bank',
-    logoUrl: 'https://picsum.photos/seed/heritagebank/40/40', // example logo
+    logoUrl: 'https://picsum.photos/seed/heritagebank/40/40', 
     loanProducts: [
       { loanTypeId: 'home', interestRate: 6.00 },
       { loanTypeId: 'education', interestRate: 7.80 },
@@ -99,10 +99,21 @@ export const BANKS_DATA: Bank[] = [
   {
     id: 'summit_lending_group',
     name: 'Summit Lending Group',
-    logoUrl: 'https://picsum.photos/seed/summitlending/40/40', // example logo
+    logoUrl: 'https://picsum.photos/seed/summitlending/40/40',
     loanProducts: [
       { loanTypeId: 'home', interestRate: 6.30 },
       { loanTypeId: 'vehicle', interestRate: 7.25 },
+    ]
+  },
+  {
+    id: 'national_bank_india',
+    name: 'National Bank of India', // Example Indian bank
+    logoUrl: 'https://picsum.photos/seed/indianbank/40/40',
+    loanProducts: [
+      { loanTypeId: 'home', interestRate: 8.75 },
+      { loanTypeId: 'personal', interestRate: 11.50 },
+      { loanTypeId: 'vehicle', interestRate: 9.85 },
+      { loanTypeId: 'education', interestRate: 10.20 },
     ]
   }
 ];
@@ -112,7 +123,7 @@ export const SAMPLE_LOAN_DATA_FOR_AI = JSON.stringify({
   total_applications: 1000,
   approved_applications: 750,
   rejected_applications: 250,
-  average_loan_amount: 25000,
+  average_loan_amount: 25000, // This sample data is still in a generic currency unit for AI. Dashboard metrics will use INR.
   loan_purposes: {
     home_improvement: 300,
     debt_consolidation: 250,
@@ -134,3 +145,4 @@ export const SAMPLE_LOAN_DATA_FOR_AI = JSON.stringify({
     },
   },
 });
+
