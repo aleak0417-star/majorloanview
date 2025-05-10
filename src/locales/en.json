@@ -5,7 +5,8 @@
     "dashboard": "Dashboard",
     "applyLoan": "Apply for Loan",
     "compareLoans": "Compare Loans",
-    "interestRates": "Interest Rates"
+    "interestRates": "Interest Rates",
+    "downloadReport": "Download Report"
   },
   "dashboard": {
     "title": "Loan Dashboard",
@@ -115,6 +116,15 @@
     "rate": "Interest Rate (p.a.)",
     "updatedOn": "Rates updated on {{date}}"
   },
+  "reportPage": {
+    "title": "Download Dashboard Report",
+    "generateTitle": "Generate PDF Summary",
+    "description": "Click the button below to generate and download a PDF summary of the current loan dashboard data.",
+    "infoText": "The PDF will include key metrics, loan type interest rates, and bank-specific loan offerings.",
+    "downloadButton": "Generate and Download PDF",
+    "imageAlt": "Stylized representation of a financial report",
+    "imageCaption": "Your comprehensive loan data, summarized."
+  },
   "footer": {
     "copyRight": "© {{year}} LoanView. All rights reserved."
   },
@@ -124,7 +134,6 @@
   },
   "pdf": {
     "summary": "Summary",
-    "dashboardMetrics": "Dashboard Metrics",
-    "downloadSummary": "Download PDF Summary"
+    "dashboardMetrics": "Dashboard Metrics"
   }
 }

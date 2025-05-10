@@ -5,7 +5,8 @@
     "dashboard": "Tableau de Bord",
     "applyLoan": "Demander un Prêt",
     "compareLoans": "Comparer les Prêts",
-    "interestRates": "Taux d'Intérêt"
+    "interestRates": "Taux d'Intérêt",
+    "downloadReport": "Télécharger le Rapport"
   },
   "dashboard": {
     "title": "Tableau de Bord des Prêts",
@@ -115,6 +116,15 @@
     "rate": "Taux d'Intérêt (annuel)",
     "updatedOn": "Taux mis à jour le {{date}}"
   },
+  "reportPage": {
+    "title": "Télécharger le Rapport du Tableau de Bord",
+    "generateTitle": "Générer un Résumé PDF",
+    "description": "Cliquez sur le bouton ci-dessous pour générer et télécharger un résumé PDF des données actuelles du tableau de bord des prêts.",
+    "infoText": "Le PDF comprendra les indicateurs clés, les taux d'intérêt par type de prêt et les offres de prêts spécifiques aux banques.",
+    "downloadButton": "Générer et Télécharger le PDF",
+    "imageAlt": "Représentation stylisée d'un rapport financier",
+    "imageCaption": "Vos données de prêt complètes, résumées."
+  },
   "footer": {
     "copyRight": "© {{year}} LoanView. Tous droits réservés."
   },
@@ -124,7 +134,6 @@
   },
   "pdf": {
     "summary": "Résumé",
-    "dashboardMetrics": "Statistiques du Tableau de Bord",
-    "downloadSummary": "Télécharger le Résumé PDF"
+    "dashboardMetrics": "Statistiques du Tableau de Bord"
   }
 }

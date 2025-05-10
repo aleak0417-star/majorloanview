@@ -7,19 +7,13 @@ import { MetricCard } from '@/components/dashboard/MetricCard';
 import { AISuggestions } from '@/components/dashboard/AISuggestions';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
-import { Activity, Download } from 'lucide-react';
+import { Activity } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
-import { Button } from '@/components/ui/button';
-import { generateDashboardPdf } from '@/lib/pdfUtils';
 
 export default function DashboardPage() {
   const i18n = useI18n();
   const { t } = i18n;
-
-  const handleDownloadPdf = () => {
-    generateDashboardPdf(i18n, DASHBOARD_METRICS, LOAN_TYPES, BANKS_DATA);
-  };
 
   return (
     <div className="space-y-8">
@@ -27,10 +21,6 @@ export default function DashboardPage() {
         <h1 className="text-3xl font-bold tracking-tight text-foreground">
           {t('dashboard.title')}
         </h1>
-        <Button onClick={handleDownloadPdf} variant="outline" className="shadow-md hover:shadow-lg transition-shadow">
-          <Download className="mr-2 h-4 w-4" />
-          {t('pdf.downloadSummary')}
-        </Button>
       </div>
 
       <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">

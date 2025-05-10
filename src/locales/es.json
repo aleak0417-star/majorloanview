@@ -5,7 +5,8 @@
     "dashboard": "Tablero",
     "applyLoan": "Solicitar Préstamo",
     "compareLoans": "Comparar Préstamos",
-    "interestRates": "Tasas de Interés"
+    "interestRates": "Tasas de Interés",
+    "downloadReport": "Descargar Informe"
   },
   "dashboard": {
     "title": "Tablero de Préstamos",
@@ -115,6 +116,15 @@
     "rate": "Tasa de Interés (anual)",
     "updatedOn": "Tasas actualizadas el {{date}}"
   },
+  "reportPage": {
+    "title": "Descargar Informe del Tablero",
+    "generateTitle": "Generar Resumen PDF",
+    "description": "Haga clic en el botón de abajo para generar y descargar un resumen en PDF de los datos actuales del tablero de préstamos.",
+    "infoText": "El PDF incluirá métricas clave, tasas de interés por tipo de préstamo y ofertas de préstamos específicas de cada banco.",
+    "downloadButton": "Generar y Descargar PDF",
+    "imageAlt": "Representación estilizada de un informe financiero",
+    "imageCaption": "Sus datos de préstamo completos, resumidos."
+  },
   "footer": {
     "copyRight": "© {{year}} LoanView. Todos los derechos reservados."
   },
@@ -124,7 +134,6 @@
   },
   "pdf": {
     "summary": "Resumen",
-    "dashboardMetrics": "Métricas del Tablero",
-    "downloadSummary": "Descargar Resumen PDF"
+    "dashboardMetrics": "Métricas del Tablero"
   }
 }
