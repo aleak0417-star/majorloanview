@@ -26,6 +26,7 @@ const stepsConfig = [
 const getValidationSchema = (stepIndex: number, t: Function) => {
   const requiredMsg = t('formValidation.required');
   const emailMsg = t('formValidation.invalidEmail');
+  const positiveNumberMsg = t('formValidation.positiveNumber');
 
   const loanTypeSchema = z.object({ loanType: z.string().min(1, requiredMsg) });
   const personalDetailsSchema = z.object({
@@ -37,13 +38,13 @@ const getValidationSchema = (stepIndex: number, t: Function) => {
   });
   const incomeDetailsSchema = z.object({
     incomeDetails: z.object({
-      monthlyIncome: z.number().min(1, requiredMsg),
+      monthlyIncome: z.number({invalid_type_error: requiredMsg}).positive(positiveNumberMsg).min(1, requiredMsg),
       employmentStatus: z.string().min(1, requiredMsg),
     }),
   });
   const documentUploadSchema = z.object({
     documents: z.object({
-      idProof: z.any().refine(file => file instanceof File, requiredMsg).optional().nullable(), // Making optional for now as client-side file validation is tricky
+      idProof: z.any().refine(file => file instanceof File, requiredMsg).optional().nullable(), 
       addressProof: z.any().refine(file => file instanceof File, requiredMsg).optional().nullable(),
     }),
   });
@@ -58,7 +59,7 @@ const getValidationSchema = (stepIndex: number, t: Function) => {
 };
 
 export default function ApplyLoanPage() {
-  const { t } = useI18n();
+  const { t, formatNumber } = useI18n();
   const { toast } = useToast();
   const [currentStep, setCurrentStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -71,11 +72,11 @@ export default function ApplyLoanPage() {
   
   const methods = useForm<LoanApplicationFormState & { loanType: string }>({
     resolver: zodResolver(currentValidationSchema),
-    mode: 'onChange', // Validate on change for better UX
+    mode: 'onChange', 
     defaultValues: {
       loanType: '',
       personalDetails: { fullName: '', email: '', phone: '' },
-      incomeDetails: { monthlyIncome: 0, employmentStatus: '' },
+      incomeDetails: { monthlyIncome: 50000, employmentStatus: '' }, // Default income in INR
       documents: { idProof: null, addressProof: null },
     },
   });
@@ -83,16 +84,18 @@ export default function ApplyLoanPage() {
   const { handleSubmit, trigger, getValues } = methods;
 
   const handleNext = async () => {
-    // Validate current step fields before proceeding
-    const fieldsToValidate = Object.keys(getValidationSchema(currentStep, t).shape);
-
-    // HACK: zodResolver doesn't easily support partial validation of nested objects by key.
-    // This is a simplified approach. For robust partial validation, a custom resolver or more granular schemas might be needed.
+    const fieldsToValidateMapping: Record<number, any> = {
+      0: "loanType",
+      1: ["personalDetails.fullName", "personalDetails.email", "personalDetails.phone"],
+      2: ["incomeDetails.monthlyIncome", "incomeDetails.employmentStatus"],
+      3: [], // Document upload, currently not strictly validated before next
+    };
+    
+    const fieldsToValidate = fieldsToValidateMapping[currentStep];
     let isValid = true;
-    if (currentStep === 0) isValid = await trigger("loanType");
-    if (currentStep === 1) isValid = await trigger(["personalDetails.fullName", "personalDetails.email", "personalDetails.phone"]);
-    if (currentStep === 2) isValid = await trigger(["incomeDetails.monthlyIncome", "incomeDetails.employmentStatus"]);
-    // Skip validation for document upload for now, or implement custom logic
+    if (fieldsToValidate && fieldsToValidate.length > 0) {
+        isValid = await trigger(fieldsToValidate);
+    }
     
     if (isValid && currentStep < totalSteps - 1) {
       setCurrentStep((prev) => prev + 1);
@@ -115,7 +118,7 @@ export default function ApplyLoanPage() {
     toast({
       title: t('loanApplication.applicationSubmitted'),
       description: t('loanApplication.applicationSubmittedDesc'),
-      variant: "default", // Default variant uses accent color for positive feedback
+      variant: "default",
       className: "bg-accent text-accent-foreground border-accent-foreground"
     });
   };
@@ -155,7 +158,7 @@ export default function ApplyLoanPage() {
         <FormProvider {...methods}>
           <form onSubmit={handleSubmit(onSubmit)}>
             <CardContent className="space-y-6 min-h-[250px]">
-              <CurrentStepComponent control={methods.control} formData={getValues()} />
+              <CurrentStepComponent control={methods.control} formData={getValues()} t={t} formatNumber={formatNumber} />
             </CardContent>
             <CardFooter className="flex justify-between pt-6 border-t">
               <Button type="button" variant="outline" onClick={handlePrevious} disabled={currentStep === 0 || isSubmitting}>

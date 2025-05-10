@@ -11,7 +11,7 @@
   "dashboard": {
     "title": "Tableau de Bord des Prêts",
     "totalLoans": "Total des Prêts",
-    "avgLoanSize": "Taille Moyenne Prêt",
+    "avgLoanSize": "Taille Moyenne Prêt (INR)",
     "approvalRate": "Taux d'Approbation",
     "aiSuggestions": {
       "title": "Aperçus de Localisation par IA",
@@ -78,7 +78,7 @@
       "phonePlaceholder": "Entrez votre numéro de téléphone"
     },
     "incomeDetailsForm": {
-      "monthlyIncome": "Revenu Mensuel",
+      "monthlyIncome": "Revenu Mensuel (INR)",
       "monthlyIncomePlaceholder": "Entrez votre revenu mensuel",
       "employmentStatus": "Statut d'Emploi",
       "employmentStatusPlaceholder": "Sélectionnez le statut d'emploi",
@@ -100,15 +100,21 @@
   },
   "compareLoans": {
     "title": "Comparer les Options de Prêt",
+    "loanTypeComparison": "Comparaison des Types de Prêt",
     "loanType": "Type de Prêt",
     "interestRate": "Taux d'Intérêt",
     "maxTenure": "Durée Maximale (Mois)",
-    "maxAmount": "Montant Maximum",
+    "maxAmount": "Montant Maximum (INR)",
     "calculateEMI": "Calculer l'EMI",
+    "selectForEMI": "Sélectionner pour Calcul EMI",
     "loanAmount": "Montant du Prêt",
     "loanTenure": "Durée du Prêt (Mois)",
     "monthlyEMI": "EMI Mensuelle: {{emi}}",
-    "enterAmountAndTenure": "Entrez le montant et la durée pour calculer l'EMI."
+    "enterAllDetails": "Veuillez saisir le Montant du Prêt, la Durée et sélectionner/saisir un Taux d'Intérêt.",
+    "clickToCalculateEMI": "Cliquez sur 'Calculer l'EMI' pour voir le paiement mensuel.",
+    "usingSelectedRate": "Utilisation du taux de type de prêt sélectionné : {{rate}}%",
+    "selectOrEnterRate": "Sélectionnez un type de prêt dans le tableau ci-dessus ou saisissez manuellement un taux d'intérêt.",
+    "calculateEMIButton": "Calculer l'EMI"
   },
   "interestRatesPage": {
     "title": "Taux d'Intérêt Actuels",
@@ -135,5 +141,8 @@
   "pdf": {
     "summary": "Résumé",
     "dashboardMetrics": "Statistiques du Tableau de Bord"
+  },
+  "currency": {
+    "inr": "INR"
   }
 }

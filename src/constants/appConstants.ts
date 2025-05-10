@@ -31,47 +31,47 @@ export const LOAN_TYPES: LoanType[] = [
     nameKey: 'loanTypes.home.name', 
     icon: Home, 
     descriptionKey: 'loanTypes.home.description',
-    interestRate: 6.5, 
+    interestRate: 8.5, // Adjusted for typical INR market
     minTenure: 60, 
     maxTenure: 360, 
-    maxAmount: 500000 
+    maxAmount: 7500000 // Approx 75 Lakhs INR
   },
   { 
     id: 'personal', 
     nameKey: 'loanTypes.personal.name', 
     icon: User, 
     descriptionKey: 'loanTypes.personal.description',
-    interestRate: 10.2, 
+    interestRate: 11.2, // Adjusted
     minTenure: 12, 
     maxTenure: 60, 
-    maxAmount: 50000 
+    maxAmount: 1000000 // Approx 10 Lakhs INR
   },
   { 
     id: 'education', 
     nameKey: 'loanTypes.education.name', 
     icon: GraduationCap, 
     descriptionKey: 'loanTypes.education.description',
-    interestRate: 8.0, 
+    interestRate: 9.0, // Adjusted
     minTenure: 24, 
     maxTenure: 180, 
-    maxAmount: 100000 
+    maxAmount: 4000000 // Approx 40 Lakhs INR
   },
   { 
     id: 'vehicle', 
     nameKey: 'loanTypes.vehicle.name', 
     icon: Car, 
     descriptionKey: 'loanTypes.vehicle.description',
-    interestRate: 7.5, 
+    interestRate: 9.5, // Adjusted
     minTenure: 12, 
     maxTenure: 84, 
-    maxAmount: 75000 
+    maxAmount: 2000000 // Approx 20 Lakhs INR
   },
 ];
 
 export const BANKS_DATA: Bank[] = [
   {
     id: 'prime_financial_corp',
-    name: 'Prime Financial Corp.',
+    name: 'Prime Financial Corp.', // Kept as example of non-Indian bank
     loanProducts: [
       { loanTypeId: 'home', interestRate: 6.15 },
       { loanTypeId: 'personal', interestRate: 9.75 },
@@ -80,7 +80,7 @@ export const BANKS_DATA: Bank[] = [
   },
   {
     id: 'heritage_savings_bank',
-    name: 'Heritage Savings Bank',
+    name: 'Heritage Savings Bank', // Kept as example of non-Indian bank
     logoUrl: 'https://picsum.photos/seed/heritagebank/40/40', 
     loanProducts: [
       { loanTypeId: 'home', interestRate: 6.00 },
@@ -90,7 +90,7 @@ export const BANKS_DATA: Bank[] = [
   },
   {
     id: 'apex_credit_union',
-    name: 'Apex Credit Union',
+    name: 'Apex Credit Union', // Kept as example of non-Indian bank
     loanProducts: [
       { loanTypeId: 'personal', interestRate: 9.50 },
       { loanTypeId: 'vehicle', interestRate: 6.90 },
@@ -99,7 +99,7 @@ export const BANKS_DATA: Bank[] = [
   },
   {
     id: 'summit_lending_group',
-    name: 'Summit Lending Group',
+    name: 'Summit Lending Group', // Kept as example of non-Indian bank
     logoUrl: 'https://picsum.photos/seed/summitlending/40/40',
     loanProducts: [
       { loanTypeId: 'home', interestRate: 6.30 },
@@ -108,7 +108,7 @@ export const BANKS_DATA: Bank[] = [
   },
   {
     id: 'national_bank_india',
-    name: 'National Bank of India', // Example Indian bank
+    name: 'National Bank of India', 
     logoUrl: 'https://picsum.photos/seed/indianbank/40/40',
     loanProducts: [
       { loanTypeId: 'home', interestRate: 8.75 },
@@ -124,7 +124,7 @@ export const SAMPLE_LOAN_DATA_FOR_AI = JSON.stringify({
   total_applications: 1000,
   approved_applications: 750,
   rejected_applications: 250,
-  average_loan_amount: 25000, // This sample data is still in a generic currency unit for AI. Dashboard metrics will use INR.
+  average_loan_amount: 500000, // This is interpreted as INR by the dashboard components
   loan_purposes: {
     home_improvement: 300,
     debt_consolidation: 250,

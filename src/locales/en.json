@@ -11,7 +11,7 @@
   "dashboard": {
     "title": "Loan Dashboard",
     "totalLoans": "Total Loans",
-    "avgLoanSize": "Average Loan Size",
+    "avgLoanSize": "Average Loan Size (INR)",
     "approvalRate": "Approval Rate",
     "aiSuggestions": {
       "title": "AI-Powered Localization Insights",
@@ -78,7 +78,7 @@
       "phonePlaceholder": "Enter your phone number"
     },
     "incomeDetailsForm": {
-      "monthlyIncome": "Monthly Income",
+      "monthlyIncome": "Monthly Income (INR)",
       "monthlyIncomePlaceholder": "Enter your monthly income",
       "employmentStatus": "Employment Status",
       "employmentStatusPlaceholder": "Select employment status",
@@ -100,15 +100,21 @@
   },
   "compareLoans": {
     "title": "Compare Loan Options",
+    "loanTypeComparison": "Loan Type Comparison",
     "loanType": "Loan Type",
     "interestRate": "Interest Rate",
     "maxTenure": "Max Tenure (Months)",
-    "maxAmount": "Max Amount",
+    "maxAmount": "Max Amount (INR)",
     "calculateEMI": "Calculate EMI",
+    "selectForEMI": "Select for EMI Calc",
     "loanAmount": "Loan Amount",
     "loanTenure": "Loan Tenure (Months)",
     "monthlyEMI": "Monthly EMI: {{emi}}",
-    "enterAmountAndTenure": "Enter amount and tenure to calculate EMI."
+    "enterAllDetails": "Please enter Loan Amount, Tenure, and select/enter an Interest Rate.",
+    "clickToCalculateEMI": "Click 'Calculate EMI' to see the monthly payment.",
+    "usingSelectedRate": "Using selected loan type rate: {{rate}}%",
+    "selectOrEnterRate": "Select a loan type from the table above or enter an interest rate manually.",
+    "calculateEMIButton": "Calculate EMI"
   },
   "interestRatesPage": {
     "title": "Current Interest Rates",
@@ -135,5 +141,8 @@
   "pdf": {
     "summary": "Summary",
     "dashboardMetrics": "Dashboard Metrics"
+  },
+  "currency": {
+    "inr": "INR"
   }
 }

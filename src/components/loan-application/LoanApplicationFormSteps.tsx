@@ -24,10 +24,12 @@ import { UploadCloud } from "lucide-react";
 
 type StepProps = {
   control: Control<LoanApplicationFormState & { loanType: string }>;
+  t: Function; // Pass t function for translations
+  formatNumber: Function; // Pass formatNumber for currency formatting
+  formData?: LoanApplicationFormState & { loanType: string }; // formData for review step
 };
 
-export function PersonalDetailsStep({ control }: StepProps) {
-  const { t } = useI18n();
+export function PersonalDetailsStep({ control, t }: StepProps) {
   return (
     <div className="space-y-4">
       <FormField
@@ -73,8 +75,7 @@ export function PersonalDetailsStep({ control }: StepProps) {
   );
 }
 
-export function IncomeDetailsStep({ control }: StepProps) {
-  const { t } = useI18n();
+export function IncomeDetailsStep({ control, t }: StepProps) {
   const employmentStatuses = [
     { value: "employed", labelKey: "loanApplication.incomeDetailsForm.employed" },
     { value: "self-employed", labelKey: "loanApplication.incomeDetailsForm.selfEmployed" },
@@ -90,8 +91,11 @@ export function IncomeDetailsStep({ control }: StepProps) {
           <FormItem>
             <FormLabel>{t('loanApplication.incomeDetailsForm.monthlyIncome')}</FormLabel>
             <FormControl>
-              <Input type="number" placeholder={t('loanApplication.incomeDetailsForm.monthlyIncomePlaceholder')} {...field} 
-                onChange={e => field.onChange(parseFloat(e.target.value))}
+              <Input 
+                type="number" 
+                placeholder={t('loanApplication.incomeDetailsForm.monthlyIncomePlaceholderINR')} 
+                {...field} 
+                onChange={e => field.onChange(parseFloat(e.target.value) || 0)}
               />
             </FormControl>
             <FormMessage />
@@ -126,8 +130,7 @@ export function IncomeDetailsStep({ control }: StepProps) {
   );
 }
 
-export function DocumentUploadStep({ control }: StepProps) {
-  const { t } = useI18n();
+export function DocumentUploadStep({ control, t }: StepProps) {
 
   const FileUploadArea = ({ field, labelKey }: { field: any, labelKey: string }) => (
     <FormItem>
@@ -171,9 +174,10 @@ export function DocumentUploadStep({ control }: StepProps) {
   );
 }
 
-export function ReviewSubmitStep({ control }: StepProps & { formData: LoanApplicationFormState & { loanType: string }}) {
-  const { t } = useI18n();
-  const { loanType, personalDetails, incomeDetails } = formData;
+export function ReviewSubmitStep({ t, formatNumber, formData }: StepProps) {
+  if (!formData) return <div>{t('loanApplication.reviewSubmitForm.loading')}</div>;
+
+  const { loanType, personalDetails, incomeDetails, documents } = formData;
   const selectedLoan = LOAN_TYPES.find(lt => lt.id === loanType);
 
   return (
@@ -184,17 +188,16 @@ export function ReviewSubmitStep({ control }: StepProps & { formData: LoanApplic
         <p><strong>{t('loanApplication.personalDetailsForm.fullName')}:</strong> {personalDetails.fullName}</p>
         <p><strong>{t('loanApplication.personalDetailsForm.email')}:</strong> {personalDetails.email}</p>
         <p><strong>{t('loanApplication.personalDetailsForm.phone')}:</strong> {personalDetails.phone}</p>
-        <p><strong>{t('loanApplication.incomeDetailsForm.monthlyIncome')}:</strong> {incomeDetails.monthlyIncome}</p>
+        <p><strong>{t('loanApplication.incomeDetailsForm.monthlyIncome')}:</strong> {formatNumber(incomeDetails.monthlyIncome, { style: 'currency', currency: 'INR' })}</p>
         <p><strong>{t('loanApplication.incomeDetailsForm.employmentStatus')}:</strong> {t(`loanApplication.incomeDetailsForm.${incomeDetails.employmentStatus.toLowerCase().replace('-', '')}`)}</p>
-        <p><strong>{t('loanApplication.documentUploadForm.idProof')}:</strong> {formData.documents.idProof?.name || 'Not uploaded'}</p>
-        <p><strong>{t('loanApplication.documentUploadForm.addressProof')}:</strong> {formData.documents.addressProof?.name || 'Not uploaded'}</p>
+        <p><strong>{t('loanApplication.documentUploadForm.idProof')}:</strong> {documents.idProof?.name || t('loanApplication.documentUploadForm.notUploaded')}</p>
+        <p><strong>{t('loanApplication.documentUploadForm.addressProof')}:</strong> {documents.addressProof?.name || t('loanApplication.documentUploadForm.notUploaded')}</p>
       </div>
     </div>
   );
 }
 
-export function LoanTypeStep({ control }: StepProps) {
-  const { t } = useI18n();
+export function LoanTypeStep({ control, t }: StepProps) {
   return (
     <FormField
       control={control}
@@ -205,7 +208,7 @@ export function LoanTypeStep({ control }: StepProps) {
           <Select onValueChange={field.onChange} defaultValue={field.value}>
             <FormControl>
               <SelectTrigger>
-                <SelectValue placeholder={t('loanApplication.selectLoanType')} />
+                <SelectValue placeholder={t('loanApplication.selectLoanTypePlaceholder')} />
               </SelectTrigger>
             </FormControl>
             <SelectContent>
@@ -223,4 +226,3 @@ export function LoanTypeStep({ control }: StepProps) {
     />
   );
 }
-

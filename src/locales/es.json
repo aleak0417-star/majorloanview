@@ -11,7 +11,7 @@
   "dashboard": {
     "title": "Tablero de Préstamos",
     "totalLoans": "Préstamos Totales",
-    "avgLoanSize": "Tamaño Promedio Préstamo",
+    "avgLoanSize": "Tamaño Promedio Préstamo (INR)",
     "approvalRate": "Tasa de Aprobación",
     "aiSuggestions": {
       "title": "Perspectivas de Localización con IA",
@@ -78,7 +78,7 @@
       "phonePlaceholder": "Ingrese su número de teléfono"
     },
     "incomeDetailsForm": {
-      "monthlyIncome": "Ingreso Mensual",
+      "monthlyIncome": "Ingreso Mensual (INR)",
       "monthlyIncomePlaceholder": "Ingrese su ingreso mensual",
       "employmentStatus": "Estado Laboral",
       "employmentStatusPlaceholder": "Seleccione estado laboral",
@@ -100,15 +100,21 @@
   },
   "compareLoans": {
     "title": "Comparar Opciones de Préstamo",
+    "loanTypeComparison": "Comparación de Tipos de Préstamo",
     "loanType": "Tipo de Préstamo",
     "interestRate": "Tasa de Interés",
     "maxTenure": "Plazo Máximo (Meses)",
-    "maxAmount": "Monto Máximo",
+    "maxAmount": "Monto Máximo (INR)",
     "calculateEMI": "Calcular EMI",
+    "selectForEMI": "Seleccionar para Cálculo EMI",
     "loanAmount": "Monto del Préstamo",
     "loanTenure": "Plazo del Préstamo (Meses)",
     "monthlyEMI": "EMI Mensual: {{emi}}",
-    "enterAmountAndTenure": "Ingrese monto y plazo para calcular EMI."
+    "enterAllDetails": "Por favor, ingrese el Monto del Préstamo, Plazo y seleccione/ingrese una Tasa de Interés.",
+    "clickToCalculateEMI": "Haga clic en 'Calcular EMI' para ver el pago mensual.",
+    "usingSelectedRate": "Usando tasa de tipo de préstamo seleccionada: {{rate}}%",
+    "selectOrEnterRate": "Seleccione un tipo de préstamo de la tabla anterior o ingrese una tasa de interés manualmente.",
+    "calculateEMIButton": "Calcular EMI"
   },
   "interestRatesPage": {
     "title": "Tasas de Interés Actuales",
@@ -135,5 +141,8 @@
   "pdf": {
     "summary": "Resumen",
     "dashboardMetrics": "Métricas del Tablero"
+  },
+  "currency": {
+    "inr": "INR"
   }
 }

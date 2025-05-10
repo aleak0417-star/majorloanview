@@ -15,8 +15,8 @@ import { Calculator, Landmark } from 'lucide-react';
 
 export default function CompareLoansPage() {
   const { t, formatNumber } = useI18n();
-  const [loanAmount, setLoanAmount] = useState<number>(10000);
-  const [loanTenure, setLoanTenure] = useState<number>(12); // in months
+  const [loanAmount, setLoanAmount] = useState<number>(500000); // Default to 5 Lakh INR
+  const [loanTenure, setLoanTenure] = useState<number>(60); // in months, e.g., 5 years
   const [selectedLoanTypeRate, setSelectedLoanTypeRate] = useState<number | null>(LOAN_TYPES[0]?.interestRate || null);
   const [calculatedEMI, setCalculatedEMI] = useState<number | null>(null);
 
@@ -31,7 +31,6 @@ export default function CompareLoansPage() {
   
   const handleLoanTypeChangeForEMI = (rate: number) => {
     setSelectedLoanTypeRate(rate);
-    // Optionally recalculate EMI if amount and tenure are already set
     if (loanAmount > 0 && loanTenure > 0) {
       const emi = calculateEMI(loanAmount, rate, loanTenure);
       setCalculatedEMI(emi);
@@ -52,7 +51,7 @@ export default function CompareLoansPage() {
 
       <Card className="shadow-lg">
         <CardHeader>
-          <CardTitle>{t('compareLoans.loanType')}</CardTitle>
+          <CardTitle>{t('compareLoans.loanTypeComparison')}</CardTitle>
         </CardHeader>
         <CardContent>
           <Table>
@@ -74,10 +73,10 @@ export default function CompareLoansPage() {
                   </TableCell>
                   <TableCell className="text-right">{formatNumber(loan.interestRate)}%</TableCell>
                   <TableCell className="text-right">{loan.maxTenure}</TableCell>
-                  <TableCell className="text-right">{formatNumber(loan.maxAmount, { style: 'currency', currency: 'USD' })}</TableCell>
+                  <TableCell className="text-right">{formatNumber(loan.maxAmount, { style: 'currency', currency: 'INR' })}</TableCell>
                   <TableCell className="text-center">
                     <Button variant="outline" size="sm" onClick={() => handleLoanTypeChangeForEMI(loan.interestRate)}>
-                      {t('compareLoans.calculateEMI')}
+                      {t('compareLoans.selectForEMI')}
                     </Button>
                   </TableCell>
                 </TableRow>
@@ -97,20 +96,20 @@ export default function CompareLoansPage() {
           </div>
           <CardDescription>
             {selectedLoanTypeRate !== null 
-              ? `Using selected loan type rate: ${formatNumber(selectedLoanTypeRate)}%` 
-              : "Select a loan type from the table above or enter rate manually."}
+              ? t('compareLoans.usingSelectedRate', { rate: formatNumber(selectedLoanTypeRate) })
+              : t('compareLoans.selectOrEnterRate')}
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div>
-              <Label htmlFor="loanAmount">{t('compareLoans.loanAmount')}</Label>
+              <Label htmlFor="loanAmount">{t('compareLoans.loanAmount')} ({t('currency.inr')})</Label>
               <Input
                 id="loanAmount"
                 type="number"
                 value={loanAmount}
                 onChange={(e) => setLoanAmount(Number(e.target.value))}
-                placeholder="e.g., 10000"
+                placeholder="e.g., 500000"
                 className="mt-1"
               />
             </div>
@@ -121,7 +120,7 @@ export default function CompareLoansPage() {
                 type="number"
                 value={loanTenure}
                 onChange={(e) => setLoanTenure(Number(e.target.value))}
-                placeholder="e.g., 12"
+                placeholder="e.g., 60"
                 className="mt-1"
               />
             </div>
@@ -130,25 +129,29 @@ export default function CompareLoansPage() {
               <Input
                 id="interestRateManual"
                 type="number"
+                step="0.01"
                 value={selectedLoanTypeRate ?? ''}
                 onChange={(e) => setSelectedLoanTypeRate(Number(e.target.value))}
-                placeholder="e.g., 6.5"
+                placeholder="e.g., 8.5"
                 className="mt-1"
               />
             </div>
           </div>
           <Button onClick={handleCalculateEMI} className="w-full sm:w-auto">
-            {t('compareLoans.calculateEMI')}
+            {t('compareLoans.calculateEMIButton')}
           </Button>
           {calculatedEMI !== null && (
             <div className="mt-4 p-4 bg-accent/20 rounded-md text-center">
               <p className="text-lg font-semibold text-accent-foreground">
-                {t('compareLoans.monthlyEMI', { emi: formatNumber(calculatedEMI, { style: 'currency', currency: 'USD' }) })}
+                {t('compareLoans.monthlyEMI', { emi: formatNumber(calculatedEMI, { style: 'currency', currency: 'INR' }) })}
               </p>
             </div>
           )}
-          {calculatedEMI === null && loanAmount > 0 && loanTenure > 0 && (
-             <p className="text-sm text-muted-foreground text-center">{t('compareLoans.enterAmountAndTenure')}</p>
+          {calculatedEMI === null && loanAmount > 0 && loanTenure > 0 && selectedLoanTypeRate !== null && (
+             <p className="text-sm text-muted-foreground text-center">{t('compareLoans.clickToCalculateEMI')}</p>
+          )}
+           {calculatedEMI === null && (loanAmount <= 0 || loanTenure <= 0 || selectedLoanTypeRate === null) && (
+             <p className="text-sm text-muted-foreground text-center">{t('compareLoans.enterAllDetails')}</p>
           )}
         </CardContent>
       </Card>
