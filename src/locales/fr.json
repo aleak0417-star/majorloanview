@@ -121,5 +121,10 @@
   "formValidation": {
     "required": "Ce champ est requis.",
     "invalidEmail": "Adresse e-mail invalide."
+  },
+  "pdf": {
+    "summary": "Résumé",
+    "dashboardMetrics": "Statistiques du Tableau de Bord",
+    "downloadSummary": "Télécharger le Résumé PDF"
   }
 }

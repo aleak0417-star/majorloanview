@@ -121,5 +121,10 @@
   "formValidation": {
     "required": "This field is required.",
     "invalidEmail": "Invalid email address."
+  },
+  "pdf": {
+    "summary": "Summary",
+    "dashboardMetrics": "Dashboard Metrics",
+    "downloadSummary": "Download PDF Summary"
   }
 }

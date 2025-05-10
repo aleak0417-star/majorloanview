@@ -121,5 +121,10 @@
   "formValidation": {
     "required": "Este campo es obligatorio.",
     "invalidEmail": "Dirección de correo electrónico no válida."
+  },
+  "pdf": {
+    "summary": "Resumen",
+    "dashboardMetrics": "Métricas del Tablero",
+    "downloadSummary": "Descargar Resumen PDF"
   }
 }
