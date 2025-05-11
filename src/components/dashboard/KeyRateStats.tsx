@@ -36,7 +36,7 @@ export const KeyRateStats: FC<KeyRateStatsProps> = ({ filteredLoanProducts, allL
 
   if (!filteredLoanProducts || filteredLoanProducts.length === 0) {
     return (
-      <Card className="shadow-lg">
+      <Card className="shadow-xl">
         <CardHeader>
           <CardTitle>{t('dashboard.keyRateStatistics.title')}</CardTitle>
           <CardDescription>{t('dashboard.keyRateStatistics.description')}</CardDescription>
