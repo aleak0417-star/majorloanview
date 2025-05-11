@@ -15,15 +15,15 @@
     "approvalRate": "অনুমোদনৰ হাৰ",
     "aiSuggestions": {
       "title": "AI-চালিত থলুৱাকৰণ অন্তৰ্দৃষ্টি",
-      "description": "ঋণৰ তথ্যৰ বাবে সংস্কৃতিগতভাৱে প্ৰাসঙ্গিক দৃশ্যায়ন আৰু ব্যাখ্যাৰ পৰামৰ্শ পাবলৈ এটা লক্ষ্য জনগাঁথনি প্ৰবিষ্ট কৰক।",
+      "description": "ঋণৰ তথ্যৰ বাবে সংস্কৃতিগতভাৱে প্ৰাসঙ্গিক দৃশ্যায়ন আৰু ব্যাখ্যাৰ পৰামৰ্ש ল'বলৈ এটা লক্ষ্য জনগাঁথনি প্ৰবিষ্ট কৰক।",
       "demographicLabel": "লক্ষ্য জনগাঁথনি",
       "demographicPlaceholder": "যেনে, চহৰ অঞ্চলৰ যুৱ পেছাদাৰীসকল",
       "getSuggestions": "পৰামৰ্শ লওক",
-      "visualizationSuggestion": "দৃশ্যায়নৰ পৰামৰ্শ",
-      "interpretationSuggestion": "ব্যাখ্যাৰ পৰামৰ্শ",
-      "noSuggestions": "এটা জনগাঁথনি প্ৰবিষ্ট কৰক আৰু AI অন্তৰ্দৃষ্টি চাবলৈ 'পৰামৰ্শ লওক' ক্লিক কৰক।",
-      "loadingSuggestions": "পৰামৰ্শ লোড হৈ আছে...",
-      "errorSuggestions": "পৰামৰ্শ আনিব পৰা নগ'ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।"
+      "visualizationSuggestion": "দৃশ্যায়নৰ পৰামৰ্ש",
+      "interpretationSuggestion": "ব্যাখ্যাৰ পৰামৰ্ש",
+      "noSuggestions": "এটা জনগাঁথনি প্ৰবিষ্ট কৰক আৰু AI অন্তৰ্দৃষ্টি চাবলৈ 'পৰামৰ্ש লওক' ক্লিক কৰক।",
+      "loadingSuggestions": "পৰামৰ্ש লোড হৈ আছে...",
+      "errorSuggestions": "পৰামৰ্ש আনিব পৰা ন'গ'ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।"
     },
     "recentActivity": "শেহতীয়া কাৰ্যকলাপ",
     "noRecentActivity": "প্ৰদৰ্শন কৰিবলৈ কোনো শেহতীয়া কাৰ্যকলাপ নাই।",
@@ -45,19 +45,47 @@
         "allLoanTypes": "সকলো ঋণৰ প্ৰকাৰ",
         "interestRateRange": "সুদৰ হাৰৰ পৰিসৰ",
         "minRate": "নিম্নতম হাৰ",
-        "maxRate": "সৰ্বোচ্চ হাৰ"
+        "maxRate": "সৰ্বোচ্চ হাৰ",
+        "selectBankCategory": "বেংকৰ শ্ৰেণী বাছনি কৰক",
+        "allBankCategories": "সকলো শ্ৰেণী",
+        "publicSector": "ৰাজহুৱা খণ্ড",
+        "privateSector": "ব্যক্তিগত খণ্ড",
+        "smallFinanceBank": "ক্ষুদ্ৰ বিত্তীয় বেংক",
+        "paymentBank": "পেমেন্ট বেংক",
+        "nbfc": "NBFC",
+        "foreignBank": "বিদেশী বেংক"
       },
       "downloadCsv": "CSV ডাউনলোড কৰক",
       "tooltip": {
         "tenure": "কাৰ্যকাল: {{min}} - {{max}} মাহ",
         "maxAmount": "সৰ্বোচ্চ পৰিমাণ: {{amount}}",
-        "processingFee": "প্ৰক্ৰিয়াকৰণ মাচুল: {{fee}}"
+        "processingFee": "প্ৰক্ৰিয়াকৰণ মাচুল: {{fee}}",
+        "rateType": "হাৰৰ প্ৰকাৰ: {{type}}"
       },
       "noResults": "আপোনাৰ বৰ্তমানৰ ফিল্টাৰৰ সৈতে কোনো ঋণ সামগ্ৰী মিল নাখায়।"
     },
     "themeToggle": {
-      "light": "লাইট মোড",
-      "dark": "ডাৰ্ক মোড"
+      "light": "লাইট মোডলৈ সলনি কৰক",
+      "dark": "ডাৰ্ক মোডলৈ সলনি কৰক",
+      "toggle": "থীম সলনি কৰক"
+    },
+    "keyRateStatistics": {
+      "title": "মুখ্য হাৰৰ পৰিসংখ্যা",
+      "description": "বৰ্তমানৰ ফিল্টাৰৰ ওপৰত ভিত্তি কৰি সুদৰ হাৰৰ সাৰাংশ।",
+      "overallAvgRate": "সামগ্ৰিক গড় হাৰ",
+      "overallMinRate": "সামগ্ৰিক নূন্যতম হাৰ",
+      "overallMaxRate": "সামগ্ৰিক সৰ্বোচ্চ হাৰ",
+      "lowestAvgRateLoanType": "আটাইতকৈ প্ৰতিযোগিতামূলক ঋণৰ প্ৰকাৰ",
+      "highestAvgRateLoanType": "আটাইতকৈ ব্যয়বহুল ঋণৰ প্ৰকাৰ",
+      "avgRateSuffix": "গড় হাৰ",
+      "noData": "পৰিসংখ্যাৰ বাবে পৰ্যাপ্ত তথ্য নাই।"
+    },
+    "bankRatesComparisonChart": {
+      "title": "বাছনি কৰা ঋণৰ প্ৰকাৰৰ বাবে বেংকৰ হাৰৰ তুলনা",
+      "description": "বিভিন্ন বেংকৰ মাজত সুদৰ হাৰ কেনেদৰে তুলনা কৰা হয় চাবলৈ এটা ঋণৰ প্ৰকাৰ বাছনি কৰক।",
+      "selectLoanTypePlaceholder": "তুলনা কৰিবলৈ এটা ঋণৰ প্ৰকাৰ বাছনি কৰক",
+      "noData": "বাছনি কৰা ঋণৰ প্ৰকাৰ আৰু ফিল্টাৰৰ বাবে কোনো তথ্য উপলব্ধ নাই।",
+      "yAxisLabel": "সুদৰ হাৰ (%)"
     }
   },
   "loanTypes": {
@@ -85,6 +113,15 @@
       "name": "ব্যৱসায়িক ঋণ",
       "description": "আমাৰ বিশেষভাৱে তৈয়াৰ কৰা ঋণেৰে আপোনাৰ ব্যৱসায়ৰ বৃদ্ধিত ইন্ধন যোগাওক।",
       "processingFee": "ঋণৰ পৰিমাণৰ ১-২.৫%, চৰ্ত সাপেক্ষে"
+    },
+    "gold": {
+      "name": "সোণৰ ঋণ",
+      "description": " তৎকালীন বিত্তীয় প্ৰয়োজনৰ বাবে আপোনাৰ সোণৰ সম্পদ ব্যৱহাৰ কৰক।",
+      "processingFee": "ঋণৰ পৰিমাণৰ ০.৫-১.৫%"
+    },
+    "rateTypes": {
+      "fixed": "স্থিৰ",
+      "floating": "অস্থিৰ"
     }
   },
   "loanApplication": {
@@ -99,6 +136,7 @@
     "previous": "পূৰ্বৱৰ্তী",
     "submit": "আবেদন দাখিল কৰক",
     "selectLoanType": "ঋণৰ প্ৰকাৰ বাছনি কৰক",
+    "selectLoanTypePlaceholder": "এটা ঋণৰ প্ৰকাৰ বাছনি কৰক...",
     "personalDetailsForm": {
       "fullName": "সম্পূৰ্ণ নাম",
       "fullNamePlaceholder": "আপোনাৰ সম্পূৰ্ণ নাম লিখক",
@@ -109,7 +147,7 @@
     },
     "incomeDetailsForm": {
       "monthlyIncome": "মাহিলী আয় (INR)",
-      "monthlyIncomePlaceholder": "আপোনাৰ মাহিলী আয় লিখক",
+      "monthlyIncomePlaceholderINR": "যেনে, ৫০০০০",
       "employmentStatus": "নিয়োগৰ স্থিতি",
       "employmentStatusPlaceholder": "নিয়োগৰ স্থিতি বাছনি কৰক",
       "employed": "নিয়োজিত",
@@ -119,11 +157,13 @@
     "documentUploadForm": {
       "idProof": "পৰিচয় পত্ৰ",
       "addressProof": "ঠিকনাৰ প্ৰমাণ",
-      "uploadHint": "আপলোড কৰিবলৈ ফাইল ইয়াত ক্লিক কৰক বা টানি আনক"
+      "uploadHint": "আপলোড কৰিবলৈ ফাইল ইয়াত ক্লিক কৰক বা টানি আনক",
+      "notUploaded": "আপলোড কৰা হোৱা নাই"
     },
     "reviewSubmitForm": {
       "reviewDetails": "দাখিল কৰাৰ আগতে অনুগ্ৰহ কৰি আপোনাৰ আবেদনৰ বিৱৰণ পুনৰীক্ষণ কৰক।",
-      "submitting": "দাখিল কৰি থকা হৈছে..."
+      "submitting": "দাখিল কৰি থকা হৈছে...",
+      "loading": "বিৱৰণ লোড হৈ আছে..."
     },
     "applicationSubmitted": "আবেদন দাখিল হ'ল!",
     "applicationSubmittedDesc": "আপোনাৰ ঋণ আবেদন সফলতাৰে দাখিল কৰা হৈছে। আমি সোনকালেই আপোনাৰ সৈতে যোগাযোগ কৰিম।"
@@ -166,7 +206,8 @@
   },
   "formValidation": {
     "required": "এই ফিল্ডখন প্ৰয়োজনীয়।",
-    "invalidEmail": "অবৈধ ইমেইল ঠিকনা।"
+    "invalidEmail": "অবৈধ ইমেইল ঠিকনা।",
+    "positiveNumber": "ধনাত্মক সংখ্যা হ'ব লাগিব।"
   },
   "pdf": {
     "summary": "সাৰাংশ",
@@ -174,5 +215,6 @@
   },
   "currency": {
     "inr": "টকা"
-  }
+  },
+  "N/A": "N/A"
 }

@@ -45,19 +45,47 @@
         "allLoanTypes": "सर्व कर्जाचे प्रकार",
         "interestRateRange": "व्याज दर श्रेणी",
         "minRate": "किमान दर",
-        "maxRate": "कमाल दर"
+        "maxRate": "कमाल दर",
+        "selectBankCategory": "बँक श्रेणी निवडा",
+        "allBankCategories": "सर्व श्रेणी",
+        "publicSector": "सार्वजनिक क्षेत्र",
+        "privateSector": "खाजगी क्षेत्र",
+        "smallFinanceBank": "लघु वित्त बँक",
+        "paymentBank": "पेमेंट बँक",
+        "nbfc": "NBFC",
+        "foreignBank": "परदेशी बँक"
       },
       "downloadCsv": "CSV डाउनलोड करा",
       "tooltip": {
         "tenure": "कालावधी: {{min}} - {{max}} महिने",
         "maxAmount": "कमाल रक्कम: {{amount}}",
-        "processingFee": "प्रक्रिया शुल्क: {{fee}}"
+        "processingFee": "प्रक्रिया शुल्क: {{fee}}",
+        "rateType": "दर प्रकार: {{type}}"
       },
       "noResults": "तुमच्या वर्तमान फिल्टरशी जुळणारे कोणतेही कर्ज उत्पादन नाही."
     },
     "themeToggle": {
-      "light": "लाईट मोड",
-      "dark": "डार्क मोड"
+      "light": "लाईट मोडवर स्विच करा",
+      "dark": "डार्क मोडवर स्विच करा",
+      "toggle": "थीम टॉगल करा"
+    },
+    "keyRateStatistics": {
+      "title": "मुख्य दर आकडेवारी",
+      "description": "सध्याच्या फिल्टरवर आधारित व्याज दरांचा सारांश.",
+      "overallAvgRate": "एकूण सरासरी दर",
+      "overallMinRate": "एकूण किमान दर",
+      "overallMaxRate": "एकूण कमाल दर",
+      "lowestAvgRateLoanType": "सर्वात स्पर्धात्मक कर्ज प्रकार",
+      "highestAvgRateLoanType": "सर्वात महाग कर्ज प्रकार",
+      "avgRateSuffix": "सरासरी दर",
+      "noData": "आकडेवारीसाठी पुरेसा डेटा नाही."
+    },
+    "bankRatesComparisonChart": {
+      "title": "निवडलेल्या कर्ज प्रकारासाठी बँक दरांची तुलना",
+      "description": "विविध बँकांमध्ये व्याज दर कसे तुलना करतात हे पाहण्यासाठी कर्जाचा प्रकार निवडा.",
+      "selectLoanTypePlaceholder": "तुलना करण्यासाठी कर्जाचा प्रकार निवडा",
+      "noData": "निवडलेल्या कर्ज प्रकारासाठी आणि फिल्टरसाठी कोणताही डेटा उपलब्ध नाही.",
+      "yAxisLabel": "व्याज दर (%)"
     }
   },
   "loanTypes": {
@@ -85,6 +113,15 @@
       "name": "व्यवसाय कर्ज",
       "description": "आमच्या तयार केलेल्या कर्जासह तुमच्या व्यवसायाच्या वाढीला चालना द्या.",
       "processingFee": "कर्ज रकमेच्या 1-2.5%, अटींच्या अधीन"
+    },
+    "gold": {
+      "name": "सुवर्ण कर्ज",
+      "description": "त्वरित आर्थिक गरजांसाठी तुमच्या सोन्याच्या मालमत्तेचा लाभ घ्या.",
+      "processingFee": "कर्ज रकमेच्या 0.5-1.5%"
+    },
+    "rateTypes": {
+      "fixed": "स्थिर",
+      "floating": "अस्थिर"
     }
   },
   "loanApplication": {
@@ -99,6 +136,7 @@
     "previous": "मागील",
     "submit": "अर्ज सबमिट करा",
     "selectLoanType": "कर्जाचा प्रकार निवडा",
+    "selectLoanTypePlaceholder": "कर्जाचा प्रकार निवडा...",
     "personalDetailsForm": {
       "fullName": "पूर्ण नाव",
       "fullNamePlaceholder": "तुमचे पूर्ण नाव प्रविष्ट करा",
@@ -109,7 +147,7 @@
     },
     "incomeDetailsForm": {
       "monthlyIncome": "मासिक उत्पन्न (INR)",
-      "monthlyIncomePlaceholder": "तुमचे मासिक उत्पन्न प्रविष्ट करा",
+      "monthlyIncomePlaceholderINR": "उदा. 50000",
       "employmentStatus": "रोजगार स्थिती",
       "employmentStatusPlaceholder": "रोजगार स्थिती निवडा",
       "employed": "नोकरदार",
@@ -119,11 +157,13 @@
     "documentUploadForm": {
       "idProof": "ओळखपत्र",
       "addressProof": "पत्त्याचा पुरावा",
-      "uploadHint": "अपलोड करण्यासाठी फाइलवर क्लिक करा किंवा ड्रॅग करा"
+      "uploadHint": "अपलोड करण्यासाठी फाइलवर क्लिक करा किंवा ड्रॅग करा",
+      "notUploaded": "अपलोड केलेले नाही"
     },
     "reviewSubmitForm": {
       "reviewDetails": "सबमिट करण्यापूर्वी कृपया तुमच्या अर्जाच्या तपशीलांचे पुनरावलोकन करा.",
-      "submitting": "सबमिट करत आहे..."
+      "submitting": "सबमिट करत आहे...",
+      "loading": "तपशील लोड करत आहे..."
     },
     "applicationSubmitted": "अर्ज सबमिट झाला!",
     "applicationSubmittedDesc": "तुमचा कर्ज अर्ज यशस्वीरित्या सबमिट झाला आहे. आम्ही लवकरच तुमच्याशी संपर्क साधू."
@@ -140,7 +180,7 @@
     "loanAmount": "कर्ज रक्कम",
     "loanTenure": "कर्ज कालावधी (महिने)",
     "monthlyEMI": "मासिक EMI: {{emi}}",
-    "enterAllDetails": "कृपया कर्ज रक्कम, कालावधी प्रविष्ट करा आणि व्याज दर निवडा/प्रविष्ट करा.",
+    "enterAllDetails": "कृपया कर्ज रक्कम, کاलावधी प्रविष्ट करा आणि व्याज दर निवडा/प्रविष्ट करा.",
     "clickToCalculateEMI": "मासिक पेमेंट पाहण्यासाठी 'EMI गणना करा' वर क्लिक करा.",
     "usingSelectedRate": "निवडलेल्या कर्ज प्रकाराचा दर वापरून: {{rate}}%",
     "selectOrEnterRate": "वरील टेबलमधून कर्जाचा प्रकार निवडा किंवा व्यक्तिचलितपणे व्याज दर प्रविष्ट करा.",
@@ -166,7 +206,8 @@
   },
   "formValidation": {
     "required": "हे क्षेत्र आवश्यक आहे.",
-    "invalidEmail": "अवैध ईमेल पत्ता।"
+    "invalidEmail": "अवैध ईमेल पत्ता.",
+    "positiveNumber": "धन संख्या असणे आवश्यक आहे."
   },
   "pdf": {
     "summary": "सारांश",
@@ -174,5 +215,6 @@
   },
   "currency": {
     "inr": "INR"
-  }
+  },
+  "N/A": "N/A"
 }

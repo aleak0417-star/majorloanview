@@ -45,19 +45,47 @@
         "allLoanTypes": "Alle Kreditarten",
         "interestRateRange": "Zinssatzbereich",
         "minRate": "Min. Zinssatz",
-        "maxRate": "Max. Zinssatz"
+        "maxRate": "Max. Zinssatz",
+        "selectBankCategory": "Bankkategorie Auswählen",
+        "allBankCategories": "Alle Kategorien",
+        "publicSector": "Öffentlicher Sektor",
+        "privateSector": "Privater Sektor",
+        "smallFinanceBank": "Kleine Finanzbank",
+        "paymentBank": "Zahlungsbank",
+        "nbfc": "NBFC",
+        "foreignBank": "Ausländische Bank"
       },
       "downloadCsv": "CSV Herunterladen",
       "tooltip": {
         "tenure": "Laufzeit: {{min}} - {{max}} Monate",
         "maxAmount": "Max. Betrag: {{amount}}",
-        "processingFee": "Bearbeitungsgebühr: {{fee}}"
+        "processingFee": "Bearbeitungsgebühr: {{fee}}",
+        "rateType": "Zinssatzart: {{type}}"
       },
        "noResults": "Keine Kreditprodukte entsprechen Ihren aktuellen Filtern."
     },
     "themeToggle": {
-      "light": "Heller Modus",
-      "dark": "Dunkler Modus"
+      "light": "Zum Hellen Modus wechseln",
+      "dark": "Zum Dunklen Modus wechseln",
+      "toggle": "Thema wechseln"
+    },
+    "keyRateStatistics": {
+      "title": "Wichtige Zinsstatistiken",
+      "description": "Zusammenfassung der Zinssätze basierend auf aktuellen Filtern.",
+      "overallAvgRate": "Gesamtdurchschnittszins",
+      "overallMinRate": "Gesamtmindestzins",
+      "overallMaxRate": "Gesamthöchstzins",
+      "lowestAvgRateLoanType": "Wettbewerbsfähigste Kreditart",
+      "highestAvgRateLoanType": "Teuerste Kreditart",
+      "avgRateSuffix": "Durchschnittszins",
+      "noData": "Nicht genügend Daten für Statistiken."
+    },
+    "bankRatesComparisonChart": {
+      "title": "Bankzinsvergleich für ausgewählte Kreditart",
+      "description": "Wählen Sie eine Kreditart, um zu sehen, wie sich die Zinssätze verschiedener Banken vergleichen.",
+      "selectLoanTypePlaceholder": "Wählen Sie eine Kreditart zum Vergleichen",
+      "noData": "Für die ausgewählte Kreditart und Filter sind keine Daten verfügbar.",
+      "yAxisLabel": "Zinssatz (%)"
     }
   },
   "loanTypes": {
@@ -85,6 +113,15 @@
       "name": "Geschäftskredit",
       "description": "Fördern Sie Ihr Geschäftswachstum mit unseren maßgeschneiderten Krediten.",
       "processingFee": "1-2,5% des Kreditbetrags, vorbehaltlich Bedingungen"
+    },
+    "gold": {
+      "name": "Goldkredit",
+      "description": "Nutzen Sie Ihre Goldanlagen für sofortige finanzielle Bedürfnisse.",
+      "processingFee": "0,5-1,5% des Kreditbetrags"
+    },
+    "rateTypes": {
+      "fixed": "Fest",
+      "floating": "Variabel"
     }
   },
   "loanApplication": {
@@ -99,6 +136,7 @@
     "previous": "Zurück",
     "submit": "Antrag Absenden",
     "selectLoanType": "Kreditart Auswählen",
+    "selectLoanTypePlaceholder": "Wählen Sie eine Kreditart...",
     "personalDetailsForm": {
       "fullName": "Vollständiger Name",
       "fullNamePlaceholder": "Geben Sie Ihren vollständigen Namen ein",
@@ -109,7 +147,7 @@
     },
     "incomeDetailsForm": {
       "monthlyIncome": "Monatliches Einkommen (INR)",
-      "monthlyIncomePlaceholder": "Geben Sie Ihr monatliches Einkommen ein",
+      "monthlyIncomePlaceholderINR": "z.B. 50000",
       "employmentStatus": "Beschäftigungsstatus",
       "employmentStatusPlaceholder": "Wählen Sie den Beschäftigungsstatus",
       "employed": "Angestellt",
@@ -119,11 +157,13 @@
     "documentUploadForm": {
       "idProof": "Identitätsnachweis",
       "addressProof": "Adressnachweis",
-      "uploadHint": "Klicken oder ziehen Sie eine Datei in diesen Bereich, um sie hochzuladen"
+      "uploadHint": "Klicken oder ziehen Sie eine Datei in diesen Bereich, um sie hochzuladen",
+      "notUploaded": "Nicht hochgeladen"
     },
     "reviewSubmitForm": {
       "reviewDetails": "Bitte überprüfen Sie Ihre Antragsdetails vor dem Absenden.",
-      "submitting": "Wird gesendet..."
+      "submitting": "Wird gesendet...",
+      "loading": "Details werden geladen..."
     },
     "applicationSubmitted": "Antrag Gesendet!",
     "applicationSubmittedDesc": "Ihr Kreditantrag wurde erfolgreich übermittelt. Wir werden Sie in Kürze kontaktieren."
@@ -166,7 +206,8 @@
   },
   "formValidation": {
     "required": "Dieses Feld ist erforderlich.",
-    "invalidEmail": "Ungültige E-Mail-Adresse."
+    "invalidEmail": "Ungültige E-Mail-Adresse.",
+    "positiveNumber": "Muss eine positive Zahl sein."
   },
   "pdf": {
     "summary": "Zusammenfassung",
@@ -174,5 +215,6 @@
   },
   "currency": {
     "inr": "INR"
-  }
+  },
+  "N/A": "N/V"
 }

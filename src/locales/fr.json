@@ -45,19 +45,47 @@
         "allLoanTypes": "Tous les Types de Prêt",
         "interestRateRange": "Fourchette de Taux d'Intérêt",
         "minRate": "Taux Min.",
-        "maxRate": "Taux Max."
+        "maxRate": "Taux Max.",
+        "selectBankCategory": "Sélectionner Catégorie de Banque",
+        "allBankCategories": "Toutes Catégories",
+        "publicSector": "Secteur Public",
+        "privateSector": "Secteur Privé",
+        "smallFinanceBank": "Petite Banque de Financement",
+        "paymentBank": "Banque de Paiement",
+        "nbfc": "NBFC",
+        "foreignBank": "Banque Étrangère"
       },
       "downloadCsv": "Télécharger CSV",
       "tooltip": {
         "tenure": "Durée : {{min}} - {{max}} mois",
         "maxAmount": "Montant Max : {{amount}}",
-        "processingFee": "Frais de Dossier : {{fee}}"
+        "processingFee": "Frais de Dossier : {{fee}}",
+        "rateType": "Type de Taux : {{type}}"
       },
       "noResults": "Aucun produit de prêt ne correspond à vos filtres actuels."
     },
     "themeToggle": {
-      "light": "Mode Clair",
-      "dark": "Mode Sombre"
+      "light": "Passer en Mode Clair",
+      "dark": "Passer en Mode Sombre",
+      "toggle": "Changer de thème"
+    },
+    "keyRateStatistics": {
+      "title": "Statistiques Clés des Taux",
+      "description": "Résumé des taux d'intérêt basé sur les filtres actuels.",
+      "overallAvgRate": "Taux Moyen Global",
+      "overallMinRate": "Taux Minimum Global",
+      "overallMaxRate": "Taux Maximum Global",
+      "lowestAvgRateLoanType": "Type de Prêt le Plus Compétitif",
+      "highestAvgRateLoanType": "Type de Prêt le Plus Cher",
+      "avgRateSuffix": "Taux Moyen",
+      "noData": "Pas assez de données pour les statistiques."
+    },
+    "bankRatesComparisonChart": {
+      "title": "Comparaison des Taux Bancaires pour le Type de Prêt Sélectionné",
+      "description": "Sélectionnez un type de prêt pour voir comment les taux d'intérêt se comparent entre différentes banques.",
+      "selectLoanTypePlaceholder": "Sélectionnez un Type de Prêt à Comparer",
+      "noData": "Aucune donnée disponible pour le type de prêt et les filtres sélectionnés.",
+      "yAxisLabel": "Taux d'Intérêt (%)"
     }
   },
   "loanTypes": {
@@ -85,6 +113,15 @@
       "name": "Prêt Commercial",
       "description": "Alimentez la croissance de votre entreprise avec nos prêts sur mesure.",
       "processingFee": "1-2,5% du montant du prêt, soumis à conditions"
+    },
+    "gold": {
+      "name": "Prêt sur Or",
+      "description": "Utilisez vos actifs en or pour des besoins financiers immédiats.",
+      "processingFee": "0,5-1,5% du montant du prêt"
+    },
+    "rateTypes": {
+      "fixed": "Fixe",
+      "floating": "Flottant"
     }
   },
   "loanApplication": {
@@ -99,6 +136,7 @@
     "previous": "Précédent",
     "submit": "Soumettre la Demande",
     "selectLoanType": "Sélectionner le Type de Prêt",
+    "selectLoanTypePlaceholder": "Choisissez un type de prêt...",
     "personalDetailsForm": {
       "fullName": "Nom Complet",
       "fullNamePlaceholder": "Entrez votre nom complet",
@@ -109,7 +147,7 @@
     },
     "incomeDetailsForm": {
       "monthlyIncome": "Revenu Mensuel (INR)",
-      "monthlyIncomePlaceholder": "Entrez votre revenu mensuel",
+      "monthlyIncomePlaceholderINR": "Ex: 50000",
       "employmentStatus": "Statut d'Emploi",
       "employmentStatusPlaceholder": "Sélectionnez le statut d'emploi",
       "employed": "Employé",
@@ -119,11 +157,13 @@
     "documentUploadForm": {
       "idProof": "Justificatif d'Identité",
       "addressProof": "Justificatif de Domicile",
-      "uploadHint": "Cliquez ou faites glisser un fichier dans cette zone pour télécharger"
+      "uploadHint": "Cliquez ou faites glisser un fichier dans cette zone pour télécharger",
+      "notUploaded": "Non téléchargé"
     },
     "reviewSubmitForm": {
       "reviewDetails": "Veuillez vérifier les détails de votre demande avant de soumettre.",
-      "submitting": "Soumission en cours..."
+      "submitting": "Soumission en cours...",
+      "loading": "Chargement des détails..."
     },
     "applicationSubmitted": "Demande Soumise!",
     "applicationSubmittedDesc": "Votre demande de prêt a été soumise avec succès. Nous vous contacterons sous peu."
@@ -166,7 +206,8 @@
   },
   "formValidation": {
     "required": "Ce champ est requis.",
-    "invalidEmail": "Adresse e-mail invalide."
+    "invalidEmail": "Adresse e-mail invalide.",
+    "positiveNumber": "Doit être un nombre positif."
   },
   "pdf": {
     "summary": "Résumé",
@@ -174,5 +215,6 @@
   },
   "currency": {
     "inr": "INR"
-  }
+  },
+  "N/A": "N/A"
 }

@@ -45,19 +45,47 @@
         "allLoanTypes": "అన్ని రుణ రకాలు",
         "interestRateRange": "వడ్డీ రేటు పరిధి",
         "minRate": "కనిష్ట రేటు",
-        "maxRate": "గరిష్ట రేటు"
+        "maxRate": "గరిష్ట రేటు",
+        "selectBankCategory": "బ్యాంక్ వర్గాన్ని ఎంచుకోండి",
+        "allBankCategories": "అన్ని వర్గాలు",
+        "publicSector": "ప్రభుత్వ రంగం",
+        "privateSector": "ప్రైవేట్ రంగం",
+        "smallFinanceBank": "చిన్న ఫైనాన్స్ బ్యాంక్",
+        "paymentBank": "చెల్లింపు బ్యాంక్",
+        "nbfc": "NBFC",
+        "foreignBank": "విదేశీ బ్యాంక్"
       },
       "downloadCsv": "CSV డౌన్‌లోడ్ చేయండి",
       "tooltip": {
         "tenure": "కాలపరిమితి: {{min}} - {{max}} నెలలు",
         "maxAmount": "గరిష్ట మొత్తం: {{amount}}",
-        "processingFee": "ప్రాసెసింగ్ ఫీజు: {{fee}}"
+        "processingFee": "ప్రాసెసింగ్ ఫీజు: {{fee}}",
+        "rateType": "రేటు రకం: {{type}}"
       },
       "noResults": "మీ ప్రస్తుత ఫిల్టర్‌లకు ఏ రుణ ఉత్పత్తులు సరిపోలడం లేదు."
     },
     "themeToggle": {
-      "light": "లైట్ మోడ్",
-      "dark": "డార్క్ మోడ్"
+      "light": "లైట్ మోడ్‌కు మారండి",
+      "dark": "డార్క్ మోడ్‌కు మారండి",
+      "toggle": "థీమ్‌ను టోగుల్ చేయండి"
+    },
+    "keyRateStatistics": {
+      "title": "కీలక రేటు గణాంకాలు",
+      "description": "ప్రస్తుత ఫిల్టర్‌ల ఆధారంగా వడ్డీ రేట్ల సారాంశం.",
+      "overallAvgRate": "మొత్తం సగటు రేటు",
+      "overallMinRate": "మొత్తం కనిష్ట రేటు",
+      "overallMaxRate": "మొత్తం గరిష్ట రేటు",
+      "lowestAvgRateLoanType": "అత్యంత పోటీతత్వ రుణ రకం",
+      "highestAvgRateLoanType": "అత్యంత ఖరీదైన రుణ రకం",
+      "avgRateSuffix": "సగటు రేటు",
+      "noData": "గణాంకాలకు తగినంత డేటా లేదు."
+    },
+    "bankRatesComparisonChart": {
+      "title": "ఎంచుకున్న రుణ రకం కోసం బ్యాంక్ రేట్ల పోలిక",
+      "description": "వివిధ బ్యాంకుల మధ్య వడ్డీ రేట్లు ఎలా పోల్చబడతాయో చూడటానికి రుణ రకాన్ని ఎంచుకోండి.",
+      "selectLoanTypePlaceholder": "పోల్చడానికి రుణ రకాన్ని ఎంచుకోండి",
+      "noData": "ఎంచుకున్న రుణ రకం మరియు ఫిల్టర్‌ల కోసం డేటా అందుబాటులో లేదు.",
+      "yAxisLabel": "వడ్డీ రేటు (%)"
     }
   },
   "loanTypes": {
@@ -85,6 +113,15 @@
       "name": "వ్యాపార రుణం",
       "description": "మా అనుకూల రుణాలతో మీ వ్యాపార వృద్ధికి ఇంధనం నింపండి.",
       "processingFee": "రుణ మొత్తంలో 1-2.5%, నిబంధనలకు లోబడి"
+    },
+    "gold": {
+      "name": "బంగారు రుణం",
+      "description": "తక్షణ ఆర్థిక అవసరాల కోసం మీ బంగారు ఆస్తులను పరపతి చేయండి.",
+      "processingFee": "రుణ మొత్తంలో 0.5-1.5%"
+    },
+    "rateTypes": {
+      "fixed": "స్థిర",
+      "floating": "తేలియాడే"
     }
   },
   "loanApplication": {
@@ -99,6 +136,7 @@
     "previous": "మునుపటి",
     "submit": "దరఖాస్తును సమర్పించండి",
     "selectLoanType": "రుణ రకాన్ని ఎంచుకోండి",
+    "selectLoanTypePlaceholder": "రుణ రకాన్ని ఎంచుకోండి...",
     "personalDetailsForm": {
       "fullName": "పూర్తి పేరు",
       "fullNamePlaceholder": "మీ పూర్తి పేరును నమోదు చేయండి",
@@ -109,7 +147,7 @@
     },
     "incomeDetailsForm": {
       "monthlyIncome": "నెలవారీ ఆదాయం (INR)",
-      "monthlyIncomePlaceholder": "మీ నెలవారీ ఆదాయాన్ని నమోదు చేయండి",
+      "monthlyIncomePlaceholderINR": "ఉదా., 50000",
       "employmentStatus": "ఉద్యోగ స్థితి",
       "employmentStatusPlaceholder": "ఉద్యోగ స్థితిని ఎంచుకోండి",
       "employed": "ఉద్యోగి",
@@ -119,11 +157,13 @@
     "documentUploadForm": {
       "idProof": "గుర్తింపు రుజువు",
       "addressProof": "చిరునామా రుజువు",
-      "uploadHint": "అప్‌లోడ్ చేయడానికి ఈ ప్రాంతానికి ఫైల్‌ను క్లిక్ చేయండి లేదా లాగండి"
+      "uploadHint": "అప్‌లోడ్ చేయడానికి ఈ ప్రాంతానికి ఫైల్‌ను క్లిక్ చేయండి లేదా లాగండి",
+      "notUploaded": "అప్‌లోడ్ చేయబడలేదు"
     },
     "reviewSubmitForm": {
       "reviewDetails": "సమర్పించే ముందు దయచేసి మీ దరఖాస్తు వివరాలను సమీక్షించండి.",
-      "submitting": "సమర్పిస్తోంది..."
+      "submitting": "సమర్పిస్తోంది...",
+      "loading": "వివరాలు లోడ్ అవుతున్నాయి..."
     },
     "applicationSubmitted": "దరఖాస్తు సమర్పించబడింది!",
     "applicationSubmittedDesc": "మీ రుణ దరఖాస్తు విజయవంతంగా సమర్పించబడింది. మేము త్వరలో మిమ్మల్ని సంప్రదిస్తాము."
@@ -166,7 +206,8 @@
   },
   "formValidation": {
     "required": "ఈ ఫీల్డ్ అవసరం.",
-    "invalidEmail": "చెల్లని ఇమెయిల్ చిరునామా."
+    "invalidEmail": "చెల్లని ఇమెయిల్ చిరునామా.",
+    "positiveNumber": "ధనాత్మక సంఖ్య అయి ఉండాలి."
   },
   "pdf": {
     "summary": "సారాంశం",
@@ -174,5 +215,6 @@
   },
   "currency": {
     "inr": "INR"
-  }
+  },
+  "N/A": "N/A"
 }

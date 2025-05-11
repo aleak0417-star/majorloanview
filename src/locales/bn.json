@@ -45,19 +45,47 @@
         "allLoanTypes": "সকল ঋণের প্রকার",
         "interestRateRange": "সুদের হারের পরিসর",
         "minRate": "সর্বনিম্ন হার",
-        "maxRate": "সর্বোচ্চ হার"
+        "maxRate": "সর্বোচ্চ হার",
+        "selectBankCategory": "ব্যাংকের বিভাগ নির্বাচন করুন",
+        "allBankCategories": "সকল বিভাগ",
+        "publicSector": "সরকারি খাত",
+        "privateSector": "বেসরকারি খাত",
+        "smallFinanceBank": "ক্ষুদ্র অর্থ ব্যাংক",
+        "paymentBank": "পেমেন্ট ব্যাংক",
+        "nbfc": "এনবিএফসি",
+        "foreignBank": "বিদেশী ব্যাংক"
       },
       "downloadCsv": "CSV ডাউনলোড করুন",
       "tooltip": {
         "tenure": "মেয়াদ: {{min}} - {{max}} মাস",
         "maxAmount": "সর্বোচ্চ পরিমাণ: {{amount}}",
-        "processingFee": "প্রসেসিং ফি: {{fee}}"
+        "processingFee": "প্রসেসিং ফি: {{fee}}",
+        "rateType": "হারের প্রকার: {{type}}"
       },
       "noResults": "আপনার বর্তমান ফিল্টারগুলির সাথে কোনও ঋণ পণ্য মেলেনি।"
     },
     "themeToggle": {
-      "light": "লাইট মোড",
-      "dark": "ডার্ক মোড"
+      "light": "লাইট মোডে স্যুইচ করুন",
+      "dark": "ডার্ক মোডে স্যুইচ করুন",
+      "toggle": "থিম পরিবর্তন করুন"
+    },
+    "keyRateStatistics": {
+      "title": "মূল হার পরিসংখ্যান",
+      "description": "বর্তমান ফিল্টারগুলির উপর ভিত্তি করে সুদের হারের সারাংশ।",
+      "overallAvgRate": "সামগ্রিক গড় হার",
+      "overallMinRate": "সামগ্রিক সর্বনিম্ন হার",
+      "overallMaxRate": "সামগ্রিক সর্বোচ্চ হার",
+      "lowestAvgRateLoanType": "সবচেয়ে প্রতিযোগিতামূলক ঋণের প্রকার",
+      "highestAvgRateLoanType": "সবচেয়ে ব্যয়বহুল ঋণের প্রকার",
+      "avgRateSuffix": "গড় হার",
+      "noData": "পরিসংখ্যানের জন্য পর্যাপ্ত ডেটা নেই।"
+    },
+    "bankRatesComparisonChart": {
+      "title": "নির্বাচিত ঋণের প্রকারের জন্য ব্যাংক হারের তুলনা",
+      "description": "বিভিন্ন ব্যাংকের মধ্যে সুদের হার কীভাবে তুলনা করা হয় তা দেখতে একটি ঋণের প্রকার নির্বাচন করুন।",
+      "selectLoanTypePlaceholder": "তুলনা করার জন্য একটি ঋণের প্রকার নির্বাচন করুন",
+      "noData": "নির্বাচিত ঋণের প্রকার এবং ফিল্টারগুলির জন্য কোনও ডেটা উপলব্ধ নেই।",
+      "yAxisLabel": "সুদের হার (%)"
     }
   },
   "loanTypes": {
@@ -85,6 +113,15 @@
       "name": "ব্যবসা ঋণ",
       "description": "আমাদের উপযোগী ঋণ দিয়ে আপনার ব্যবসার বৃদ্ধিকে উৎসাহিত করুন।",
       "processingFee": "ঋণের পরিমাণের ১-২.৫%, শর্তাবলী প্রযোজ্য"
+    },
+    "gold": {
+      "name": "সোনা ঋণ",
+      "description": "অবিলম্বে আর্থিক প্রয়োজনের জন্য আপনার সোনার সম্পদ ব্যবহার করুন।",
+      "processingFee": "ঋণের পরিমাণের ০.৫-১.৫%"
+    },
+    "rateTypes": {
+      "fixed": "স্থির",
+      "floating": "পরিবর্তনশীল"
     }
   },
   "loanApplication": {
@@ -99,6 +136,7 @@
     "previous": "পূর্ববর্তী",
     "submit": "আবেদন জমা দিন",
     "selectLoanType": "ঋণের প্রকার নির্বাচন করুন",
+    "selectLoanTypePlaceholder": "একটি ঋণের প্রকার নির্বাচন করুন...",
     "personalDetailsForm": {
       "fullName": "পুরো নাম",
       "fullNamePlaceholder": "আপনার পুরো নাম লিখুন",
@@ -109,7 +147,7 @@
     },
     "incomeDetailsForm": {
       "monthlyIncome": "মাসিক আয় (INR)",
-      "monthlyIncomePlaceholder": "আপনার মাসিক আয় লিখুন",
+      "monthlyIncomePlaceholderINR": "যেমন, ৫০০০০",
       "employmentStatus": "কর্মসংস্থানের অবস্থা",
       "employmentStatusPlaceholder": "কর্মসংস্থানের অবস্থা নির্বাচন করুন",
       "employed": "কর্মরত",
@@ -119,11 +157,13 @@
     "documentUploadForm": {
       "idProof": "পরিচয়পত্র",
       "addressProof": "ঠিকানার প্রমাণ",
-      "uploadHint": "আপলোড করতে এই এলাকায় ফাইল ক্লিক করুন বা টেনে আনুন"
+      "uploadHint": "আপলোড করতে এই এলাকায় ফাইল ক্লিক করুন বা টেনে আনুন",
+      "notUploaded": "আপলোড করা হয়নি"
     },
     "reviewSubmitForm": {
       "reviewDetails": "জমা দেওয়ার আগে অনুগ্রহ করে আপনার আবেদনের বিবরণ পর্যালোচনা করুন।",
-      "submitting": "জমা দেওয়া হচ্ছে..."
+      "submitting": "জমা দেওয়া হচ্ছে...",
+      "loading": "বিবরণ লোড হচ্ছে..."
     },
     "applicationSubmitted": "আবেদন জমা দেওয়া হয়েছে!",
     "applicationSubmittedDesc": "আপনার ঋণ আবেদন সফলভাবে জমা দেওয়া হয়েছে। আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।"
@@ -166,7 +206,8 @@
   },
   "formValidation": {
     "required": "এই ক্ষেত্রটি প্রয়োজনীয়।",
-    "invalidEmail": "অবৈধ ইমেইল ঠিকানা।"
+    "invalidEmail": "অবৈধ ইমেইল ঠিকানা।",
+    "positiveNumber": "একটি ধনাত্মক সংখ্যা হতে হবে।"
   },
   "pdf": {
     "summary": "সারাংশ",
@@ -174,5 +215,6 @@
   },
   "currency": {
     "inr": "টাকা"
-  }
+  },
+  "N/A": "N/A"
 }

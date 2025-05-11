@@ -45,19 +45,47 @@
         "allLoanTypes": "બધા લોનના પ્રકાર",
         "interestRateRange": "વ્યાજ દરની શ્રેણી",
         "minRate": "ન્યૂનતમ દર",
-        "maxRate": "મહત્તમ દર"
+        "maxRate": "મહત્તમ દર",
+        "selectBankCategory": "બેંક શ્રેણી પસંદ કરો",
+        "allBankCategories": "બધી શ્રેણીઓ",
+        "publicSector": "જાહેર ક્ષેત્ર",
+        "privateSector": "ખાનગી ક્ષેત્ર",
+        "smallFinanceBank": "નાની ફાયનાન્સ બેંક",
+        "paymentBank": "પેમેન્ટ બેંક",
+        "nbfc": "NBFC",
+        "foreignBank": "વિદેશી બેંક"
       },
       "downloadCsv": "CSV ડાઉનલોડ કરો",
       "tooltip": {
         "tenure": "મુદત: {{min}} - {{max}} મહિના",
         "maxAmount": "મહત્તમ રકમ: {{amount}}",
-        "processingFee": "પ્રોસેસિંગ ફી: {{fee}}"
+        "processingFee": "પ્રોસેસિંગ ફી: {{fee}}",
+        "rateType": "દરનો પ્રકાર: {{type}}"
       },
       "noResults": "તમારા વર્તમાન ફિલ્ટર્સ સાથે કોઈ લોન ઉત્પાદનો મેળ ખાતા નથી."
     },
     "themeToggle": {
-      "light": "લાઇટ મોડ",
-      "dark": "ડાર્ક મોડ"
+      "light": "લાઇટ મોડ પર સ્વિચ કરો",
+      "dark": "ડાર્ક મોડ પર સ્વિચ કરો",
+      "toggle": "થીમ ટૉગલ કરો"
+    },
+    "keyRateStatistics": {
+      "title": "મુખ્ય દર આંકડા",
+      "description": "વર્તમાન ફિલ્ટર્સ પર આધારિત વ્યાજ દરોનો સારાંશ.",
+      "overallAvgRate": "એકંદરે સરેરાશ દર",
+      "overallMinRate": "એકંદરે ન્યૂનતમ દર",
+      "overallMaxRate": "એકંદરે મહત્તમ દર",
+      "lowestAvgRateLoanType": "સૌથી વધુ સ્પર્ધાત્મક લોન પ્રકાર",
+      "highestAvgRateLoanType": "સૌથી મોંઘો લોન પ્રકાર",
+      "avgRateSuffix": "સરેરાશ દર",
+      "noData": "આંકડા માટે પૂરતો ડેટા નથી."
+    },
+    "bankRatesComparisonChart": {
+      "title": "પસંદ કરેલ લોન પ્રકાર માટે બેંક દરોની સરખામણી",
+      "description": "વિવિધ બેંકો વચ્ચે વ્યાજ દરો કેવી રીતે સરખાવવામાં આવે છે તે જોવા માટે લોનનો પ્રકાર પસંદ કરો.",
+      "selectLoanTypePlaceholder": "સરખામણી કરવા માટે લોનનો પ્રકાર પસંદ કરો",
+      "noData": "પસંદ કરેલ લોન પ્રકાર અને ફિલ્ટર્સ માટે કોઈ ડેટા ઉપલબ્ધ નથી.",
+      "yAxisLabel": "વ્યાજ દર (%)"
     }
   },
   "loanTypes": {
@@ -85,6 +113,15 @@
       "name": "બિઝનેસ લોન",
       "description": "અમારી અનુરૂપ લોન વડે તમારા વ્યવસાય વૃદ્ધિને વેગ આપો.",
       "processingFee": "લોનની રકમના 1-2.5%, શરતોને આધીન"
+    },
+    "gold": {
+      "name": "ગોલ્ડ લોન",
+      "description": "તાત્કાલિક નાણાકીય જરૂરિયાતો માટે તમારી સોનાની સંપત્તિનો લાભ લો.",
+      "processingFee": "લોનની રકમના 0.5-1.5%"
+    },
+    "rateTypes": {
+      "fixed": "સ્થિર",
+      "floating": "ફ્લોટિંગ"
     }
   },
   "loanApplication": {
@@ -99,6 +136,7 @@
     "previous": "પાછલું",
     "submit": "અરજી સબમિટ કરો",
     "selectLoanType": "લોનનો પ્રકાર પસંદ કરો",
+    "selectLoanTypePlaceholder": "લોનનો પ્રકાર પસંદ કરો...",
     "personalDetailsForm": {
       "fullName": "પૂરું નામ",
       "fullNamePlaceholder": "તમારું પૂરું નામ દાખલ કરો",
@@ -109,7 +147,7 @@
     },
     "incomeDetailsForm": {
       "monthlyIncome": "માસિક આવક (INR)",
-      "monthlyIncomePlaceholder": "તમારી માસિક આવક દાખલ કરો",
+      "monthlyIncomePlaceholderINR": "દા.ત., 50000",
       "employmentStatus": "રોજગારની સ્થિતિ",
       "employmentStatusPlaceholder": "રોજગારની સ્થિતિ પસંદ કરો",
       "employed": "નોકરીયાત",
@@ -119,11 +157,13 @@
     "documentUploadForm": {
       "idProof": "ઓળખનો પુરાવો",
       "addressProof": "સરનામાનો પુરાવો",
-      "uploadHint": "અપલોડ કરવા માટે આ વિસ્તારમાં ફાઇલ પર ક્લિક કરો અથવા ખેંચો"
+      "uploadHint": "અપલોડ કરવા માટે આ વિસ્તારમાં ફાઇલ પર ક્લિક કરો અથવા ખેંચો",
+      "notUploaded": "અપલોડ કરેલ નથી"
     },
     "reviewSubmitForm": {
       "reviewDetails": "સબમિટ કરતા પહેલા કૃપા કરીને તમારી અરજીની વિગતોની સમીક્ષા કરો.",
-      "submitting": "સબમિટ કરી રહ્યાં છીએ..."
+      "submitting": "સબમિટ કરી રહ્યાં છીએ...",
+      "loading": "વિગતો લોડ કરી રહ્યાં છીએ..."
     },
     "applicationSubmitted": "અરજી સબમિટ થઈ!",
     "applicationSubmittedDesc": "તમારી લોન અરજી સફળતાપૂર્વક સબમિટ કરવામાં આવી છે. અમે ટૂંક સમયમાં તમારો સંપર્ક કરીશું."
@@ -166,7 +206,8 @@
   },
   "formValidation": {
     "required": "આ ક્ષેત્ર જરૂરી છે.",
-    "invalidEmail": "અમાન્ય ઈમેલ સરનામું."
+    "invalidEmail": "અમાન્ય ઈમેલ સરનામું.",
+    "positiveNumber": "ધન સંખ્યા હોવી જોઈએ."
   },
   "pdf": {
     "summary": "સારાંશ",
@@ -174,5 +215,6 @@
   },
   "currency": {
     "inr": "INR"
-  }
+  },
+  "N/A": "N/A"
 }

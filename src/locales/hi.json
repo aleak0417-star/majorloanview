@@ -45,19 +45,47 @@
         "allLoanTypes": "सभी ऋण प्रकार",
         "interestRateRange": "ब्याज दर सीमा",
         "minRate": "न्यूनतम दर",
-        "maxRate": "अधिकतम दर"
+        "maxRate": "अधिकतम दर",
+        "selectBankCategory": "बैंक श्रेणी चुनें",
+        "allBankCategories": "सभी श्रेणियाँ",
+        "publicSector": "सार्वजनिक क्षेत्र",
+        "privateSector": "निजी क्षेत्र",
+        "smallFinanceBank": "लघु वित्त बैंक",
+        "paymentBank": "भुगतान बैंक",
+        "nbfc": "एनबीएफसी",
+        "foreignBank": "विदेशी बैंक"
       },
       "downloadCsv": "CSV डाउनलोड करें",
       "tooltip": {
         "tenure": "अवधि: {{min}} - {{max}} महीने",
         "maxAmount": "अधिकतम राशि: {{amount}}",
-        "processingFee": "प्रसंस्करण शुल्क: {{fee}}"
+        "processingFee": "प्रसंस्करण शुल्क: {{fee}}",
+        "rateType": "दर प्रकार: {{type}}"
       },
       "noResults": "आपके वर्तमान फ़िल्टर से कोई ऋण उत्पाद मेल नहीं खाता।"
     },
     "themeToggle": {
-      "light": "लाइट मोड",
-      "dark": "डार्क मोड"
+      "light": "लाइट मोड में बदलें",
+      "dark": "डार्क मोड में बदलें",
+      "toggle": "थीम बदलें"
+    },
+    "keyRateStatistics": {
+      "title": "मुख्य दर सांख्यिकी",
+      "description": "वर्तमान फ़िल्टर के आधार पर ब्याज दरों का सारांश।",
+      "overallAvgRate": "समग्र औसत दर",
+      "overallMinRate": "समग्र न्यूनतम दर",
+      "overallMaxRate": "समग्र अधिकतम दर",
+      "lowestAvgRateLoanType": "सबसे प्रतिस्पर्धी ऋण प्रकार",
+      "highestAvgRateLoanType": "सबसे महंगा ऋण प्रकार",
+      "avgRateSuffix": "औसत दर",
+      "noData": "सांख्यिकी के लिए पर्याप्त डेटा नहीं।"
+    },
+    "bankRatesComparisonChart": {
+      "title": "चयनित ऋण प्रकार के लिए बैंक दरों की तुलना",
+      "description": "विभिन्न बैंकों के बीच ब्याज दरें कैसे तुलना करती हैं, यह देखने के लिए एक ऋण प्रकार चुनें।",
+      "selectLoanTypePlaceholder": "तुलना करने के लिए एक ऋण प्रकार चुनें",
+      "noData": "चयनित ऋण प्रकार और फ़िल्टर के लिए कोई डेटा उपलब्ध नहीं है।",
+      "yAxisLabel": "ब्याज दर (%)"
     }
   },
   "loanTypes": {
@@ -85,6 +113,15 @@
       "name": "व्यापार ऋण",
       "description": "हमारे अनुरूप ऋणों के साथ अपने व्यवसाय के विकास को बढ़ावा दें।",
       "processingFee": "ऋण राशि का 1-2.5%, शर्तों के अधीन"
+    },
+    "gold": {
+      "name": "स्वर्ण ऋण",
+      "description": "तत्काल वित्तीय जरूरतों के लिए अपनी स्वर्ण संपत्ति का लाभ उठाएं।",
+      "processingFee": "ऋण राशि का 0.5-1.5%"
+    },
+    "rateTypes": {
+      "fixed": "निश्चित",
+      "floating": "अस्थिर"
     }
   },
   "loanApplication": {
@@ -99,6 +136,7 @@
     "previous": "पिछला",
     "submit": "आवेदन जमा करें",
     "selectLoanType": "ऋण का प्रकार चुनें",
+    "selectLoanTypePlaceholder": "एक ऋण प्रकार चुनें...",
     "personalDetailsForm": {
       "fullName": "पूरा नाम",
       "fullNamePlaceholder": "अपना पूरा नाम दर्ज करें",
@@ -109,7 +147,7 @@
     },
     "incomeDetailsForm": {
       "monthlyIncome": "मासिक आय (INR)",
-      "monthlyIncomePlaceholder": "अपनी मासिक आय दर्ज करें",
+      "monthlyIncomePlaceholderINR": "जैसे, 50000",
       "employmentStatus": "रोजगार की स्थिति",
       "employmentStatusPlaceholder": "रोजगार की स्थिति चुनें",
       "employed": "कार्यरत",
@@ -119,11 +157,13 @@
     "documentUploadForm": {
       "idProof": "पहचान प्रमाण",
       "addressProof": "पता प्रमाण",
-      "uploadHint": "अपलोड करने के लिए फ़ाइल पर क्लिक करें या खींचें"
+      "uploadHint": "अपलोड करने के लिए फ़ाइल पर क्लिक करें या खींचें",
+      "notUploaded": "अपलोड नहीं किया गया"
     },
     "reviewSubmitForm": {
       "reviewDetails": "कृपया जमा करने से पहले अपने आवेदन विवरण की समीक्षा करें।",
-      "submitting": "जमा किया जा रहा है..."
+      "submitting": "जमा किया जा रहा है...",
+      "loading": "विवरण लोड हो रहे हैं..."
     },
     "applicationSubmitted": "आवेदन जमा हो गया!",
     "applicationSubmittedDesc": "आपका ऋण आवेदन सफलतापूर्वक जमा कर दिया गया है। हम जल्द ही आपसे संपर्क करेंगे।"
@@ -143,7 +183,7 @@
     "enterAllDetails": "कृपया ऋण राशि, अवधि दर्ज करें, और ब्याज दर चुनें/दर्ज करें।",
     "clickToCalculateEMI": "मासिक भुगतान देखने के लिए 'EMI की गणना करें' पर क्लिक करें।",
     "usingSelectedRate": "चयनित ऋण प्रकार दर का उपयोग करते हुए: {{rate}}%",
-    "selectOrEnterRate": "उपरोक्त तालिका से एक ऋण प्रकार चुनें या मैन्युअल रूप से ब्याज दर दर्ज करें。",
+    "selectOrEnterRate": "उपरोक्त तालिका से एक ऋण प्रकार चुनें या मैन्युअल रूप से ब्याज दर दर्ज करें।",
     "calculateEMIButton": "EMI की गणना करें"
   },
   "interestRatesPage": {
@@ -166,7 +206,8 @@
   },
   "formValidation": {
     "required": "यह फ़ील्ड आवश्यक है।",
-    "invalidEmail": "अमान्य ईमेल पता।"
+    "invalidEmail": "अमान्य ईमेल पता।",
+    "positiveNumber": "एक सकारात्मक संख्या होनी चाहिए।"
   },
   "pdf": {
     "summary": "सारांश",
@@ -174,5 +215,6 @@
   },
   "currency": {
     "inr": "INR"
-  }
+  },
+  "N/A": "N/A"
 }

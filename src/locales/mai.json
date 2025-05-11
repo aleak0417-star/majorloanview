@@ -45,19 +45,47 @@
         "allLoanTypes": "All Loan Types",
         "interestRateRange": "Interest Rate Range",
         "minRate": "Min Rate",
-        "maxRate": "Max Rate"
+        "maxRate": "Max Rate",
+        "selectBankCategory": "Select Bank Category",
+        "allBankCategories": "All Categories",
+        "publicSector": "Public Sector",
+        "privateSector": "Private Sector",
+        "smallFinanceBank": "Small Finance Bank",
+        "paymentBank": "Payment Bank",
+        "nbfc": "NBFC",
+        "foreignBank": "Foreign Bank"
       },
       "downloadCsv": "Download CSV",
       "tooltip": {
         "tenure": "Tenure: {{min}} - {{max}} months",
         "maxAmount": "Max Amount: {{amount}}",
-        "processingFee": "Processing Fee: {{fee}}"
+        "processingFee": "Processing Fee: {{fee}}",
+        "rateType": "Rate Type: {{type}}"
       },
        "noResults": "No loan products match your current filters."
     },
     "themeToggle": {
-      "light": "Light Mode",
-      "dark": "Dark Mode"
+      "light": "Switch to Light Mode",
+      "dark": "Switch to Dark Mode",
+      "toggle": "Toggle theme"
+    },
+    "keyRateStatistics": {
+      "title": "Key Rate Statistics",
+      "description": "Summary of interest rates based on current filters.",
+      "overallAvgRate": "Overall Avg. Rate",
+      "overallMinRate": "Overall Min. Rate",
+      "overallMaxRate": "Overall Max. Rate",
+      "lowestAvgRateLoanType": "Most Competitive Loan Type",
+      "highestAvgRateLoanType": "Most Expensive Loan Type",
+      "avgRateSuffix": "Avg. Rate",
+      "noData": "Not enough data for statistics."
+    },
+    "bankRatesComparisonChart": {
+      "title": "Bank Rates Comparison for Selected Loan Type",
+      "description": "Select a loan type to see how interest rates compare across different banks.",
+      "selectLoanTypePlaceholder": "Select a Loan Type to Compare",
+      "noData": "No data available for the selected loan type and filters.",
+      "yAxisLabel": "Interest Rate (%)"
     }
   },
   "loanTypes": {
@@ -85,6 +113,15 @@
       "name": "Business Loan",
       "description": "Fuel your business growth with our tailored loans.",
       "processingFee": "1-2.5% of loan amount, subject to terms"
+    },
+    "gold": {
+      "name": "Gold Loan",
+      "description": "Leverage your gold assets for immediate financial needs.",
+      "processingFee": "0.5-1.5% of loan amount"
+    },
+    "rateTypes": {
+      "fixed": "Fixed",
+      "floating": "Floating"
     }
   },
   "loanApplication": {
@@ -99,6 +136,7 @@
     "previous": "Previous",
     "submit": "Submit Application",
     "selectLoanType": "Select Loan Type",
+    "selectLoanTypePlaceholder": "Choose a loan type...",
     "personalDetailsForm": {
       "fullName": "Full Name",
       "fullNamePlaceholder": "Enter your full name",
@@ -109,7 +147,7 @@
     },
     "incomeDetailsForm": {
       "monthlyIncome": "Monthly Income (INR)",
-      "monthlyIncomePlaceholder": "Enter your monthly income",
+      "monthlyIncomePlaceholderINR": "e.g., 50000",
       "employmentStatus": "Employment Status",
       "employmentStatusPlaceholder": "Select employment status",
       "employed": "Employed",
@@ -119,11 +157,13 @@
     "documentUploadForm": {
       "idProof": "ID Proof",
       "addressProof": "Address Proof",
-      "uploadHint": "Click or drag file to this area to upload"
+      "uploadHint": "Click or drag file to this area to upload",
+      "notUploaded": "Not Uploaded"
     },
     "reviewSubmitForm": {
       "reviewDetails": "Please review your application details before submitting.",
-      "submitting": "Submitting..."
+      "submitting": "Submitting...",
+      "loading": "Loading details..."
     },
     "applicationSubmitted": "Application Submitted!",
     "applicationSubmittedDesc": "Your loan application has been successfully submitted. We will contact you shortly."
@@ -166,7 +206,8 @@
   },
   "formValidation": {
     "required": "This field is required.",
-    "invalidEmail": "Invalid email address."
+    "invalidEmail": "Invalid email address.",
+    "positiveNumber": "Must be a positive number."
   },
   "pdf": {
     "summary": "Summary",
@@ -174,5 +215,6 @@
   },
   "currency": {
     "inr": "INR"
-  }
+  },
+  "N/A": "N/A"
 }

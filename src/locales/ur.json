@@ -45,19 +45,47 @@
         "allLoanTypes": "تمام قرض کی قسمیں",
         "interestRateRange": "سود کی شرح کی حد",
         "minRate": "کم از کم شرح",
-        "maxRate": "زیادہ سے زیادہ شرح"
+        "maxRate": "زیادہ سے زیادہ شرح",
+        "selectBankCategory": "بینک کیٹیگری منتخب کریں",
+        "allBankCategories": "تمام کیٹیگریز",
+        "publicSector": "عوامی شعبہ",
+        "privateSector": "نجی شعبہ",
+        "smallFinanceBank": "چھوٹا مالیاتی بینک",
+        "paymentBank": "ادائیگی بینک",
+        "nbfc": "NBFC",
+        "foreignBank": "غیر ملکی بینک"
       },
       "downloadCsv": "CSV ڈاؤن لوڈ کریں",
       "tooltip": {
         "tenure": "مدت: {{min}} - {{max}} ماہ",
         "maxAmount": "زیادہ سے زیادہ رقم: {{amount}}",
-        "processingFee": "پروسیسنگ فیس: {{fee}}"
+        "processingFee": "پروسیسنگ فیس: {{fee}}",
+        "rateType": "شرح کی قسم: {{type}}"
       },
       "noResults": "آپ کے موجودہ فلٹرز سے کوئی قرض کی مصنوعات مماثل نہیں ہیں۔"
     },
     "themeToggle": {
-      "light": "لائٹ موڈ",
-      "dark": "ڈارک موڈ"
+      "light": "لائٹ موڈ میں تبدیل کریں",
+      "dark": "ڈارک موڈ میں تبدیل کریں",
+      "toggle": "تھیم تبدیل کریں"
+    },
+    "keyRateStatistics": {
+      "title": "کلیدی شرح کے اعدادوشمار",
+      "description": "موجودہ فلٹرز کی بنیاد پر سود کی شرحوں کا خلاصہ۔",
+      "overallAvgRate": "مجموعی اوسط شرح",
+      "overallMinRate": "مجموعی کم از کم شرح",
+      "overallMaxRate": "مجموعی زیادہ سے زیادہ شرح",
+      "lowestAvgRateLoanType": "سب سے زیادہ مسابقتی قرض کی قسم",
+      "highestAvgRateLoanType": "سب سے مہنگی قرض کی قسم",
+      "avgRateSuffix": "اوسط شرح",
+      "noData": "اعدادوشمار کے لئے کافی ڈیٹا نہیں ہے۔"
+    },
+    "bankRatesComparisonChart": {
+      "title": "منتخب کردہ قرض کی قسم کے لئے بینک کی شرحوں کا موازنہ",
+      "description": "مختلف بینکوں کے درمیان سود کی شرحیں کیسے موازنہ کرتی ہیں یہ دیکھنے کے لئے قرض کی قسم منتخب کریں۔",
+      "selectLoanTypePlaceholder": "موازنہ کرنے کے لئے قرض کی قسم منتخب کریں",
+      "noData": "منتخب کردہ قرض کی قسم اور فلٹرز کے لئے کوئی ڈیٹا دستیاب نہیں ہے۔",
+      "yAxisLabel": "سود کی شرح (%)"
     }
   },
   "loanTypes": {
@@ -85,6 +113,15 @@
       "name": "کاروباری قرض",
       "description": "ہمارے موزوں قرضوں کے ساتھ اپنے کاروبار کی ترقی کو فروغ دیں۔",
       "processingFee": "قرض کی رقم کا 1-2.5%، شرائط کے ساتھ مشروط"
+    },
+    "gold": {
+      "name": "سونے کا قرض",
+      "description": "فوری مالی ضروریات کے لئے اپنے سونے کے اثاثوں کا فائدہ اٹھائیں۔",
+      "processingFee": "قرض کی رقم کا 0.5-1.5%"
+    },
+    "rateTypes": {
+      "fixed": "مقررہ",
+      "floating": "تیرتا ہوا"
     }
   },
   "loanApplication": {
@@ -99,6 +136,7 @@
     "previous": "پچھلا",
     "submit": "درخواست جمع کروائیں",
     "selectLoanType": "قرض کی قسم منتخب کریں",
+    "selectLoanTypePlaceholder": "قرض کی قسم منتخب کریں...",
     "personalDetailsForm": {
       "fullName": "پورا نام",
       "fullNamePlaceholder": "اپنا پورا نام درج کریں",
@@ -109,7 +147,7 @@
     },
     "incomeDetailsForm": {
       "monthlyIncome": "ماہانہ آمدنی (INR)",
-      "monthlyIncomePlaceholder": "اپنی ماہانہ آمدنی درج کریں",
+      "monthlyIncomePlaceholderINR": "مثال کے طور پر، 50000",
       "employmentStatus": "ملازمت کی حیثیت",
       "employmentStatusPlaceholder": "ملازمت کی حیثیت منتخب کریں",
       "employed": "ملازم",
@@ -119,11 +157,13 @@
     "documentUploadForm": {
       "idProof": "شناختی ثبوت",
       "addressProof": "پتہ کا ثبوت",
-      "uploadHint": "اپ لوڈ کرنے کے لئے اس علاقے میں فائل پر کلک کریں یا گھسیٹیں"
+      "uploadHint": "اپ لوڈ کرنے کے لئے اس علاقے میں فائل پر کلک کریں یا گھسیٹیں",
+      "notUploaded": "اپ لوڈ نہیں کیا گیا"
     },
     "reviewSubmitForm": {
       "reviewDetails": "جمع کروانے سے پہلے براہ کرم اپنی درخواست کی تفصیلات کا جائزہ لیں۔",
-      "submitting": "جمع کیا جا رہا ہے..."
+      "submitting": "جمع کیا جا رہا ہے...",
+      "loading": "تفصیلات لوڈ ہو رہی ہیں..."
     },
     "applicationSubmitted": "درخواست جمع ہوگئی!",
     "applicationSubmittedDesc": "آپ کی قرض کی درخواست کامیابی کے ساتھ جمع کر دی گئی ہے۔ ہم جلد ہی آپ سے رابطہ کریں گے۔"
@@ -166,7 +206,8 @@
   },
   "formValidation": {
     "required": "یہ فیلڈ ضروری ہے۔",
-    "invalidEmail": "غلط ای میل ایڈریس۔"
+    "invalidEmail": "غلط ای میل ایڈریس۔",
+    "positiveNumber": "ایک مثبت عدد ہونا چاہیے۔"
   },
   "pdf": {
     "summary": "خلاصہ",
@@ -174,5 +215,6 @@
   },
   "currency": {
     "inr": "INR"
-  }
+  },
+  "N/A": "N/A"
 }

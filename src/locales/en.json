@@ -65,8 +65,9 @@
       "noResults": "No loan products match your current filters."
     },
     "themeToggle": {
-      "light": "Light Mode",
-      "dark": "Dark Mode"
+      "light": "Switch to Light Mode",
+      "dark": "Switch to Dark Mode",
+      "toggle": "Toggle theme"
     },
     "keyRateStatistics": {
       "title": "Key Rate Statistics",
@@ -135,6 +136,7 @@
     "previous": "Previous",
     "submit": "Submit Application",
     "selectLoanType": "Select Loan Type",
+    "selectLoanTypePlaceholder": "Choose a loan type...",
     "personalDetailsForm": {
       "fullName": "Full Name",
       "fullNamePlaceholder": "Enter your full name",
@@ -145,7 +147,7 @@
     },
     "incomeDetailsForm": {
       "monthlyIncome": "Monthly Income (INR)",
-      "monthlyIncomePlaceholder": "Enter your monthly income",
+      "monthlyIncomePlaceholderINR": "e.g., 50000",
       "employmentStatus": "Employment Status",
       "employmentStatusPlaceholder": "Select employment status",
       "employed": "Employed",
@@ -155,11 +157,13 @@
     "documentUploadForm": {
       "idProof": "ID Proof",
       "addressProof": "Address Proof",
-      "uploadHint": "Click or drag file to this area to upload"
+      "uploadHint": "Click or drag file to this area to upload",
+      "notUploaded": "Not Uploaded"
     },
     "reviewSubmitForm": {
       "reviewDetails": "Please review your application details before submitting.",
-      "submitting": "Submitting..."
+      "submitting": "Submitting...",
+      "loading": "Loading details..."
     },
     "applicationSubmitted": "Application Submitted!",
     "applicationSubmittedDesc": "Your loan application has been successfully submitted. We will contact you shortly."
@@ -214,3 +218,4 @@
   },
   "N/A": "N/A"
 }
+

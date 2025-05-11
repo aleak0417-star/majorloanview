@@ -9,11 +9,17 @@ import { useTheme } from '@/hooks/useTheme';
 import { LanguageSelector } from '@/components/shared/LanguageSelector';
 import { Button } from '@/components/ui/button';
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { Building, Sun, Moon } from 'lucide-react';
+import { Building, Sun, Moon, HelpCircle } from 'lucide-react'; // Added HelpCircle for placeholder
+import { useState, useEffect } from 'react';
 
 export function Header() {
   const { t } = useI18n();
   const { theme, toggleTheme } = useTheme();
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   return (
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 shadow-sm">
@@ -29,8 +35,18 @@ export function Header() {
 
         <div className="flex items-center space-x-2">
           <LanguageSelector />
-          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={t(theme === 'dark' ? 'dashboard.themeToggle.light' : 'dashboard.themeToggle.dark')}>
-            {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          <Button 
+            variant="ghost" 
+            size="icon" 
+            onClick={toggleTheme} 
+            aria-label={mounted ? t(theme === 'dark' ? 'dashboard.themeToggle.light' : 'dashboard.themeToggle.dark') : t('dashboard.themeToggle.toggle')}
+            disabled={!mounted}
+          >
+            {mounted ? (
+              theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />
+            ) : (
+              <HelpCircle className="h-5 w-5 text-muted-foreground" /> // Placeholder icon
+            )}
           </Button>
           <SidebarTrigger className="hidden md:flex" />
         </div>
@@ -38,3 +54,4 @@ export function Header() {
     </header>
   );
 }
+

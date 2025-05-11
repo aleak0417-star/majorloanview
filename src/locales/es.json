@@ -45,19 +45,47 @@
         "allLoanTypes": "Todos los Tipos de Préstamo",
         "interestRateRange": "Rango de Tasa de Interés",
         "minRate": "Tasa Mín.",
-        "maxRate": "Tasa Máx."
+        "maxRate": "Tasa Máx.",
+        "selectBankCategory": "Seleccionar Categoría de Banco",
+        "allBankCategories": "Todas las Categorías",
+        "publicSector": "Sector Público",
+        "privateSector": "Sector Privado",
+        "smallFinanceBank": "Banco de Finanzas Pequeñas",
+        "paymentBank": "Banco de Pagos",
+        "nbfc": "NBFC",
+        "foreignBank": "Banco Extranjero"
       },
       "downloadCsv": "Descargar CSV",
       "tooltip": {
         "tenure": "Plazo: {{min}} - {{max}} meses",
         "maxAmount": "Monto Máximo: {{amount}}",
-        "processingFee": "Comisión de Tramitación: {{fee}}"
+        "processingFee": "Comisión de Tramitación: {{fee}}",
+        "rateType": "Tipo de Tasa: {{type}}"
       },
       "noResults": "Ningún producto de préstamo coincide con sus filtros actuales."
     },
     "themeToggle": {
-      "light": "Modo Claro",
-      "dark": "Modo Oscuro"
+      "light": "Cambiar a Modo Claro",
+      "dark": "Cambiar a Modo Oscuro",
+      "toggle": "Alternar tema"
+    },
+    "keyRateStatistics": {
+      "title": "Estadísticas Clave de Tasas",
+      "description": "Resumen de las tasas de interés según los filtros actuales.",
+      "overallAvgRate": "Tasa Promedio General",
+      "overallMinRate": "Tasa Mínima General",
+      "overallMaxRate": "Tasa Máxima General",
+      "lowestAvgRateLoanType": "Tipo de Préstamo Más Competitivo",
+      "highestAvgRateLoanType": "Tipo de Préstamo Más Caro",
+      "avgRateSuffix": "Tasa Promedio",
+      "noData": "No hay suficientes datos para estadísticas."
+    },
+    "bankRatesComparisonChart": {
+      "title": "Comparación de Tasas Bancarias para el Tipo de Préstamo Seleccionado",
+      "description": "Seleccione un tipo de préstamo para ver cómo se comparan las tasas de interés entre diferentes bancos.",
+      "selectLoanTypePlaceholder": "Seleccione un Tipo de Préstamo para Comparar",
+      "noData": "No hay datos disponibles para el tipo de préstamo y filtros seleccionados.",
+      "yAxisLabel": "Tasa de Interés (%)"
     }
   },
   "loanTypes": {
@@ -85,6 +113,15 @@
       "name": "Préstamo Comercial",
       "description": "Impulse el crecimiento de su negocio con nuestros préstamos a medida.",
       "processingFee": "1-2.5% del monto del préstamo, sujeto a términos"
+    },
+    "gold": {
+      "name": "Préstamo de Oro",
+      "description": "Aproveche sus activos de oro para necesidades financieras inmediatas.",
+      "processingFee": "0.5-1.5% del monto del préstamo"
+    },
+    "rateTypes": {
+      "fixed": "Fija",
+      "floating": "Flotante"
     }
   },
   "loanApplication": {
@@ -99,6 +136,7 @@
     "previous": "Anterior",
     "submit": "Enviar Solicitud",
     "selectLoanType": "Seleccionar Tipo de Préstamo",
+    "selectLoanTypePlaceholder": "Elija un tipo de préstamo...",
     "personalDetailsForm": {
       "fullName": "Nombre Completo",
       "fullNamePlaceholder": "Ingrese su nombre completo",
@@ -109,7 +147,7 @@
     },
     "incomeDetailsForm": {
       "monthlyIncome": "Ingreso Mensual (INR)",
-      "monthlyIncomePlaceholder": "Ingrese su ingreso mensual",
+      "monthlyIncomePlaceholderINR": "Ej: 50000",
       "employmentStatus": "Estado Laboral",
       "employmentStatusPlaceholder": "Seleccione estado laboral",
       "employed": "Empleado",
@@ -119,11 +157,13 @@
     "documentUploadForm": {
       "idProof": "Prueba de Identidad",
       "addressProof": "Prueba de Domicilio",
-      "uploadHint": "Haga clic o arrastre el archivo a esta área para cargar"
+      "uploadHint": "Haga clic o arrastre el archivo a esta área para cargar",
+      "notUploaded": "No cargado"
     },
     "reviewSubmitForm": {
       "reviewDetails": "Revise los detalles de su solicitud antes de enviar.",
-      "submitting": "Enviando..."
+      "submitting": "Enviando...",
+      "loading": "Cargando detalles..."
     },
     "applicationSubmitted": "¡Solicitud Enviada!",
     "applicationSubmittedDesc": "Su solicitud de préstamo ha sido enviada con éxito. Nos pondremos en contacto con usted en breve."
@@ -166,7 +206,8 @@
   },
   "formValidation": {
     "required": "Este campo es obligatorio.",
-    "invalidEmail": "Dirección de correo electrónico no válida."
+    "invalidEmail": "Dirección de correo electrónico no válida.",
+    "positiveNumber": "Debe ser un número positivo."
   },
   "pdf": {
     "summary": "Resumen",
@@ -174,5 +215,6 @@
   },
   "currency": {
     "inr": "INR"
-  }
+  },
+  "N/A": "N/D"
 }
