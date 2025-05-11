@@ -40,15 +40,18 @@ export interface LoanMetric {
   percentage?: boolean;
 }
 
+export type LoanTypeId = 'home' | 'personal' | 'education' | 'vehicle' | 'business';
+
 export interface LoanType {
-  id: string;
+  id: LoanTypeId;
   nameKey: string;
   icon?: React.ElementType;
   descriptionKey: string;
-  interestRate: number; // Annual percentage - general market rate
+  interestRate: number; // Default/representative annual percentage
   minTenure: number; // In months
   maxTenure: number; // In months
-  maxAmount: number;
+  maxAmount: number; // In INR
+  typicalProcessingFeeKey?: string; // Translation key for processing fee info
 }
 
 export interface LoanApplicationFormState {
@@ -68,14 +71,26 @@ export interface LoanApplicationFormState {
 }
 
 export interface BankLoanProduct {
-  loanTypeId: string; // Corresponds to LoanType.id
+  loanTypeId: LoanTypeId; 
   interestRate: number; // Bank-specific interest rate
-  // Add other bank-specific details if needed, e.g., specialOffersKey: string
 }
 
 export interface Bank {
   id: string;
-  name: string; // Bank's actual name, not a translation key unless necessary
-  logoUrl?: string; // Optional URL for bank logo
+  name: string; 
+  logoUrl?: string; 
   loanProducts: BankLoanProduct[];
+}
+
+export interface FilteredBankLoanProduct extends BankLoanProduct {
+  bankId: string;
+  bankName: string;
+  bankLogoUrl?: string;
+  loanTypeNameKey: string;
+  loanTypeDescriptionKey: string;
+  loanTypeIcon?: React.ElementType;
+  minTenure: number;
+  maxTenure: number;
+  maxAmount: number;
+  typicalProcessingFeeKey?: string;
 }

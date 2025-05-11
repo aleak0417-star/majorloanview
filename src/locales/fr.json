@@ -36,25 +36,55 @@
       "description": "Comparez les taux d'intérêt pour divers prêts de différentes banques.",
       "bankName": "Nom de la Banque",
       "loanType": "Type de Prêt",
-      "interestRate": "Taux d'Intérêt (%)"
+      "interestRate": "Taux d'Intérêt (%)",
+      "filters": {
+        "searchPlaceholder": "Rechercher par banque ou type de prêt...",
+        "selectBank": "Sélectionner Banque",
+        "allBanks": "Toutes les Banques",
+        "selectLoanType": "Sélectionner Type de Prêt",
+        "allLoanTypes": "Tous les Types de Prêt",
+        "interestRateRange": "Fourchette de Taux d'Intérêt",
+        "minRate": "Taux Min.",
+        "maxRate": "Taux Max."
+      },
+      "downloadCsv": "Télécharger CSV",
+      "tooltip": {
+        "tenure": "Durée : {{min}} - {{max}} mois",
+        "maxAmount": "Montant Max : {{amount}}",
+        "processingFee": "Frais de Dossier : {{fee}}"
+      },
+      "noResults": "Aucun produit de prêt ne correspond à vos filtres actuels."
+    },
+    "themeToggle": {
+      "light": "Mode Clair",
+      "dark": "Mode Sombre"
     }
   },
   "loanTypes": {
     "home": {
       "name": "Prêt Immobilier",
-      "description": "Financez la maison de vos rêves avec des taux compétitifs."
+      "description": "Financez la maison de vos rêves avec des taux compétitifs.",
+      "processingFee": "Jusqu'à 1% du montant du prêt"
     },
     "personal": {
       "name": "Prêt Personnel",
-      "description": "Prêts flexibles pour vos besoins personnels."
+      "description": "Prêts flexibles pour vos besoins personnels.",
+      "processingFee": "1-2% du montant du prêt"
     },
     "education": {
       "name": "Prêt Étudiant",
-      "description": "Investissez dans votre avenir avec notre financement étudiant."
+      "description": "Investissez dans votre avenir avec notre financement étudiant.",
+      "processingFee": "Typiquement 0,5-1%"
     },
     "vehicle": {
       "name": "Prêt Véhicule",
-      "description": "Prenez la route avec nos prêts véhicules attractifs."
+      "description": "Prenez la route avec nos prêts véhicules attractifs.",
+      "processingFee": "Jusqu'à 1,5% du montant du prêt"
+    },
+    "business": {
+      "name": "Prêt Commercial",
+      "description": "Alimentez la croissance de votre entreprise avec nos prêts sur mesure.",
+      "processingFee": "1-2,5% du montant du prêt, soumis à conditions"
     }
   },
   "loanApplication": {

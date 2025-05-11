@@ -1,147 +1,178 @@
+
 {
   "appName": "LoanView",
   "nav": {
-    "dashboard": "Dashboard",
-    "applyLoan": "Apply for Loan",
-    "compareLoans": "Compare Loans",
-    "interestRates": "Interest Rates",
-    "downloadReport": "Download Report"
+    "dashboard": "ডেশ্বৰ্ড",
+    "applyLoan": "ঋণৰ বাবে আবেদন কৰক",
+    "compareLoans": "ঋণ তুলনা কৰক",
+    "interestRates": "সুদৰ হাৰ",
+    "downloadReport": "প্ৰতিবেদন ডাউনলোড কৰক"
   },
   "dashboard": {
-    "title": "Loan Dashboard",
-    "totalLoans": "Total Loans",
-    "avgLoanSize": "Average Loan Size (INR)",
-    "approvalRate": "Approval Rate",
+    "title": "ঋণ ডেশ্বৰ্ড",
+    "totalLoans": "মুঠ ঋণ",
+    "avgLoanSize": "গড় ঋণৰ আকাৰ (INR)",
+    "approvalRate": "অনুমোদনৰ হাৰ",
     "aiSuggestions": {
-      "title": "AI-Powered Localization Insights",
-      "description": "Enter a target demographic to get culturally relevant visualization and interpretation suggestions for the loan data.",
-      "demographicLabel": "Target Demographic",
-      "demographicPlaceholder": "e.g., Young Professionals in Urban Area",
-      "getSuggestions": "Get Suggestions",
-      "visualizationSuggestion": "Visualization Suggestion",
-      "interpretationSuggestion": "Interpretation Suggestion",
-      "noSuggestions": "Enter a demographic and click 'Get Suggestions' to see AI insights.",
-      "loadingSuggestions": "Loading suggestions...",
-      "errorSuggestions": "Could not fetch suggestions. Please try again."
+      "title": "AI-চালিত থলুৱাকৰণ অন্তৰ্দৃষ্টি",
+      "description": "ঋণৰ তথ্যৰ বাবে সংস্কৃতিগতভাৱে প্ৰাসঙ্গিক দৃশ্যায়ন আৰু ব্যাখ্যাৰ পৰামৰ্শ পাবলৈ এটা লক্ষ্য জনগাঁথনি প্ৰবিষ্ট কৰক।",
+      "demographicLabel": "লক্ষ্য জনগাঁথনি",
+      "demographicPlaceholder": "যেনে, চহৰ অঞ্চলৰ যুৱ পেছাদাৰীসকল",
+      "getSuggestions": "পৰামৰ্শ লওক",
+      "visualizationSuggestion": "দৃশ্যায়নৰ পৰামৰ্শ",
+      "interpretationSuggestion": "ব্যাখ্যাৰ পৰামৰ্শ",
+      "noSuggestions": "এটা জনগাঁথনি প্ৰবিষ্ট কৰক আৰু AI অন্তৰ্দৃষ্টি চাবলৈ 'পৰামৰ্শ লওক' ক্লিক কৰক।",
+      "loadingSuggestions": "পৰামৰ্শ লোড হৈ আছে...",
+      "errorSuggestions": "পৰামৰ্শ আনিব পৰা নগ'ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।"
     },
-    "recentActivity": "Recent Activity",
-    "noRecentActivity": "No recent activity to display.",
+    "recentActivity": "শেহতীয়া কাৰ্যকলাপ",
+    "noRecentActivity": "প্ৰদৰ্শন কৰিবলৈ কোনো শেহতীয়া কাৰ্যকলাপ নাই।",
     "loanInterestRatesChart": {
-      "title": "Loan Interest Rates Overview",
-      "description": "A visual comparison of interest rates for different loan types."
+      "title": "ঋণৰ সুদৰ হাৰৰ আভাস",
+      "description": "বিভিন্ন প্ৰকাৰৰ ঋণৰ বাবে সুদৰ হাৰৰ এক দৃশ্যগত তুলনা।"
     },
     "bankLoanRates": {
-      "title": "Bank Loan Offerings",
-      "description": "Compare interest rates for various loans from different banks.",
-      "bankName": "Bank Name",
-      "loanType": "Loan Type",
-      "interestRate": "Interest Rate (%)"
+      "title": "বেংক ঋণৰ অফাৰসমূহ",
+      "description": "বিভিন্ন বেংকৰ পৰা বিভিন্ন ঋণৰ বাবে সুদৰ হাৰ তুলনা কৰক।",
+      "bankName": "বেংকৰ নাম",
+      "loanType": "ঋণৰ প্ৰকাৰ",
+      "interestRate": "সুদৰ হাৰ (%)",
+      "filters": {
+        "searchPlaceholder": "বেংক বা ঋণৰ প্ৰকাৰৰ দ্বাৰা সন্ধান কৰক...",
+        "selectBank": "বেংক বাছনি কৰক",
+        "allBanks": "সকলো বেংক",
+        "selectLoanType": "ঋণৰ প্ৰকাৰ বাছনি কৰক",
+        "allLoanTypes": "সকলো ঋণৰ প্ৰকাৰ",
+        "interestRateRange": "সুদৰ হাৰৰ পৰিসৰ",
+        "minRate": "নিম্নতম হাৰ",
+        "maxRate": "সৰ্বোচ্চ হাৰ"
+      },
+      "downloadCsv": "CSV ডাউনলোড কৰক",
+      "tooltip": {
+        "tenure": "কাৰ্যকাল: {{min}} - {{max}} মাহ",
+        "maxAmount": "সৰ্বোচ্চ পৰিমাণ: {{amount}}",
+        "processingFee": "প্ৰক্ৰিয়াকৰণ মাচুল: {{fee}}"
+      },
+      "noResults": "আপোনাৰ বৰ্তমানৰ ফিল্টাৰৰ সৈতে কোনো ঋণ সামগ্ৰী মিল নাখায়।"
+    },
+    "themeToggle": {
+      "light": "লাইট মোড",
+      "dark": "ডাৰ্ক মোড"
     }
   },
   "loanTypes": {
     "home": {
-      "name": "Home Loan",
-      "description": "Finance your dream home with competitive rates."
+      "name": "গৃহ ঋণ",
+      "description": "প্ৰতিযোগিতামূলক হাৰত আপোনাৰ সপোনৰ ঘৰ বিত্তায়ন কৰক।",
+      "processingFee": "ঋণৰ পৰিমাণৰ ১% লৈকে"
     },
     "personal": {
-      "name": "Personal Loan",
-      "description": "Flexible loans for your personal needs."
+      "name": "ব্যক্তিগত ঋণ",
+      "description": "আপোনাৰ ব্যক্তিগত প্ৰয়োজনৰ বাবে নমনীয় ঋণ।",
+      "processingFee": "ঋণৰ পৰিমাণৰ ১-২%"
     },
     "education": {
-      "name": "Education Loan",
-      "description": "Invest in your future with our education financing."
+      "name": "শিক্ষা ঋণ",
+      "description": "আমাৰ শিক্ষা বিত্তায়নেৰে আপোনাৰ ভৱিষ্যতত বিনিয়োগ কৰক।",
+      "processingFee": "সাধাৰণতে ০.৫-১%"
     },
     "vehicle": {
-      "name": "Vehicle Loan",
-      "description": "Get on the road with our attractive vehicle loans."
+      "name": "বাহন ঋণ",
+      "description": "আমাৰ আকৰ্ষণীয় বাহন ঋণেৰে পথত নামি পৰক।",
+      "processingFee": "ঋণৰ পৰিমাণৰ ১.৫% লৈকে"
+    },
+    "business": {
+      "name": "ব্যৱসায়িক ঋণ",
+      "description": "আমাৰ বিশেষভাৱে তৈয়াৰ কৰা ঋণেৰে আপোনাৰ ব্যৱসায়ৰ বৃদ্ধিত ইন্ধন যোগাওক।",
+      "processingFee": "ঋণৰ পৰিমাণৰ ১-২.৫%, চৰ্ত সাপেক্ষে"
     }
   },
   "loanApplication": {
-    "title": "Loan Application",
+    "title": "ঋণ আবেদন",
     "steps": {
-      "personalDetails": "Personal Details",
-      "incomeDetails": "Income Details",
-      "documentUpload": "Document Upload",
-      "reviewSubmit": "Review & Submit"
+      "personalDetails": "ব্যক্তিগত বিৱৰণ",
+      "incomeDetails": "আয়ৰ বিৱৰণ",
+      "documentUpload": "নথি আপলোড",
+      "reviewSubmit": "পুনৰীক্ষণ আৰু দাখিল"
     },
-    "next": "Next",
-    "previous": "Previous",
-    "submit": "Submit Application",
-    "selectLoanType": "Select Loan Type",
+    "next": "পৰৱৰ্তী",
+    "previous": "পূৰ্বৱৰ্তী",
+    "submit": "আবেদন দাখিল কৰক",
+    "selectLoanType": "ঋণৰ প্ৰকাৰ বাছনি কৰক",
     "personalDetailsForm": {
-      "fullName": "Full Name",
-      "fullNamePlaceholder": "Enter your full name",
-      "email": "Email Address",
-      "emailPlaceholder": "Enter your email",
-      "phone": "Phone Number",
-      "phonePlaceholder": "Enter your phone number"
+      "fullName": "সম্পূৰ্ণ নাম",
+      "fullNamePlaceholder": "আপোনাৰ সম্পূৰ্ণ নাম লিখক",
+      "email": "ইমেইল ঠিকনা",
+      "emailPlaceholder": "আপোনাৰ ইমেইল লিখক",
+      "phone": "ফোন নম্বৰ",
+      "phonePlaceholder": "আপোনাৰ ফোন নম্বৰ লিখক"
     },
     "incomeDetailsForm": {
-      "monthlyIncome": "Monthly Income (INR)",
-      "monthlyIncomePlaceholder": "Enter your monthly income",
-      "employmentStatus": "Employment Status",
-      "employmentStatusPlaceholder": "Select employment status",
-      "employed": "Employed",
-      "selfEmployed": "Self-Employed",
-      "unemployed": "Unemployed"
+      "monthlyIncome": "মাহিলী আয় (INR)",
+      "monthlyIncomePlaceholder": "আপোনাৰ মাহিলী আয় লিখক",
+      "employmentStatus": "নিয়োগৰ স্থিতি",
+      "employmentStatusPlaceholder": "নিয়োগৰ স্থিতি বাছনি কৰক",
+      "employed": "নিয়োজিত",
+      "selfEmployed": "স্ব-নিয়োজিত",
+      "unemployed": "বেকাৰ"
     },
     "documentUploadForm": {
-      "idProof": "ID Proof",
-      "addressProof": "Address Proof",
-      "uploadHint": "Click or drag file to this area to upload"
+      "idProof": "পৰিচয় পত্ৰ",
+      "addressProof": "ঠিকনাৰ প্ৰমাণ",
+      "uploadHint": "আপলোড কৰিবলৈ ফাইল ইয়াত ক্লিক কৰক বা টানি আনক"
     },
     "reviewSubmitForm": {
-      "reviewDetails": "Please review your application details before submitting.",
-      "submitting": "Submitting..."
+      "reviewDetails": "দাখিল কৰাৰ আগতে অনুগ্ৰহ কৰি আপোনাৰ আবেদনৰ বিৱৰণ পুনৰীক্ষণ কৰক।",
+      "submitting": "দাখিল কৰি থকা হৈছে..."
     },
-    "applicationSubmitted": "Application Submitted!",
-    "applicationSubmittedDesc": "Your loan application has been successfully submitted. We will contact you shortly."
+    "applicationSubmitted": "আবেদন দাখিল হ'ল!",
+    "applicationSubmittedDesc": "আপোনাৰ ঋণ আবেদন সফলতাৰে দাখিল কৰা হৈছে। আমি সোনকালেই আপোনাৰ সৈতে যোগাযোগ কৰিম।"
   },
   "compareLoans": {
-    "title": "Compare Loan Options",
-    "loanTypeComparison": "Loan Type Comparison",
-    "loanType": "Loan Type",
-    "interestRate": "Interest Rate",
-    "maxTenure": "Max Tenure (Months)",
-    "maxAmount": "Max Amount (INR)",
-    "calculateEMI": "Calculate EMI",
-    "selectForEMI": "Select for EMI Calc",
-    "loanAmount": "Loan Amount",
-    "loanTenure": "Loan Tenure (Months)",
-    "monthlyEMI": "Monthly EMI: {{emi}}",
-    "enterAllDetails": "Please enter Loan Amount, Tenure, and select/enter an Interest Rate.",
-    "clickToCalculateEMI": "Click 'Calculate EMI' to see the monthly payment.",
-    "usingSelectedRate": "Using selected loan type rate: {{rate}}%",
-    "selectOrEnterRate": "Select a loan type from the table above or enter an interest rate manually.",
-    "calculateEMIButton": "Calculate EMI"
+    "title": "ঋণ বিকল্পসমূহ তুলনা কৰক",
+    "loanTypeComparison": "ঋণৰ প্ৰকাৰৰ তুলনা",
+    "loanType": "ঋণৰ প্ৰকাৰ",
+    "interestRate": "সুদৰ হাৰ",
+    "maxTenure": "সৰ্বোচ্চ ম্যাদ (মাহ)",
+    "maxAmount": "সৰ্বোচ্চ পৰিমাণ (INR)",
+    "calculateEMI": "EMI গণনা কৰক",
+    "selectForEMI": "EMI গণনাৰ বাবে বাছনি কৰক",
+    "loanAmount": "ঋণৰ পৰিমাণ",
+    "loanTenure": "ঋণৰ ম্যাদ (মাহ)",
+    "monthlyEMI": "মাহিলী EMI: {{emi}}",
+    "enterAllDetails": "অনুগ্ৰহ কৰি ঋণৰ পৰিমাণ, ম্যাদ, আৰু সুদৰ হাৰ বাছনি/প্ৰবিষ্ট কৰক।",
+    "clickToCalculateEMI": "মাহিলী পৰিশোধ চাবলৈ 'EMI গণনা কৰক' ক্লিক কৰক।",
+    "usingSelectedRate": "বাছনি কৰা ঋণৰ প্ৰকাৰৰ হাৰ ব্যৱহাৰ কৰি: {{rate}}%",
+    "selectOrEnterRate": "ওপৰৰ তালিকাৰ পৰা এটা ঋণৰ প্ৰকাৰ বাছনি কৰক বা নিজে এটা সুদৰ হাৰ প্ৰবিষ্ট কৰক।",
+    "calculateEMIButton": "EMI গণনা কৰক"
   },
   "interestRatesPage": {
-    "title": "Current Interest Rates",
-    "loanCategory": "Loan Category",
-    "rate": "Interest Rate (p.a.)",
-    "updatedOn": "Rates updated on {{date}}"
+    "title": "বৰ্তমানৰ সুদৰ হাৰ",
+    "loanCategory": "ঋণ শ্ৰেণী",
+    "rate": "সুদৰ হাৰ (বাৰ্ষিক)",
+    "updatedOn": "{{date}} তাৰিখে হাৰ আপডেট কৰা হৈছে"
   },
   "reportPage": {
-    "title": "Download Dashboard Report",
-    "generateTitle": "Generate PDF Summary",
-    "description": "Click the button below to generate and download a PDF summary of the current loan dashboard data.",
-    "infoText": "The PDF will include key metrics, loan type interest rates, and bank-specific loan offerings.",
-    "downloadButton": "Generate and Download PDF",
-    "imageAlt": "Stylized representation of a financial report",
-    "imageCaption": "Your comprehensive loan data, summarized."
+    "title": "ডেশ্বৰ্ড প্ৰতিবেদন ডাউনলোড কৰক",
+    "generateTitle": "PDF সাৰাংশ সৃষ্টি কৰক",
+    "description": "বৰ্তমানৰ ঋণ ডেশ্বৰ্ড তথ্যৰ PDF সাৰাংশ সৃষ্টি আৰু ডাউনলোড কৰিবলৈ তলৰ বুটামত ক্লিক কৰক।",
+    "infoText": "PDFত মুখ্য মেট্ৰিক, ঋণৰ প্ৰকাৰ অনুযায়ী সুদৰ হাৰ, আৰু বেংক-নিৰ্দিষ্ট ঋণ অফাৰ অন্তৰ্ভুক্ত থাকিব।",
+    "downloadButton": "PDF সৃষ্টি আৰু ডাউনলোড কৰক",
+    "imageAlt": "এটা বিত্তীয় প্ৰতিবেদনৰ শৈলীগত উপস্থাপন",
+    "imageCaption": "আপোনাৰ ব্যাপক ঋণ তথ্য, সাৰাংশিত।"
   },
   "footer": {
-    "copyRight": "© {{year}} LoanView. All rights reserved."
+    "copyRight": "© {{year}} LoanView. সকলো অধিকাৰ সংৰক্ষিত।"
   },
   "formValidation": {
-    "required": "This field is required.",
-    "invalidEmail": "Invalid email address."
+    "required": "এই ফিল্ডখন প্ৰয়োজনীয়।",
+    "invalidEmail": "অবৈধ ইমেইল ঠিকনা।"
   },
   "pdf": {
-    "summary": "Summary",
-    "dashboardMetrics": "Dashboard Metrics"
+    "summary": "সাৰাংশ",
+    "dashboardMetrics": "ডেশ্বৰ্ড মেট্ৰিকসমূহ"
   },
   "currency": {
-    "inr": "INR"
+    "inr": "টকা"
   }
 }

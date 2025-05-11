@@ -1,145 +1,176 @@
+
 {
   "appName": "LoanView",
   "nav": {
-    "dashboard": "Dashboard",
-    "applyLoan": "Apply for Loan",
-    "compareLoans": "Compare Loans",
-    "interestRates": "Interest Rates",
-    "downloadReport": "Download Report"
+    "dashboard": "டாஷ்போர்டு",
+    "applyLoan": "கடனுக்கு விண்ணப்பிக்கவும்",
+    "compareLoans": "கடன்களை ஒப்பிடவும்",
+    "interestRates": "வட்டி விகிதங்கள்",
+    "downloadReport": "அறிக்கையை பதிவிறக்கவும்"
   },
   "dashboard": {
-    "title": "Loan Dashboard",
-    "totalLoans": "Total Loans",
-    "avgLoanSize": "Average Loan Size (INR)",
-    "approvalRate": "Approval Rate",
+    "title": "கடன் டாஷ்போர்டு",
+    "totalLoans": "மொத்த கடன்கள்",
+    "avgLoanSize": "சராசரி கடன் அளவு (INR)",
+    "approvalRate": "ஒப்புதல் விகிதம்",
     "aiSuggestions": {
-      "title": "AI-Powered Localization Insights",
-      "description": "Enter a target demographic to get culturally relevant visualization and interpretation suggestions for the loan data.",
-      "demographicLabel": "Target Demographic",
-      "demographicPlaceholder": "e.g., Young Professionals in Urban Area",
-      "getSuggestions": "Get Suggestions",
-      "visualizationSuggestion": "Visualization Suggestion",
-      "interpretationSuggestion": "Interpretation Suggestion",
-      "noSuggestions": "Enter a demographic and click 'Get Suggestions' to see AI insights.",
-      "loadingSuggestions": "Loading suggestions...",
-      "errorSuggestions": "Could not fetch suggestions. Please try again."
+      "title": "AI-இயங்கும் உள்ளூர்மயமாக்கல் நுண்ணறிவு",
+      "description": "கடன் தரவுகளுக்கான கலாச்சார ரீதியாக பொருத்தமான காட்சிப்படுத்தல் மற்றும் விளக்கம் பரிந்துரைகளைப் பெற இலக்கு மக்கள்தொகையை உள்ளிடவும்.",
+      "demographicLabel": "இலக்கு மக்கள்தொகை",
+      "demographicPlaceholder": "எ.கா., நகர்ப்புறத்தில் உள்ள இளம் தொழில் வல்லுநர்கள்",
+      "getSuggestions": "பரிந்துரைகளைப் பெறுங்கள்",
+      "visualizationSuggestion": "காட்சிப்படுத்தல் பரிந்துரை",
+      "interpretationSuggestion": "விளக்கம் பரிந்துரை",
+      "noSuggestions": "ஒரு மக்கள்தொகையை உள்ளிட்டு AI நுண்ணறிவுகளைக் காண 'பரிந்துரைகளைப் பெறுங்கள்' என்பதைக் கிளிக் செய்யவும்.",
+      "loadingSuggestions": "பரிந்துரைகள் ஏற்றப்படுகின்றன...",
+      "errorSuggestions": "பரிந்துரைகளைப் பெற முடியவில்லை. தயவுசெய்து மீண்டும் முயற்சிக்கவும்."
     },
-    "recentActivity": "Recent Activity",
-    "noRecentActivity": "No recent activity to display.",
+    "recentActivity": "சமீபத்திய செயல்பாடு",
+    "noRecentActivity": "காட்சிப்படுத்த சமீபத்திய செயல்பாடு எதுவும் இல்லை.",
     "loanInterestRatesChart": {
-      "title": "Loan Interest Rates Overview",
-      "description": "A visual comparison of interest rates for different loan types."
+      "title": "கடன் வட்டி விகிதங்களின் கண்ணோட்டம்",
+      "description": "வெவ்வேறு வகையான கடன்களுக்கான வட்டி விகிதங்களின் காட்சி ஒப்பீடு."
     },
     "bankLoanRates": {
-      "title": "Bank Loan Offerings",
-      "description": "Compare interest rates for various loans from different banks.",
-      "bankName": "Bank Name",
-      "loanType": "Loan Type",
-      "interestRate": "Interest Rate (%)"
+      "title": "வங்கி கடன் சலுகைகள்",
+      "description": "பல்வேறு வங்கிகளில் இருந்து பல்வேறு கடன்களுக்கான வட்டி விகிதங்களை ஒப்பிடவும்.",
+      "bankName": "வங்கியின் பெயர்",
+      "loanType": "கடன் வகை",
+      "interestRate": "வட்டி விகிதம் (%)",
+      "filters": {
+        "searchPlaceholder": "வங்கி அல்லது கடன் வகை மூலம் தேடவும்...",
+        "selectBank": "வங்கியைத் தேர்ந்தெடுக்கவும்",
+        "allBanks": "அனைத்து வங்கிகளும்",
+        "selectLoanType": "கடன் வகையைத் தேர்ந்தெடுக்கவும்",
+        "allLoanTypes": "அனைத்து கடன் வகைகளும்",
+        "interestRateRange": "வட்டி விகித வரம்பு",
+        "minRate": "குறைந்தபட்ச விகிதம்",
+        "maxRate": "அதிகபட்ச விகிதம்"
+      },
+      "downloadCsv": "CSV பதிவிறக்கவும்",
+      "tooltip": {
+        "tenure": "பதவிக்காலம்: {{min}} - {{max}} மாதங்கள்",
+        "maxAmount": "அதிகபட்ச தொகை: {{amount}}",
+        "processingFee": "செயலாக்க கட்டணம்: {{fee}}"
+      },
+      "noResults": "உங்கள் தற்போதைய வடிப்பான்களுடன் எந்த கடன் தயாரிப்புகளும் பொருந்தவில்லை."
+    },
+    "themeToggle": {
+      "light": "ஒளி முறை",
+      "dark": "இருண்ட முறை"
     }
   },
   "loanTypes": {
     "home": {
-      "name": "Home Loan",
-      "description": "Finance your dream home with competitive rates."
+      "name": "வீட்டுக் கடன்",
+      "description": "போட்டி விகிதங்களில் உங்கள் கனவு இல்லத்திற்கு நிதியளிக்கவும்.",
+      "processingFee": "கடன் தொகையில் 1% வரை"
     },
     "personal": {
-      "name": "Personal Loan",
-      "description": "Flexible loans for your personal needs."
+      "name": "தனிநபர் கடன்",
+      "description": "உங்கள் தனிப்பட்ட தேவைகளுக்கு நெகிழ்வான கடன்கள்.",
+      "processingFee": "கடன் தொகையில் 1-2%"
     },
     "education": {
-      "name": "Education Loan",
-      "description": "Invest in your future with our education financing."
+      "name": "கல்விக் கடன்",
+      "description": "எங்கள் கல்வி நிதியுதவியுடன் உங்கள் எதிர்காலத்தில் முதலீடு செய்யுங்கள்.",
+      "processingFee": "பொதுவாக 0.5-1%"
     },
     "vehicle": {
-      "name": "Vehicle Loan",
-      "description": "Get on the road with our attractive vehicle loans."
+      "name": "வாகனக் கடன்",
+      "description": "எங்கள் கவர்ச்சிகரமான வாகனக் கடன்களுடன் சாலையில் செல்லுங்கள்.",
+      "processingFee": "கடன் தொகையில் 1.5% வரை"
+    },
+    "business": {
+      "name": "வணிகக் கடன்",
+      "description": "எங்கள் தனிப்பயனாக்கப்பட்ட கடன்களுடன் உங்கள் வணிக வளர்ச்சியை ஊக்குவிக்கவும்.",
+      "processingFee": "கடன் தொகையில் 1-2.5%, விதிமுறைகளுக்கு உட்பட்டது"
     }
   },
   "loanApplication": {
-    "title": "Loan Application",
+    "title": "கடன் விண்ணப்பம்",
     "steps": {
-      "personalDetails": "Personal Details",
-      "incomeDetails": "Income Details",
-      "documentUpload": "Document Upload",
-      "reviewSubmit": "Review & Submit"
+      "personalDetails": "தனிப்பட்ட விவரங்கள்",
+      "incomeDetails": "வருமான விவரங்கள்",
+      "documentUpload": "ஆவணப் பதிவேற்றம்",
+      "reviewSubmit": "மதிப்பாய்வு செய்து சமர்ப்பிக்கவும்"
     },
-    "next": "Next",
-    "previous": "Previous",
-    "submit": "Submit Application",
-    "selectLoanType": "Select Loan Type",
+    "next": "அடுத்து",
+    "previous": "முந்தையது",
+    "submit": "விண்ணப்பத்தைச் சமர்ப்பிக்கவும்",
+    "selectLoanType": "கடன் வகையைத் தேர்ந்தெடுக்கவும்",
     "personalDetailsForm": {
-      "fullName": "Full Name",
-      "fullNamePlaceholder": "Enter your full name",
-      "email": "Email Address",
-      "emailPlaceholder": "Enter your email",
-      "phone": "Phone Number",
-      "phonePlaceholder": "Enter your phone number"
+      "fullName": "முழு பெயர்",
+      "fullNamePlaceholder": "உங்கள் முழு பெயரை உள்ளிடவும்",
+      "email": "மின்னஞ்சல் முகவரி",
+      "emailPlaceholder": "உங்கள் மின்னஞ்சலை உள்ளிடவும்",
+      "phone": "தொலைபேசி எண்",
+      "phonePlaceholder": "உங்கள் தொலைபேசி எண்ணை உள்ளிடவும்"
     },
     "incomeDetailsForm": {
-      "monthlyIncome": "Monthly Income (INR)",
-      "monthlyIncomePlaceholder": "Enter your monthly income",
-      "employmentStatus": "Employment Status",
-      "employmentStatusPlaceholder": "Select employment status",
-      "employed": "Employed",
-      "selfEmployed": "Self-Employed",
-      "unemployed": "Unemployed"
+      "monthlyIncome": "மாதாந்திர வருமானம் (INR)",
+      "monthlyIncomePlaceholder": "உங்கள் மாதாந்திர வருமானத்தை உள்ளிடவும்",
+      "employmentStatus": "வேலைவாய்ப்பு நிலை",
+      "employmentStatusPlaceholder": "வேலைவாய்ப்பு நிலையைத் தேர்ந்தெடுக்கவும்",
+      "employed": "பணியமர்த்தப்பட்டவர்",
+      "selfEmployed": "சுயதொழில் செய்பவர்",
+      "unemployed": "வேலையில்லாதவர்"
     },
     "documentUploadForm": {
-      "idProof": "ID Proof",
-      "addressProof": "Address Proof",
-      "uploadHint": "Click or drag file to this area to upload"
+      "idProof": "அடையாளச் சான்று",
+      "addressProof": "முகவரிச் சான்று",
+      "uploadHint": "பதிவேற்ற இந்த பகுதிக்கு கோப்பை கிளிக் செய்யவும் அல்லது இழுக்கவும்"
     },
     "reviewSubmitForm": {
-      "reviewDetails": "Please review your application details before submitting.",
-      "submitting": "Submitting..."
+      "reviewDetails": "சமர்ப்பிக்கும் முன் உங்கள் விண்ணப்ப விவரங்களை மதிப்பாய்வு செய்யவும்.",
+      "submitting": "சமர்ப்பிக்கப்படுகிறது..."
     },
-    "applicationSubmitted": "Application Submitted!",
-    "applicationSubmittedDesc": "Your loan application has been successfully submitted. We will contact you shortly."
+    "applicationSubmitted": "விண்ணப்பம் சமர்ப்பிக்கப்பட்டது!",
+    "applicationSubmittedDesc": "உங்கள் கடன் விண்ணப்பம் வெற்றிகரமாக சமர்ப்பிக்கப்பட்டது. நாங்கள் விரைவில் உங்களைத் தொடர்புகொள்வோம்."
   },
   "compareLoans": {
-    "title": "Compare Loan Options",
-    "loanTypeComparison": "Loan Type Comparison",
-    "loanType": "Loan Type",
-    "interestRate": "Interest Rate",
-    "maxTenure": "Max Tenure (Months)",
-    "maxAmount": "Max Amount (INR)",
-    "calculateEMI": "Calculate EMI",
-    "selectForEMI": "Select for EMI Calc",
-    "loanAmount": "Loan Amount",
-    "loanTenure": "Loan Tenure (Months)",
-    "monthlyEMI": "Monthly EMI: {{emi}}",
-    "enterAllDetails": "Please enter Loan Amount, Tenure, and select/enter an Interest Rate.",
-    "clickToCalculateEMI": "Click 'Calculate EMI' to see the monthly payment.",
-    "usingSelectedRate": "Using selected loan type rate: {{rate}}%",
-    "selectOrEnterRate": "Select a loan type from the table above or enter an interest rate manually.",
-    "calculateEMIButton": "Calculate EMI"
+    "title": "கடன் விருப்பங்களை ஒப்பிடவும்",
+    "loanTypeComparison": "கடன் வகை ஒப்பீடு",
+    "loanType": "கடன் வகை",
+    "interestRate": "வட்டி விகிதம்",
+    "maxTenure": "அதிகபட்ச பதவிக்காலம் (மாதங்கள்)",
+    "maxAmount": "அதிகபட்ச தொகை (INR)",
+    "calculateEMI": "EMI கணக்கிடவும்",
+    "selectForEMI": "EMI கணக்கீட்டிற்குத் தேர்ந்தெடுக்கவும்",
+    "loanAmount": "கடன் தொகை",
+    "loanTenure": "கடன் பதவிக்காலம் (மாதங்கள்)",
+    "monthlyEMI": "மாதாந்திர EMI: {{emi}}",
+    "enterAllDetails": "தயவுசெய்து கடன் தொகை, பதவிக்காலத்தை உள்ளிட்டு வட்டி விகிதத்தைத் தேர்ந்தெடுக்கவும்/உள்ளிடவும்.",
+    "clickToCalculateEMI": "மாதாந்திர கட்டணத்தைப் பார்க்க 'EMI கணக்கிடவும்' என்பதைக் கிளிக் செய்யவும்.",
+    "usingSelectedRate": "தேர்ந்தெடுக்கப்பட்ட கடன் வகை விகிதத்தைப் பயன்படுத்துகிறது: {{rate}}%",
+    "selectOrEnterRate": "மேலே உள்ள அட்டவணையில் இருந்து ஒரு கடன் வகையைத் தேர்ந்தெடுக்கவும் அல்லது கைமுறையாக ஒரு வட்டி விகிதத்தை உள்ளிடவும்.",
+    "calculateEMIButton": "EMI கணக்கிடவும்"
   },
   "interestRatesPage": {
-    "title": "Current Interest Rates",
-    "loanCategory": "Loan Category",
-    "rate": "Interest Rate (p.a.)",
-    "updatedOn": "Rates updated on {{date}}"
+    "title": "தற்போதைய வட்டி விகிதங்கள்",
+    "loanCategory": "கடன் வகை",
+    "rate": "வட்டி விகிதம் (ஆண்டுக்கு)",
+    "updatedOn": "{{date}} அன்று விகிதங்கள் புதுப்பிக்கப்பட்டன"
   },
   "reportPage": {
-    "title": "Download Dashboard Report",
-    "generateTitle": "Generate PDF Summary",
-    "description": "Click the button below to generate and download a PDF summary of the current loan dashboard data.",
-    "infoText": "The PDF will include key metrics, loan type interest rates, and bank-specific loan offerings.",
-    "downloadButton": "Generate and Download PDF",
-    "imageAlt": "Stylized representation of a financial report",
-    "imageCaption": "Your comprehensive loan data, summarized."
+    "title": "டாஷ்போர்டு அறிக்கையைப் பதிவிறக்கவும்",
+    "generateTitle": "PDF சுருக்கத்தை உருவாக்கவும்",
+    "description": "தற்போதைய கடன் டாஷ்போர்டு தரவின் PDF சுருக்கத்தை உருவாக்க மற்றும் பதிவிறக்க கீழே உள்ள பொத்தானைக் கிளிக் செய்யவும்.",
+    "infoText": "PDF இல் முக்கிய அளவீடுகள், கடன் வகை வட்டி விகிதங்கள் மற்றும் வங்கி-குறிப்பிட்ட கடன் சலுகைகள் ஆகியவை அடங்கும்.",
+    "downloadButton": "PDF உருவாக்கி பதிவிறக்கவும்",
+    "imageAlt": "ஒரு நிதி அறிக்கையின் பாணியிலான பிரதிநிதித்துவம்",
+    "imageCaption": "உங்கள் விரிவான கடன் தரவு, சுருக்கப்பட்டது."
   },
   "footer": {
-    "copyRight": "© {{year}} LoanView. All rights reserved."
+    "copyRight": "© {{year}} LoanView. அனைத்து உரிமைகளும் பாதுகாக்கப்பட்டவை."
   },
   "formValidation": {
-    "required": "This field is required.",
-    "invalidEmail": "Invalid email address."
+    "required": "இந்த புலம் தேவை.",
+    "invalidEmail": "செல்லாத மின்னஞ்சல் முகவரி."
   },
   "pdf": {
-    "summary": "Summary",
-    "dashboardMetrics": "Dashboard Metrics"
+    "summary": "சுருக்கம்",
+    "dashboardMetrics": "டாஷ்போர்டு அளவீடுகள்"
   },
   "currency": {
     "inr": "INR"

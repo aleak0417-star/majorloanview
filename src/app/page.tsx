@@ -1,26 +1,81 @@
 // src/app/page.tsx
 "use client";
 
+import { useState, useMemo, useCallback } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { DASHBOARD_METRICS, BANKS_DATA, LOAN_TYPES } from '@/constants/appConstants';
+import type { FilteredBankLoanProduct } from '@/types';
 import { MetricCard } from '@/components/dashboard/MetricCard';
 import { AISuggestions } from '@/components/dashboard/AISuggestions';
+import { DashboardControls } from '@/components/dashboard/DashboardControls';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
-import { Activity } from 'lucide-react';
+import { Activity, Building } from 'lucide-react'; // Added Building
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
+import { exportDataToCsv } from '@/lib/exportUtils';
 
 export default function DashboardPage() {
   const i18n = useI18n();
-  const { t } = i18n;
+  const { t, formatNumber } = i18n;
+
+  const [searchTerm, setSearchTerm] = useState('');
+  const [selectedBank, setSelectedBank] = useState('all');
+  const [selectedLoanType, setSelectedLoanType] = useState('all');
+  const [minRate, setMinRate] = useState('');
+  const [maxRate, setMaxRate] = useState('');
+
+  const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
+    return BANKS_DATA.flatMap(bank => 
+      bank.loanProducts.map(product => {
+        const loanTypeDetails = LOAN_TYPES.find(lt => lt.id === product.loanTypeId);
+        return {
+          ...product,
+          bankId: bank.id,
+          bankName: bank.name,
+          bankLogoUrl: bank.logoUrl,
+          loanTypeNameKey: loanTypeDetails?.nameKey || product.loanTypeId,
+          loanTypeDescriptionKey: loanTypeDetails?.descriptionKey || '',
+          loanTypeIcon: loanTypeDetails?.icon,
+          minTenure: loanTypeDetails?.minTenure || 0,
+          maxTenure: loanTypeDetails?.maxTenure || 0,
+          maxAmount: loanTypeDetails?.maxAmount || 0,
+          typicalProcessingFeeKey: loanTypeDetails?.typicalProcessingFeeKey,
+        };
+      })
+    );
+  }, []);
+
+  const filteredLoanProducts = useMemo(() => {
+    return allBankLoanProducts.filter(product => {
+      const bankNameMatch = product.bankName.toLowerCase().includes(searchTerm.toLowerCase());
+      const loanTypeNameMatch = t(product.loanTypeNameKey).toLowerCase().includes(searchTerm.toLowerCase());
+      const searchMatch = searchTerm === '' || bankNameMatch || loanTypeNameMatch;
+
+      const bankFilterMatch = selectedBank === 'all' || product.bankId === selectedBank;
+      const loanTypeFilterMatch = selectedLoanType === 'all' || product.loanTypeId === selectedLoanType;
+      
+      const minRateFilter = minRate === '' || product.interestRate >= parseFloat(minRate);
+      const maxRateFilter = maxRate === '' || product.interestRate <= parseFloat(maxRate);
+
+      return searchMatch && bankFilterMatch && loanTypeFilterMatch && minRateFilter && maxRateFilter;
+    });
+  }, [allBankLoanProducts, searchTerm, selectedBank, selectedLoanType, minRate, maxRate, t]);
+
+  const handleDownloadCsv = useCallback(() => {
+    const filename = t('appName') + '_' + t('dashboard.bankLoanRates.title');
+    exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
+  }, [filteredLoanProducts, t, i18n]);
 
   return (
     <div className="space-y-8">
       <div className="flex flex-wrap justify-between items-center gap-4">
-        <h1 className="text-3xl font-bold tracking-tight text-foreground">
-          {t('dashboard.title')}
-        </h1>
+        <div className="flex items-center gap-2">
+          <Building className="h-8 w-8 text-primary" />
+          <h1 className="text-3xl font-bold tracking-tight text-foreground">
+            {t('dashboard.title')}
+          </h1>
+        </div>
       </div>
 
       <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -39,7 +94,6 @@ export default function DashboardPage() {
             </div>
           </CardHeader>
           <CardContent>
-            {/* Placeholder for recent activity */}
             <div className="flex flex-col items-center justify-center h-40 space-y-2 text-center">
               <Image 
                 src="https://picsum.photos/seed/activity/200/100" 
@@ -56,11 +110,26 @@ export default function DashboardPage() {
       </section>
 
       <section>
-         <LoanInterestRatesChart />
+        <DashboardControls
+            banks={BANKS_DATA}
+            loanTypes={LOAN_TYPES}
+            searchTerm={searchTerm}
+            onSearchTermChange={setSearchTerm}
+            selectedBank={selectedBank}
+            onSelectedBankChange={setSelectedBank}
+            selectedLoanType={selectedLoanType}
+            onSelectedLoanTypeChange={setSelectedLoanType}
+            minRate={minRate}
+            onMinRateChange={setMinRate}
+            maxRate={maxRate}
+            onMaxRateChange={setMaxRate}
+            onDownloadCsv={handleDownloadCsv}
+        />
+        <BankLoanRatesTable banksLoanProducts={filteredLoanProducts} />
       </section>
 
       <section>
-        <BankLoanRatesTable banksData={BANKS_DATA} />
+         <LoanInterestRatesChart />
       </section>
     </div>
   );

@@ -1,145 +1,176 @@
+
 {
   "appName": "LoanView",
   "nav": {
-    "dashboard": "Dashboard",
-    "applyLoan": "Apply for Loan",
-    "compareLoans": "Compare Loans",
-    "interestRates": "Interest Rates",
-    "downloadReport": "Download Report"
+    "dashboard": "ڈیش بورڈ",
+    "applyLoan": "قرض کے لئے درخواست دیں",
+    "compareLoans": "قرضوں کا موازنہ کریں",
+    "interestRates": "سود کی شرحیں",
+    "downloadReport": "رپورٹ ڈاؤن لوڈ کریں"
   },
   "dashboard": {
-    "title": "Loan Dashboard",
-    "totalLoans": "Total Loans",
-    "avgLoanSize": "Average Loan Size (INR)",
-    "approvalRate": "Approval Rate",
+    "title": "قرض ڈیش بورڈ",
+    "totalLoans": "کل قرضے",
+    "avgLoanSize": "اوسط قرض کا سائز (INR)",
+    "approvalRate": "منظوری کی شرح",
     "aiSuggestions": {
-      "title": "AI-Powered Localization Insights",
-      "description": "Enter a target demographic to get culturally relevant visualization and interpretation suggestions for the loan data.",
-      "demographicLabel": "Target Demographic",
-      "demographicPlaceholder": "e.g., Young Professionals in Urban Area",
-      "getSuggestions": "Get Suggestions",
-      "visualizationSuggestion": "Visualization Suggestion",
-      "interpretationSuggestion": "Interpretation Suggestion",
-      "noSuggestions": "Enter a demographic and click 'Get Suggestions' to see AI insights.",
-      "loadingSuggestions": "Loading suggestions...",
-      "errorSuggestions": "Could not fetch suggestions. Please try again."
+      "title": "AI سے چلنے والی لوکلائزیشن بصیرتیں",
+      "description": "قرض کے ڈیٹا کے لئے ثقافتی طور پر متعلقہ تصوراتی اور تشریحی تجاویز حاصل کرنے کے لئے ہدف آبادی درج کریں۔",
+      "demographicLabel": "ہدف آبادی",
+      "demographicPlaceholder": "مثال کے طور پر، شہری علاقے میں نوجوان پیشہ ور افراد",
+      "getSuggestions": "تجاویز حاصل کریں",
+      "visualizationSuggestion": "تصوراتی تجویز",
+      "interpretationSuggestion": "تشریحی تجویز",
+      "noSuggestions": "ایک آبادی درج کریں اور AI بصیرتیں دیکھنے کے لئے 'تجاویز حاصل کریں' پر کلک کریں۔",
+      "loadingSuggestions": "تجاویز لوڈ ہو رہی ہیں...",
+      "errorSuggestions": "تجاویز حاصل نہیں کی جا سکیں۔ براہ کرم دوبارہ کوشش کریں۔"
     },
-    "recentActivity": "Recent Activity",
-    "noRecentActivity": "No recent activity to display.",
+    "recentActivity": "حالیہ سرگرمی",
+    "noRecentActivity": "دکھانے کے لئے کوئی حالیہ سرگرمی نہیں ہے۔",
     "loanInterestRatesChart": {
-      "title": "Loan Interest Rates Overview",
-      "description": "A visual comparison of interest rates for different loan types."
+      "title": "قرض کی سود کی شرحوں کا جائزہ",
+      "description": "مختلف قسم کے قرضوں کے لئے سود کی شرحوں کا بصری موازنہ۔"
     },
     "bankLoanRates": {
-      "title": "Bank Loan Offerings",
-      "description": "Compare interest rates for various loans from different banks.",
-      "bankName": "Bank Name",
-      "loanType": "Loan Type",
-      "interestRate": "Interest Rate (%)"
+      "title": "بینک لون آفرز",
+      "description": "مختلف بینکوں سے مختلف قرضوں کے لئے سود کی شرحوں کا موازنہ کریں۔",
+      "bankName": "بینک کا نام",
+      "loanType": "قرض کی قسم",
+      "interestRate": "سود کی شرح (%)",
+      "filters": {
+        "searchPlaceholder": "بینک یا قرض کی قسم سے تلاش کریں...",
+        "selectBank": "بینک منتخب کریں",
+        "allBanks": "تمام بینک",
+        "selectLoanType": "قرض کی قسم منتخب کریں",
+        "allLoanTypes": "تمام قرض کی قسمیں",
+        "interestRateRange": "سود کی شرح کی حد",
+        "minRate": "کم از کم شرح",
+        "maxRate": "زیادہ سے زیادہ شرح"
+      },
+      "downloadCsv": "CSV ڈاؤن لوڈ کریں",
+      "tooltip": {
+        "tenure": "مدت: {{min}} - {{max}} ماہ",
+        "maxAmount": "زیادہ سے زیادہ رقم: {{amount}}",
+        "processingFee": "پروسیسنگ فیس: {{fee}}"
+      },
+      "noResults": "آپ کے موجودہ فلٹرز سے کوئی قرض کی مصنوعات مماثل نہیں ہیں۔"
+    },
+    "themeToggle": {
+      "light": "لائٹ موڈ",
+      "dark": "ڈارک موڈ"
     }
   },
   "loanTypes": {
     "home": {
-      "name": "Home Loan",
-      "description": "Finance your dream home with competitive rates."
+      "name": "ہوم لون",
+      "description": "مسابقتی شرحوں پر اپنے خوابوں کے گھر کی مالی اعانت کریں۔",
+      "processingFee": "قرض کی رقم کا 1% تک"
     },
     "personal": {
-      "name": "Personal Loan",
-      "description": "Flexible loans for your personal needs."
+      "name": "پرسنل لون",
+      "description": "آپ کی ذاتی ضروریات کے لئے لچکدار قرضے۔",
+      "processingFee": "قرض کی رقم کا 1-2%"
     },
     "education": {
-      "name": "Education Loan",
-      "description": "Invest in your future with our education financing."
+      "name": "تعلیمی قرض",
+      "description": "ہماری تعلیمی مالی اعانت کے ساتھ اپنے مستقبل میں سرمایہ کاری کریں۔",
+      "processingFee": "عام طور پر 0.5-1%"
     },
     "vehicle": {
-      "name": "Vehicle Loan",
-      "description": "Get on the road with our attractive vehicle loans."
+      "name": "گاڑی کا قرض",
+      "description": "ہماری پرکشش گاڑیوں کے قرضوں کے ساتھ سڑک پر نکلیں۔",
+      "processingFee": "قرض کی رقم کا 1.5% تک"
+    },
+    "business": {
+      "name": "کاروباری قرض",
+      "description": "ہمارے موزوں قرضوں کے ساتھ اپنے کاروبار کی ترقی کو فروغ دیں۔",
+      "processingFee": "قرض کی رقم کا 1-2.5%، شرائط کے ساتھ مشروط"
     }
   },
   "loanApplication": {
-    "title": "Loan Application",
+    "title": "قرض کی درخواست",
     "steps": {
-      "personalDetails": "Personal Details",
-      "incomeDetails": "Income Details",
-      "documentUpload": "Document Upload",
-      "reviewSubmit": "Review & Submit"
+      "personalDetails": "ذاتی تفصیلات",
+      "incomeDetails": "آمدنی کی تفصیلات",
+      "documentUpload": "دستاویز اپ لوڈ",
+      "reviewSubmit": "جائزہ لیں اور جمع کروائیں"
     },
-    "next": "Next",
-    "previous": "Previous",
-    "submit": "Submit Application",
-    "selectLoanType": "Select Loan Type",
+    "next": "اگلا",
+    "previous": "پچھلا",
+    "submit": "درخواست جمع کروائیں",
+    "selectLoanType": "قرض کی قسم منتخب کریں",
     "personalDetailsForm": {
-      "fullName": "Full Name",
-      "fullNamePlaceholder": "Enter your full name",
-      "email": "Email Address",
-      "emailPlaceholder": "Enter your email",
-      "phone": "Phone Number",
-      "phonePlaceholder": "Enter your phone number"
+      "fullName": "پورا نام",
+      "fullNamePlaceholder": "اپنا پورا نام درج کریں",
+      "email": "ای میل ایڈریس",
+      "emailPlaceholder": "اپنا ای میل درج کریں",
+      "phone": "فون نمبر",
+      "phonePlaceholder": "اپنا فون نمبر درج کریں"
     },
     "incomeDetailsForm": {
-      "monthlyIncome": "Monthly Income (INR)",
-      "monthlyIncomePlaceholder": "Enter your monthly income",
-      "employmentStatus": "Employment Status",
-      "employmentStatusPlaceholder": "Select employment status",
-      "employed": "Employed",
-      "selfEmployed": "Self-Employed",
-      "unemployed": "Unemployed"
+      "monthlyIncome": "ماہانہ آمدنی (INR)",
+      "monthlyIncomePlaceholder": "اپنی ماہانہ آمدنی درج کریں",
+      "employmentStatus": "ملازمت کی حیثیت",
+      "employmentStatusPlaceholder": "ملازمت کی حیثیت منتخب کریں",
+      "employed": "ملازم",
+      "selfEmployed": "خود ملازم",
+      "unemployed": "بے روزگار"
     },
     "documentUploadForm": {
-      "idProof": "ID Proof",
-      "addressProof": "Address Proof",
-      "uploadHint": "Click or drag file to this area to upload"
+      "idProof": "شناختی ثبوت",
+      "addressProof": "پتہ کا ثبوت",
+      "uploadHint": "اپ لوڈ کرنے کے لئے اس علاقے میں فائل پر کلک کریں یا گھسیٹیں"
     },
     "reviewSubmitForm": {
-      "reviewDetails": "Please review your application details before submitting.",
-      "submitting": "Submitting..."
+      "reviewDetails": "جمع کروانے سے پہلے براہ کرم اپنی درخواست کی تفصیلات کا جائزہ لیں۔",
+      "submitting": "جمع کیا جا رہا ہے..."
     },
-    "applicationSubmitted": "Application Submitted!",
-    "applicationSubmittedDesc": "Your loan application has been successfully submitted. We will contact you shortly."
+    "applicationSubmitted": "درخواست جمع ہوگئی!",
+    "applicationSubmittedDesc": "آپ کی قرض کی درخواست کامیابی کے ساتھ جمع کر دی گئی ہے۔ ہم جلد ہی آپ سے رابطہ کریں گے۔"
   },
   "compareLoans": {
-    "title": "Compare Loan Options",
-    "loanTypeComparison": "Loan Type Comparison",
-    "loanType": "Loan Type",
-    "interestRate": "Interest Rate",
-    "maxTenure": "Max Tenure (Months)",
-    "maxAmount": "Max Amount (INR)",
-    "calculateEMI": "Calculate EMI",
-    "selectForEMI": "Select for EMI Calc",
-    "loanAmount": "Loan Amount",
-    "loanTenure": "Loan Tenure (Months)",
-    "monthlyEMI": "Monthly EMI: {{emi}}",
-    "enterAllDetails": "Please enter Loan Amount, Tenure, and select/enter an Interest Rate.",
-    "clickToCalculateEMI": "Click 'Calculate EMI' to see the monthly payment.",
-    "usingSelectedRate": "Using selected loan type rate: {{rate}}%",
-    "selectOrEnterRate": "Select a loan type from the table above or enter an interest rate manually.",
-    "calculateEMIButton": "Calculate EMI"
+    "title": "قرض کے اختیارات کا موازنہ کریں",
+    "loanTypeComparison": "قرض کی قسم کا موازنہ",
+    "loanType": "قرض کی قسم",
+    "interestRate": "سود کی شرح",
+    "maxTenure": "زیادہ سے زیادہ مدت (مہینے)",
+    "maxAmount": "زیادہ سے زیادہ رقم (INR)",
+    "calculateEMI": "EMI کا حساب لگائیں",
+    "selectForEMI": "EMI کیلکولیشن کے لئے منتخب کریں",
+    "loanAmount": "قرض کی رقم",
+    "loanTenure": "قرض کی مدت (مہینے)",
+    "monthlyEMI": "ماہانہ EMI: {{emi}}",
+    "enterAllDetails": "براہ کرم قرض کی رقم، مدت درج کریں، اور سود کی شرح منتخب/درج کریں۔",
+    "clickToCalculateEMI": "ماہانہ ادائیگی دیکھنے کے لئے 'EMI کا حساب لگائیں' پر کلک کریں۔",
+    "usingSelectedRate": "منتخب کردہ قرض کی قسم کی شرح کا استعمال کرتے ہوئے: {{rate}}%",
+    "selectOrEnterRate": "اوپر دی گئی جدول سے قرض کی قسم منتخب کریں یا دستی طور پر سود کی شرح درج کریں۔",
+    "calculateEMIButton": "EMI کا حساب لگائیں"
   },
   "interestRatesPage": {
-    "title": "Current Interest Rates",
-    "loanCategory": "Loan Category",
-    "rate": "Interest Rate (p.a.)",
-    "updatedOn": "Rates updated on {{date}}"
+    "title": "موجودہ سود کی شرحیں",
+    "loanCategory": "قرض کا زمرہ",
+    "rate": "سود کی شرح (سالانہ)",
+    "updatedOn": "{{date}} کو شرحیں اپ ڈیٹ کی گئیں"
   },
   "reportPage": {
-    "title": "Download Dashboard Report",
-    "generateTitle": "Generate PDF Summary",
-    "description": "Click the button below to generate and download a PDF summary of the current loan dashboard data.",
-    "infoText": "The PDF will include key metrics, loan type interest rates, and bank-specific loan offerings.",
-    "downloadButton": "Generate and Download PDF",
-    "imageAlt": "Stylized representation of a financial report",
-    "imageCaption": "Your comprehensive loan data, summarized."
+    "title": "ڈیش بورڈ رپورٹ ڈاؤن لوڈ کریں",
+    "generateTitle": "PDF خلاصہ تیار کریں",
+    "description": "موجودہ قرض ڈیش بورڈ ڈیٹا کا PDF خلاصہ تیار کرنے اور ڈاؤن لوڈ کرنے کے لئے نیچے دیئے گئے بٹن پر کلک کریں۔",
+    "infoText": "PDF میں کلیدی میٹرکس، قرض کی قسم کی سود کی شرحیں، اور بینک کے مخصوص قرض کی پیشکشیں شامل ہوں گی۔",
+    "downloadButton": "PDF تیار کریں اور ڈاؤن لوڈ کریں",
+    "imageAlt": "مالی رپورٹ کی ایک اسٹائلائزڈ نمائندگی",
+    "imageCaption": "آپ کا جامع قرض کا ڈیٹا، خلاصہ۔"
   },
   "footer": {
-    "copyRight": "© {{year}} LoanView. All rights reserved."
+    "copyRight": "© {{year}} LoanView. جملہ حقوق محفوظ ہیں۔"
   },
   "formValidation": {
-    "required": "This field is required.",
-    "invalidEmail": "Invalid email address."
+    "required": "یہ فیلڈ ضروری ہے۔",
+    "invalidEmail": "غلط ای میل ایڈریس۔"
   },
   "pdf": {
-    "summary": "Summary",
-    "dashboardMetrics": "Dashboard Metrics"
+    "summary": "خلاصہ",
+    "dashboardMetrics": "ڈیش بورڈ میٹرکس"
   },
   "currency": {
     "inr": "INR"

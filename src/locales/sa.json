@@ -1,3 +1,4 @@
+
 {
   "appName": "LoanView",
   "nav": {
@@ -35,25 +36,55 @@
       "description": "Compare interest rates for various loans from different banks.",
       "bankName": "Bank Name",
       "loanType": "Loan Type",
-      "interestRate": "Interest Rate (%)"
+      "interestRate": "Interest Rate (%)",
+      "filters": {
+        "searchPlaceholder": "Search by bank or loan type...",
+        "selectBank": "Select Bank",
+        "allBanks": "All Banks",
+        "selectLoanType": "Select Loan Type",
+        "allLoanTypes": "All Loan Types",
+        "interestRateRange": "Interest Rate Range",
+        "minRate": "Min Rate",
+        "maxRate": "Max Rate"
+      },
+      "downloadCsv": "Download CSV",
+      "tooltip": {
+        "tenure": "Tenure: {{min}} - {{max}} months",
+        "maxAmount": "Max Amount: {{amount}}",
+        "processingFee": "Processing Fee: {{fee}}"
+      },
+       "noResults": "No loan products match your current filters."
+    },
+    "themeToggle": {
+      "light": "Light Mode",
+      "dark": "Dark Mode"
     }
   },
   "loanTypes": {
     "home": {
       "name": "Home Loan",
-      "description": "Finance your dream home with competitive rates."
+      "description": "Finance your dream home with competitive rates.",
+      "processingFee": "Up to 1% of loan amount"
     },
     "personal": {
       "name": "Personal Loan",
-      "description": "Flexible loans for your personal needs."
+      "description": "Flexible loans for your personal needs.",
+      "processingFee": "1-2% of loan amount"
     },
     "education": {
       "name": "Education Loan",
-      "description": "Invest in your future with our education financing."
+      "description": "Invest in your future with our education financing.",
+      "processingFee": "Typically 0.5-1%"
     },
     "vehicle": {
       "name": "Vehicle Loan",
-      "description": "Get on the road with our attractive vehicle loans."
+      "description": "Get on the road with our attractive vehicle loans.",
+      "processingFee": "Up to 1.5% of loan amount"
+    },
+    "business": {
+      "name": "Business Loan",
+      "description": "Fuel your business growth with our tailored loans.",
+      "processingFee": "1-2.5% of loan amount, subject to terms"
     }
   },
   "loanApplication": {

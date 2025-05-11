@@ -5,14 +5,16 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { NAV_ITEMS, APP_NAME_KEY } from '@/constants/appConstants';
 import { useI18n } from '@/hooks/useI18n';
+import { useTheme } from '@/hooks/useTheme';
 import { LanguageSelector } from '@/components/shared/LanguageSelector';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { Menu, Building } from 'lucide-react';
+import { Menu, Building, Sun, Moon } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export function Header() {
   const { t } = useI18n();
+  const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
 
   return (
@@ -38,10 +40,16 @@ export function Header() {
             </Button>
           ))}
           <LanguageSelector />
+          <Button variant="ghost" size="icon" onClick={toggleTheme} aria-label={t(theme === 'dark' ? 'dashboard.themeToggle.light' : 'dashboard.themeToggle.dark')}>
+            {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </Button>
         </nav>
 
         <div className="md:hidden flex items-center">
           <LanguageSelector />
+           <Button variant="ghost" size="icon" onClick={toggleTheme} className="ml-2" aria-label={t(theme === 'dark' ? 'dashboard.themeToggle.light' : 'dashboard.themeToggle.dark')}>
+            {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </Button>
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="ml-2">

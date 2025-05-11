@@ -36,25 +36,55 @@
       "description": "Vergleichen Sie die Zinssätze für verschiedene Kredite von verschiedenen Banken.",
       "bankName": "Name der Bank",
       "loanType": "Kreditart",
-      "interestRate": "Zinssatz (%)"
+      "interestRate": "Zinssatz (%)",
+       "filters": {
+        "searchPlaceholder": "Suche nach Bank oder Kreditart...",
+        "selectBank": "Bank Auswählen",
+        "allBanks": "Alle Banken",
+        "selectLoanType": "Kreditart Auswählen",
+        "allLoanTypes": "Alle Kreditarten",
+        "interestRateRange": "Zinssatzbereich",
+        "minRate": "Min. Zinssatz",
+        "maxRate": "Max. Zinssatz"
+      },
+      "downloadCsv": "CSV Herunterladen",
+      "tooltip": {
+        "tenure": "Laufzeit: {{min}} - {{max}} Monate",
+        "maxAmount": "Max. Betrag: {{amount}}",
+        "processingFee": "Bearbeitungsgebühr: {{fee}}"
+      },
+       "noResults": "Keine Kreditprodukte entsprechen Ihren aktuellen Filtern."
+    },
+    "themeToggle": {
+      "light": "Heller Modus",
+      "dark": "Dunkler Modus"
     }
   },
   "loanTypes": {
     "home": {
       "name": "Immobilienkredit",
-      "description": "Finanzieren Sie Ihr Traumhaus zu wettbewerbsfähigen Konditionen."
+      "description": "Finanzieren Sie Ihr Traumhaus zu wettbewerbsfähigen Konditionen.",
+      "processingFee": "Bis zu 1% des Kreditbetrags"
     },
     "personal": {
       "name": "Privatkredit",
-      "description": "Flexible Kredite für Ihre persönlichen Bedürfnisse."
+      "description": "Flexible Kredite für Ihre persönlichen Bedürfnisse.",
+      "processingFee": "1-2% des Kreditbetrags"
     },
     "education": {
       "name": "Bildungskredit",
-      "description": "Investieren Sie in Ihre Zukunft mit unserer Bildungsfinanzierung."
+      "description": "Investieren Sie in Ihre Zukunft mit unserer Bildungsfinanzierung.",
+       "processingFee": "Typischerweise 0,5-1%"
     },
     "vehicle": {
       "name": "Fahrzeugkredit",
-      "description": "Starten Sie durch mit unseren attraktiven Fahrzeugkrediten."
+      "description": "Starten Sie durch mit unseren attraktiven Fahrzeugkrediten.",
+      "processingFee": "Bis zu 1,5% des Kreditbetrags"
+    },
+    "business": {
+      "name": "Geschäftskredit",
+      "description": "Fördern Sie Ihr Geschäftswachstum mit unseren maßgeschneiderten Krediten.",
+      "processingFee": "1-2,5% des Kreditbetrags, vorbehaltlich Bedingungen"
     }
   },
   "loanApplication": {

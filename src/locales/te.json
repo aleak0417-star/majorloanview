@@ -1,145 +1,176 @@
+
 {
   "appName": "LoanView",
   "nav": {
-    "dashboard": "Dashboard",
-    "applyLoan": "Apply for Loan",
-    "compareLoans": "Compare Loans",
-    "interestRates": "Interest Rates",
-    "downloadReport": "Download Report"
+    "dashboard": "డాష్‌బోర్డ్",
+    "applyLoan": "రుణం కోసం దరఖాస్తు చేసుకోండి",
+    "compareLoans": "రుణాలను పోల్చండి",
+    "interestRates": "వడ్డీ రేట్లు",
+    "downloadReport": "నివేదికను డౌన్‌లోడ్ చేయండి"
   },
   "dashboard": {
-    "title": "Loan Dashboard",
-    "totalLoans": "Total Loans",
-    "avgLoanSize": "Average Loan Size (INR)",
-    "approvalRate": "Approval Rate",
+    "title": "రుణ డాష్‌బోర్డ్",
+    "totalLoans": "మొత్తం రుణాలు",
+    "avgLoanSize": "సగటు రుణ పరిమాణం (INR)",
+    "approvalRate": "ఆమోదం రేటు",
     "aiSuggestions": {
-      "title": "AI-Powered Localization Insights",
-      "description": "Enter a target demographic to get culturally relevant visualization and interpretation suggestions for the loan data.",
-      "demographicLabel": "Target Demographic",
-      "demographicPlaceholder": "e.g., Young Professionals in Urban Area",
-      "getSuggestions": "Get Suggestions",
-      "visualizationSuggestion": "Visualization Suggestion",
-      "interpretationSuggestion": "Interpretation Suggestion",
-      "noSuggestions": "Enter a demographic and click 'Get Suggestions' to see AI insights.",
-      "loadingSuggestions": "Loading suggestions...",
-      "errorSuggestions": "Could not fetch suggestions. Please try again."
+      "title": "AI-ఆధారిత స్థానికీకరణ అంతర్దృష్టులు",
+      "description": "రుణ డేటా కోసం సాంస్కృతికంగా సంబంధిత విజువలైజేషన్ మరియు వ్యాఖ్యాన సూచనలను పొందడానికి లక్ష్య జనాభాను నమోదు చేయండి.",
+      "demographicLabel": "లక్ష్య జనాభా",
+      "demographicPlaceholder": "ఉదా., పట్టణ ప్రాంతంలోని యువ నిపుణులు",
+      "getSuggestions": "సూచనలను పొందండి",
+      "visualizationSuggestion": "విజువలైజేషన్ సూచన",
+      "interpretationSuggestion": "వ్యాఖ్యాన సూచన",
+      "noSuggestions": "ఒక జనాభాను నమోదు చేసి, AI అంతర్దృష్టులను చూడటానికి 'సూచనలను పొందండి' క్లిక్ చేయండి.",
+      "loadingSuggestions": "సూచనలు లోడ్ అవుతున్నాయి...",
+      "errorSuggestions": "సూచనలను పొందలేకపోయాము. దయచేసి మళ్లీ ప్రయత్నించండి."
     },
-    "recentActivity": "Recent Activity",
-    "noRecentActivity": "No recent activity to display.",
+    "recentActivity": "ఇటీవలి కార్యాచరణ",
+    "noRecentActivity": "ప్రదర్శించడానికి ఇటీవలి కార్యాచరణ ఏదీ లేదు.",
     "loanInterestRatesChart": {
-      "title": "Loan Interest Rates Overview",
-      "description": "A visual comparison of interest rates for different loan types."
+      "title": "రుణ వడ్డీ రేట్ల అవలోకనం",
+      "description": "వివిధ రకాల రుణాల కోసం వడ్డీ రేట్ల దృశ్య పోలిక."
     },
     "bankLoanRates": {
-      "title": "Bank Loan Offerings",
-      "description": "Compare interest rates for various loans from different banks.",
-      "bankName": "Bank Name",
-      "loanType": "Loan Type",
-      "interestRate": "Interest Rate (%)"
+      "title": "బ్యాంక్ రుణ ఆఫర్‌లు",
+      "description": "వివిధ బ్యాంకుల నుండి వివిధ రుణాల కోసం వడ్డీ రేట్లను పోల్చండి.",
+      "bankName": "బ్యాంక్ పేరు",
+      "loanType": "రుణ రకం",
+      "interestRate": "వడ్డీ రేటు (%)",
+      "filters": {
+        "searchPlaceholder": "బ్యాంక్ లేదా రుణ రకం ద్వారా శోధించండి...",
+        "selectBank": "బ్యాంక్‌ను ఎంచుకోండి",
+        "allBanks": "అన్ని బ్యాంకులు",
+        "selectLoanType": "రుణ రకాన్ని ఎంచుకోండి",
+        "allLoanTypes": "అన్ని రుణ రకాలు",
+        "interestRateRange": "వడ్డీ రేటు పరిధి",
+        "minRate": "కనిష్ట రేటు",
+        "maxRate": "గరిష్ట రేటు"
+      },
+      "downloadCsv": "CSV డౌన్‌లోడ్ చేయండి",
+      "tooltip": {
+        "tenure": "కాలపరిమితి: {{min}} - {{max}} నెలలు",
+        "maxAmount": "గరిష్ట మొత్తం: {{amount}}",
+        "processingFee": "ప్రాసెసింగ్ ఫీజు: {{fee}}"
+      },
+      "noResults": "మీ ప్రస్తుత ఫిల్టర్‌లకు ఏ రుణ ఉత్పత్తులు సరిపోలడం లేదు."
+    },
+    "themeToggle": {
+      "light": "లైట్ మోడ్",
+      "dark": "డార్క్ మోడ్"
     }
   },
   "loanTypes": {
     "home": {
-      "name": "Home Loan",
-      "description": "Finance your dream home with competitive rates."
+      "name": "గృహ రుణం",
+      "description": "పోటీ రేట్లలో మీ కలల ఇంటికి ఆర్థిక సహాయం చేయండి.",
+      "processingFee": "రుణ మొత్తంలో 1% వరకు"
     },
     "personal": {
-      "name": "Personal Loan",
-      "description": "Flexible loans for your personal needs."
+      "name": "వ్యక్తిగత రుణం",
+      "description": "మీ వ్యక్తిగత అవసరాల కోసం సౌకర్యవంతమైన రుణాలు.",
+      "processingFee": "రుణ మొత్తంలో 1-2%"
     },
     "education": {
-      "name": "Education Loan",
-      "description": "Invest in your future with our education financing."
+      "name": "విద్యా రుణం",
+      "description": "మా విద్యా ఫైనాన్సింగ్‌తో మీ భవిష్యత్తులో పెట్టుబడి పెట్టండి.",
+      "processingFee": "సాధారణంగా 0.5-1%"
     },
     "vehicle": {
-      "name": "Vehicle Loan",
-      "description": "Get on the road with our attractive vehicle loans."
+      "name": "వాహన రుణం",
+      "description": "మా ఆకర్షణీయమైన వాహన రుణాలతో రహదారిపైకి వెళ్లండి.",
+      "processingFee": "రుణ మొత్తంలో 1.5% వరకు"
+    },
+    "business": {
+      "name": "వ్యాపార రుణం",
+      "description": "మా అనుకూల రుణాలతో మీ వ్యాపార వృద్ధికి ఇంధనం నింపండి.",
+      "processingFee": "రుణ మొత్తంలో 1-2.5%, నిబంధనలకు లోబడి"
     }
   },
   "loanApplication": {
-    "title": "Loan Application",
+    "title": "రుణ దరఖాస్తు",
     "steps": {
-      "personalDetails": "Personal Details",
-      "incomeDetails": "Income Details",
-      "documentUpload": "Document Upload",
-      "reviewSubmit": "Review & Submit"
+      "personalDetails": "వ్యక్తిగత వివరాలు",
+      "incomeDetails": "ఆదాయ వివరాలు",
+      "documentUpload": "పత్రాల అప్‌లోడ్",
+      "reviewSubmit": "సమీక్షించి సమర్పించండి"
     },
-    "next": "Next",
-    "previous": "Previous",
-    "submit": "Submit Application",
-    "selectLoanType": "Select Loan Type",
+    "next": "తదుపరి",
+    "previous": "మునుపటి",
+    "submit": "దరఖాస్తును సమర్పించండి",
+    "selectLoanType": "రుణ రకాన్ని ఎంచుకోండి",
     "personalDetailsForm": {
-      "fullName": "Full Name",
-      "fullNamePlaceholder": "Enter your full name",
-      "email": "Email Address",
-      "emailPlaceholder": "Enter your email",
-      "phone": "Phone Number",
-      "phonePlaceholder": "Enter your phone number"
+      "fullName": "పూర్తి పేరు",
+      "fullNamePlaceholder": "మీ పూర్తి పేరును నమోదు చేయండి",
+      "email": "ఇమెయిల్ చిరునామా",
+      "emailPlaceholder": "మీ ఇమెయిల్‌ను నమోదు చేయండి",
+      "phone": "ఫోన్ నంబర్",
+      "phonePlaceholder": "మీ ఫోన్ నంబర్‌ను నమోదు చేయండి"
     },
     "incomeDetailsForm": {
-      "monthlyIncome": "Monthly Income (INR)",
-      "monthlyIncomePlaceholder": "Enter your monthly income",
-      "employmentStatus": "Employment Status",
-      "employmentStatusPlaceholder": "Select employment status",
-      "employed": "Employed",
-      "selfEmployed": "Self-Employed",
-      "unemployed": "Unemployed"
+      "monthlyIncome": "నెలవారీ ఆదాయం (INR)",
+      "monthlyIncomePlaceholder": "మీ నెలవారీ ఆదాయాన్ని నమోదు చేయండి",
+      "employmentStatus": "ఉద్యోగ స్థితి",
+      "employmentStatusPlaceholder": "ఉద్యోగ స్థితిని ఎంచుకోండి",
+      "employed": "ఉద్యోగి",
+      "selfEmployed": "స్వయం ఉపాధి",
+      "unemployed": "నిరుద్యోగి"
     },
     "documentUploadForm": {
-      "idProof": "ID Proof",
-      "addressProof": "Address Proof",
-      "uploadHint": "Click or drag file to this area to upload"
+      "idProof": "గుర్తింపు రుజువు",
+      "addressProof": "చిరునామా రుజువు",
+      "uploadHint": "అప్‌లోడ్ చేయడానికి ఈ ప్రాంతానికి ఫైల్‌ను క్లిక్ చేయండి లేదా లాగండి"
     },
     "reviewSubmitForm": {
-      "reviewDetails": "Please review your application details before submitting.",
-      "submitting": "Submitting..."
+      "reviewDetails": "సమర్పించే ముందు దయచేసి మీ దరఖాస్తు వివరాలను సమీక్షించండి.",
+      "submitting": "సమర్పిస్తోంది..."
     },
-    "applicationSubmitted": "Application Submitted!",
-    "applicationSubmittedDesc": "Your loan application has been successfully submitted. We will contact you shortly."
+    "applicationSubmitted": "దరఖాస్తు సమర్పించబడింది!",
+    "applicationSubmittedDesc": "మీ రుణ దరఖాస్తు విజయవంతంగా సమర్పించబడింది. మేము త్వరలో మిమ్మల్ని సంప్రదిస్తాము."
   },
   "compareLoans": {
-    "title": "Compare Loan Options",
-    "loanTypeComparison": "Loan Type Comparison",
-    "loanType": "Loan Type",
-    "interestRate": "Interest Rate",
-    "maxTenure": "Max Tenure (Months)",
-    "maxAmount": "Max Amount (INR)",
-    "calculateEMI": "Calculate EMI",
-    "selectForEMI": "Select for EMI Calc",
-    "loanAmount": "Loan Amount",
-    "loanTenure": "Loan Tenure (Months)",
-    "monthlyEMI": "Monthly EMI: {{emi}}",
-    "enterAllDetails": "Please enter Loan Amount, Tenure, and select/enter an Interest Rate.",
-    "clickToCalculateEMI": "Click 'Calculate EMI' to see the monthly payment.",
-    "usingSelectedRate": "Using selected loan type rate: {{rate}}%",
-    "selectOrEnterRate": "Select a loan type from the table above or enter an interest rate manually.",
-    "calculateEMIButton": "Calculate EMI"
+    "title": "రుణ ఎంపికలను పోల్చండి",
+    "loanTypeComparison": "రుణ రకం పోలిక",
+    "loanType": "రుణ రకం",
+    "interestRate": "వడ్డీ రేటు",
+    "maxTenure": "గరిష్ట కాలపరిమితి (నెలలు)",
+    "maxAmount": "గరిష్ట మొత్తం (INR)",
+    "calculateEMI": "EMI లెక్కించండి",
+    "selectForEMI": "EMI లెక్కల కోసం ఎంచుకోండి",
+    "loanAmount": "రుణ మొత్తం",
+    "loanTenure": "రుణ కాలపరిమితి (నెలలు)",
+    "monthlyEMI": "నెలవారీ EMI: {{emi}}",
+    "enterAllDetails": "దయచేసి రుణ మొత్తం, కాలపరిమితిని నమోదు చేసి, వడ్డీ రేటును ఎంచుకోండి/నమోదు చేయండి.",
+    "clickToCalculateEMI": "నెలవారీ చెల్లింపును చూడటానికి 'EMI లెక్కించండి' క్లిక్ చేయండి.",
+    "usingSelectedRate": "ఎంచుకున్న రుణ రకం రేటును ఉపయోగిస్తోంది: {{rate}}%",
+    "selectOrEnterRate": "పై పట్టిక నుండి రుణ రకాన్ని ఎంచుకోండి లేదా మాన్యువల్‌గా వడ్డీ రేటును నమోదు చేయండి.",
+    "calculateEMIButton": "EMI లెక్కించండి"
   },
   "interestRatesPage": {
-    "title": "Current Interest Rates",
-    "loanCategory": "Loan Category",
-    "rate": "Interest Rate (p.a.)",
-    "updatedOn": "Rates updated on {{date}}"
+    "title": "ప్రస్తుత వడ్డీ రేట్లు",
+    "loanCategory": "రుణ వర్గం",
+    "rate": "వడ్డీ రేటు (వార్షిక)",
+    "updatedOn": "{{date}} న రేట్లు నవీకరించబడ్డాయి"
   },
   "reportPage": {
-    "title": "Download Dashboard Report",
-    "generateTitle": "Generate PDF Summary",
-    "description": "Click the button below to generate and download a PDF summary of the current loan dashboard data.",
-    "infoText": "The PDF will include key metrics, loan type interest rates, and bank-specific loan offerings.",
-    "downloadButton": "Generate and Download PDF",
-    "imageAlt": "Stylized representation of a financial report",
-    "imageCaption": "Your comprehensive loan data, summarized."
+    "title": "డాష్‌బోర్డ్ నివేదికను డౌన్‌లోడ్ చేయండి",
+    "generateTitle": "PDF సారాంశాన్ని రూపొందించండి",
+    "description": "ప్రస్తుత రుణ డాష్‌బోర్డ్ డేటా యొక్క PDF సారాంశాన్ని రూపొందించడానికి మరియు డౌన్‌లోడ్ చేయడానికి దిగువ బటన్‌ను క్లిక్ చేయండి.",
+    "infoText": "PDFలో కీలక కొలమానాలు, రుణ రకం వడ్డీ రేట్లు మరియు బ్యాంక్-నిర్దిష్ట రుణ ఆఫర్‌లు ఉంటాయి.",
+    "downloadButton": "PDFని రూపొందించి డౌన్‌లోడ్ చేయండి",
+    "imageAlt": "ఆర్థిక నివేదిక యొక్క శైలీకృత ప్రాతినిధ్యం",
+    "imageCaption": "మీ సమగ్ర రుణ డేటా, సంగ్రహించబడింది."
   },
   "footer": {
-    "copyRight": "© {{year}} LoanView. All rights reserved."
+    "copyRight": "© {{year}} LoanView. సర్వ హక్కులు ప్రత్యేకించబడ్డాయి。"
   },
   "formValidation": {
-    "required": "This field is required.",
-    "invalidEmail": "Invalid email address."
+    "required": "ఈ ఫీల్డ్ అవసరం.",
+    "invalidEmail": "చెల్లని ఇమెయిల్ చిరునామా."
   },
   "pdf": {
-    "summary": "Summary",
-    "dashboardMetrics": "Dashboard Metrics"
+    "summary": "సారాంశం",
+    "dashboardMetrics": "డాష్‌బోర్డ్ కొలమానాలు"
   },
   "currency": {
     "inr": "INR"

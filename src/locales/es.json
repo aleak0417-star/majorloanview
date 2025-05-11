@@ -36,25 +36,55 @@
       "description": "Compare las tasas de interés para varios préstamos de diferentes bancos.",
       "bankName": "Nombre del Banco",
       "loanType": "Tipo de Préstamo",
-      "interestRate": "Tasa de Interés (%)"
+      "interestRate": "Tasa de Interés (%)",
+      "filters": {
+        "searchPlaceholder": "Buscar por banco o tipo de préstamo...",
+        "selectBank": "Seleccionar Banco",
+        "allBanks": "Todos los Bancos",
+        "selectLoanType": "Seleccionar Tipo de Préstamo",
+        "allLoanTypes": "Todos los Tipos de Préstamo",
+        "interestRateRange": "Rango de Tasa de Interés",
+        "minRate": "Tasa Mín.",
+        "maxRate": "Tasa Máx."
+      },
+      "downloadCsv": "Descargar CSV",
+      "tooltip": {
+        "tenure": "Plazo: {{min}} - {{max}} meses",
+        "maxAmount": "Monto Máximo: {{amount}}",
+        "processingFee": "Comisión de Tramitación: {{fee}}"
+      },
+      "noResults": "Ningún producto de préstamo coincide con sus filtros actuales."
+    },
+    "themeToggle": {
+      "light": "Modo Claro",
+      "dark": "Modo Oscuro"
     }
   },
   "loanTypes": {
     "home": {
       "name": "Préstamo Hipotecario",
-      "description": "Financie la casa de sus sueños con tasas competitivas."
+      "description": "Financie la casa de sus sueños con tasas competitivas.",
+      "processingFee": "Hasta 1% del monto del préstamo"
     },
     "personal": {
       "name": "Préstamo Personal",
-      "description": "Préstamos flexibles para sus necesidades personales."
+      "description": "Préstamos flexibles para sus necesidades personales.",
+      "processingFee": "1-2% del monto del préstamo"
     },
     "education": {
       "name": "Préstamo Educativo",
-      "description": "Invierta en su futuro con nuestra financiación educativa."
+      "description": "Invierta en su futuro con nuestra financiación educativa.",
+      "processingFee": "Generalmente 0.5-1%"
     },
     "vehicle": {
       "name": "Préstamo de Vehículo",
-      "description": "Póngase en marcha con nuestros atractivos préstamos para vehículos."
+      "description": "Póngase en marcha con nuestros atractivos préstamos para vehículos.",
+      "processingFee": "Hasta 1.5% del monto del préstamo"
+    },
+    "business": {
+      "name": "Préstamo Comercial",
+      "description": "Impulse el crecimiento de su negocio con nuestros préstamos a medida.",
+      "processingFee": "1-2.5% del monto del préstamo, sujeto a términos"
     }
   },
   "loanApplication": {
