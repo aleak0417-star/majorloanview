@@ -1,5 +1,6 @@
+
 import type { Language, NavItem, LoanMetric, LoanType, Bank } from '@/types';
-import { Home, User, GraduationCap, Car, Landmark, DollarSign, Percent, FileText, GitCompareArrows, HandCoins, FileDown } from 'lucide-react';
+import { Home, User, GraduationCap, Car, Landmark, Percent, FileText, GitCompareArrows, HandCoins, FileDown, BadgeIndianRupee } from 'lucide-react';
 
 export const APP_NAME_KEY = "appName";
 
@@ -44,7 +45,7 @@ export const NAV_ITEMS: NavItem[] = [
 
 export const DASHBOARD_METRICS: LoanMetric[] = [
   { labelKey: 'dashboard.totalLoans', value: 1250, icon: Landmark },
-  { labelKey: 'dashboard.avgLoanSize', value: 500000, icon: DollarSign, currency: 'INR' },
+  { labelKey: 'dashboard.avgLoanSize', value: 500000, icon: BadgeIndianRupee, currency: 'INR' },
   { labelKey: 'dashboard.approvalRate', value: 75, icon: Percent, percentage: true },
 ];
 
@@ -169,3 +170,4 @@ export const SAMPLE_LOAN_DATA_FOR_AI = JSON.stringify({
     },
   },
 });
+
