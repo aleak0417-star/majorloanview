@@ -3,7 +3,8 @@
 
 import type { FC } from 'react';
 import { useI18n } from '@/hooks/useI18n';
-import type { Bank, LoanType } from '@/types';
+import type { Bank, LoanType, BankCategory } from '@/types';
+import { BANK_CATEGORIES } from '@/constants/appConstants';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -19,6 +20,8 @@ interface DashboardControlsProps {
   onSelectedBankChange: (bankId: string) => void;
   selectedLoanType: string;
   onSelectedLoanTypeChange: (loanTypeId: string) => void;
+  selectedBankCategory: string;
+  onSelectedBankCategoryChange: (category: string) => void;
   minRate: string;
   onMinRateChange: (rate: string) => void;
   maxRate: string;
@@ -35,6 +38,8 @@ export const DashboardControls: FC<DashboardControlsProps> = ({
   onSelectedBankChange,
   selectedLoanType,
   onSelectedLoanTypeChange,
+  selectedBankCategory,
+  onSelectedBankCategoryChange,
   minRate,
   onMinRateChange,
   maxRate,
@@ -45,7 +50,7 @@ export const DashboardControls: FC<DashboardControlsProps> = ({
 
   return (
     <div className="mb-6 p-4 border rounded-lg shadow bg-card">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 items-end">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4 items-end">
         {/* Search Input */}
         <div className="lg:col-span-1 xl:col-span-1">
           <Label htmlFor="search-loans" className="text-sm font-medium">{t('dashboard.bankLoanRates.filters.searchPlaceholder').split("...")[0]}</Label>
@@ -90,9 +95,25 @@ export const DashboardControls: FC<DashboardControlsProps> = ({
             </SelectContent>
           </Select>
         </div>
+
+        {/* Bank Category Filter */}
+        <div className="lg:col-span-1 xl:col-span-1">
+          <Label htmlFor="bankcategory-filter" className="text-sm font-medium">{t('dashboard.bankLoanRates.filters.selectBankCategory')}</Label>
+          <Select value={selectedBankCategory} onValueChange={onSelectedBankCategoryChange}>
+            <SelectTrigger id="bankcategory-filter" className="mt-1">
+              <SelectValue placeholder={t('dashboard.bankLoanRates.filters.allBankCategories')} />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">{t('dashboard.bankLoanRates.filters.allBankCategories')}</SelectItem>
+              {BANK_CATEGORIES.map(category => (
+                <SelectItem key={category} value={category}>{t(`dashboard.bankLoanRates.filters.${category.toLowerCase().replace(/\s+/g, '')}`)}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
         
         {/* Interest Rate Range Filter */}
-        <div className="grid grid-cols-2 gap-2 items-end md:col-span-1">
+        <div className="grid grid-cols-2 gap-2 items-end md:col-span-1 xl:col-span-1">
             <div>
                 <Label htmlFor="min-rate" className="text-sm font-medium">{t('dashboard.bankLoanRates.filters.minRate')}</Label>
                 <Input

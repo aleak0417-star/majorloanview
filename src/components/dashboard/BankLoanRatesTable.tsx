@@ -20,9 +20,9 @@ export const BankLoanRatesTable: FC<BankLoanRatesTableProps> = ({ banksLoanProdu
   const { t, formatNumber } = useI18n();
 
   const getRateColorClass = (rate: number): string => {
-    if (rate <= RATE_THRESHOLDS.low) return "text-accent-foreground"; // Soft Green related
-    if (rate <= RATE_THRESHOLDS.medium) return "text-yellow-600 dark:text-yellow-400"; // Neutral warning
-    return "text-destructive"; // Red
+    if (rate <= RATE_THRESHOLDS.low) return "text-accent-foreground"; 
+    if (rate <= RATE_THRESHOLDS.medium) return "text-yellow-600 dark:text-yellow-400"; 
+    return "text-destructive"; 
   };
 
   return (
@@ -52,7 +52,7 @@ export const BankLoanRatesTable: FC<BankLoanRatesTableProps> = ({ banksLoanProdu
                   const rateColor = getRateColorClass(product.interestRate);
 
                   return (
-                    <TableRow key={`${product.bankId}-${product.loanTypeId}-${product.interestRate}`}>
+                    <TableRow key={`${product.bankId}-${product.loanTypeId}-${product.interestRate}-${product.rateType}`}>
                       <TableCell className="font-medium flex items-center">
                         {product.bankLogoUrl && (
                           <Image 
@@ -85,6 +85,9 @@ export const BankLoanRatesTable: FC<BankLoanRatesTableProps> = ({ banksLoanProdu
                             <p className="font-semibold text-base">{t(product.loanTypeNameKey)}</p>
                             <p className="text-sm text-muted-foreground">{t(product.loanTypeDescriptionKey)}</p>
                             <hr className="my-2"/>
+                             <p className="text-xs">
+                              {t('dashboard.bankLoanRates.tooltip.rateType', { type: t(`loanTypes.rateTypes.${product.rateType}`) })}
+                            </p>
                             <p className="text-xs">
                               {t('dashboard.bankLoanRates.tooltip.tenure', { min: product.minTenure, max: product.maxTenure })}
                             </p>

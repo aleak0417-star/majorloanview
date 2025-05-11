@@ -8,9 +8,11 @@ import type { FilteredBankLoanProduct } from '@/types';
 import { MetricCard } from '@/components/dashboard/MetricCard';
 import { AISuggestions } from '@/components/dashboard/AISuggestions';
 import { DashboardControls } from '@/components/dashboard/DashboardControls';
+import { KeyRateStats } from '@/components/dashboard/KeyRateStats'; // New
+import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart'; // New
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
-import { Activity, Building } from 'lucide-react'; // Added Building
+import { Activity, Building } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
@@ -22,6 +24,7 @@ export default function DashboardPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBank, setSelectedBank] = useState('all');
   const [selectedLoanType, setSelectedLoanType] = useState('all');
+  const [selectedBankCategory, setSelectedBankCategory] = useState('all'); // New filter state
   const [minRate, setMinRate] = useState('');
   const [maxRate, setMaxRate] = useState('');
 
@@ -34,6 +37,7 @@ export default function DashboardPage() {
           bankId: bank.id,
           bankName: bank.name,
           bankLogoUrl: bank.logoUrl,
+          bankCategory: bank.bankCategory, // Add bankCategory
           loanTypeNameKey: loanTypeDetails?.nameKey || product.loanTypeId,
           loanTypeDescriptionKey: loanTypeDetails?.descriptionKey || '',
           loanTypeIcon: loanTypeDetails?.icon,
@@ -41,6 +45,7 @@ export default function DashboardPage() {
           maxTenure: loanTypeDetails?.maxTenure || 0,
           maxAmount: loanTypeDetails?.maxAmount || 0,
           typicalProcessingFeeKey: loanTypeDetails?.typicalProcessingFeeKey,
+          // rateType is already spread from product
         };
       })
     );
@@ -54,13 +59,14 @@ export default function DashboardPage() {
 
       const bankFilterMatch = selectedBank === 'all' || product.bankId === selectedBank;
       const loanTypeFilterMatch = selectedLoanType === 'all' || product.loanTypeId === selectedLoanType;
+      const bankCategoryFilterMatch = selectedBankCategory === 'all' || product.bankCategory === selectedBankCategory; // New filter logic
       
       const minRateFilter = minRate === '' || product.interestRate >= parseFloat(minRate);
       const maxRateFilter = maxRate === '' || product.interestRate <= parseFloat(maxRate);
 
-      return searchMatch && bankFilterMatch && loanTypeFilterMatch && minRateFilter && maxRateFilter;
+      return searchMatch && bankFilterMatch && loanTypeFilterMatch && bankCategoryFilterMatch && minRateFilter && maxRateFilter;
     });
-  }, [allBankLoanProducts, searchTerm, selectedBank, selectedLoanType, minRate, maxRate, t]);
+  }, [allBankLoanProducts, searchTerm, selectedBank, selectedLoanType, selectedBankCategory, minRate, maxRate, t]);
 
   const handleDownloadCsv = useCallback(() => {
     const filename = t('appName') + '_' + t('dashboard.bankLoanRates.title');
@@ -82,6 +88,10 @@ export default function DashboardPage() {
         {DASHBOARD_METRICS.map((metric) => (
           <MetricCard key={metric.labelKey} metric={metric} />
         ))}
+      </section>
+
+      <section>
+        <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
       </section>
       
       <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
@@ -119,6 +129,8 @@ export default function DashboardPage() {
             onSelectedBankChange={setSelectedBank}
             selectedLoanType={selectedLoanType}
             onSelectedLoanTypeChange={setSelectedLoanType}
+            selectedBankCategory={selectedBankCategory} // Pass new state
+            onSelectedBankCategoryChange={setSelectedBankCategory} // Pass new handler
             minRate={minRate}
             onMinRateChange={setMinRate}
             maxRate={maxRate}
@@ -128,8 +140,9 @@ export default function DashboardPage() {
         <BankLoanRatesTable banksLoanProducts={filteredLoanProducts} />
       </section>
 
-      <section>
+      <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
          <LoanInterestRatesChart />
+         <BankRatesComparisonChart filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
       </section>
     </div>
   );
