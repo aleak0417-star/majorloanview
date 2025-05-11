@@ -31,7 +31,7 @@ export function AppSidebar() {
   };
 
   return (
-    <Sidebar collapsible="icon" variant="sidebar" side="left" defaultOpen={true}>
+    <Sidebar collapsible="icon" variant="sidebar" side="left">
       <SidebarHeader className="p-4 border-b border-sidebar-border">
         <Link href="/" className="flex items-center gap-2 text-lg font-semibold text-sidebar-primary hover:text-sidebar-primary/90 transition-colors">
           <Building className="h-7 w-7" />
@@ -69,3 +69,4 @@ export function AppSidebar() {
     </Sidebar>
   );
 }
+
