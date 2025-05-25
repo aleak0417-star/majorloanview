@@ -32,12 +32,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body 
+      <body
         className={cn(
           "min-h-screen bg-background font-sans antialiased", // Removed flex flex-col here, SidebarProvider will handle layout
-          geistSans.variable, 
+          geistSans.variable,
           geistMono.variable
         )}
+        suppressHydrationWarning={true}
       >
         <I18nProvider>
           <SidebarProvider defaultOpen={true}>
