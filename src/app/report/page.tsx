@@ -2,10 +2,9 @@
 "use client";
 
 import { useI18n } from '@/hooks/useI18n';
-import { DASHBOARD_METRICS, BANKS_DATA, LOAN_TYPES } from '@/constants/appConstants';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { generateDashboardPdf } from '@/lib/pdfUtils';
+import { generateLoanReportPdf } from '@/lib/pdfUtils';
 import { FileDown, DownloadCloud } from 'lucide-react';
 import Image from 'next/image';
 
@@ -14,7 +13,15 @@ export default function ReportPage() {
   const { t } = i18n;
 
   const handleDownloadPdf = () => {
-    generateDashboardPdf(i18n, DASHBOARD_METRICS, LOAN_TYPES, BANKS_DATA);
+    // NOTE: Since the app doesn't have a real loan approval state,
+    // we generate a report with sample data.
+    const sampleLoanData = {
+      loanAmount: 500000,
+      interestRate: 8.5,
+      loanTenureMonths: 60,
+      startDate: new Date(),
+    };
+    generateLoanReportPdf(i18n, sampleLoanData);
   };
 
   return (
@@ -29,16 +36,16 @@ export default function ReportPage() {
       <Card className="w-full max-w-xl mx-auto shadow-xl">
         <CardHeader>
           <CardTitle>{t('reportPage.generateTitle')}</CardTitle>
-          <CardDescription>{t('reportPage.description')}</CardDescription>
+          <CardDescription>{t('reportPage.description_v2')}</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center justify-center space-y-6 py-12">
           <DownloadCloud className="h-24 w-24 text-primary opacity-75" />
           <p className="text-center text-muted-foreground">
-            {t('reportPage.infoText')}
+            {t('reportPage.infoText_v2')}
           </p>
           <Button onClick={handleDownloadPdf} size="lg" className="shadow-md hover:shadow-lg transition-shadow">
             <DownloadCloud className="mr-2 h-5 w-5" />
-            {t('reportPage.downloadButton')}
+            {t('reportPage.downloadButton_v2')}
           </Button>
         </CardContent>
       </Card>

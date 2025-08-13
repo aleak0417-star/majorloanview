@@ -198,11 +198,14 @@
     "updatedOn": "Rates updated on {{date}}"
   },
   "reportPage": {
-    "title": "Download Dashboard Report",
-    "generateTitle": "Generate PDF Summary",
+    "title": "Download Loan Report",
+    "generateTitle": "Generate Loan Report",
     "description": "Click the button below to generate and download a PDF summary of the current loan dashboard data.",
+    "description_v2": "Generate a sample multi-page PDF report for an approved loan.",
     "infoText": "The PDF will include key metrics, loan type interest rates, and bank-specific loan offerings.",
+    "infoText_v2": "The sample report includes a loan summary, payment plan, and other helpful information.",
     "downloadButton": "Generate and Download PDF",
+    "downloadButton_v2": "Download Sample Report",
     "imageAlt": "Stylized representation of a financial report",
     "imageCaption": "Your comprehensive loan data, summarized."
   },
@@ -220,7 +223,56 @@
     "emiExamples": {
       "title": "EMI Calculation Examples",
       "months": "Months"
-    }
+    },
+    "loanSummary": {
+      "title": "Loan Summary",
+      "amountApproved": "Loan Amount Approved",
+      "monthlyEMI": "Monthly EMI",
+      "interestRate": "Interest Rate",
+      "loanDuration": "Loan Duration",
+      "totalPayable": "Total Payable Amount",
+      "loanStartDate": "Loan Start Date",
+      "loanEndDate": "Loan End Date",
+      "principalAmount": "Principal Amount",
+      "totalInterest": "Total Interest Payable"
+    },
+    "paymentPlan": {
+      "title": "Payment Plan",
+      "emiBreakdown": "EMI Breakdown",
+      "component": "Component",
+      "amount": "Amount",
+      "paymentSchedule": "Payment Schedule",
+      "month": "Month #",
+      "dueDate": "Due Date",
+      "emiAmount": "EMI Amount",
+      "scheduleNote": "*This is an example schedule for the first 12 months."
+    },
+    "helpfulInfo": {
+      "title": "Helpful Information",
+      "latePaymentCharges": "Late Payment Charges",
+      "daysPastDue": "Days Past Due",
+      "charge": "Charge",
+      "days": "days",
+      "ofEMI": "of EMI amount",
+      "legalAction": "potential legal action",
+      "tipsToSave": "Tips to Save Money",
+      "tip1": "Pay more than the EMI to reduce principal and save on interest.",
+      "tip2": "Consider refinancing if better rates become available.",
+      "contact": "Bank Officer Contact Details",
+      "officerName": "Officer Name",
+      "officerContact": "Contact"
+    },
+    "signatures": {
+      "title": "Borrower & Bank Signatures",
+      "borrower": "Borrower",
+      "bankOfficer": "Bank Officer",
+      "signature": "Signature"
+    },
+    "sampleData": {
+      "officerName": "A. K. Sharma",
+      "officerContact": "contact@loanview.example"
+    },
+    "page": "Page"
   },
   "currency": {
     "inr": "INR"
