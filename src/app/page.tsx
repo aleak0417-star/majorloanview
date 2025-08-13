@@ -6,7 +6,6 @@ import { useI18n } from '@/hooks/useI18n';
 import { DASHBOARD_METRICS, BANKS_DATA, LOAN_TYPES } from '@/constants/appConstants';
 import type { FilteredBankLoanProduct } from '@/types';
 import { MetricCard } from '@/components/dashboard/MetricCard';
-import { AISuggestions } from '@/components/dashboard/AISuggestions';
 import { DashboardControls } from '@/components/dashboard/DashboardControls';
 import { KeyRateStats } from '@/components/dashboard/KeyRateStats'; // New
 import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart'; // New
@@ -95,8 +94,7 @@ export default function DashboardPage() {
       </section>
       
       <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
-        <AISuggestions />
-        <Card className="shadow-lg lg:col-span-1">
+        <Card className="shadow-lg lg:col-span-3">
           <CardHeader>
             <div className="flex items-center gap-2">
               <Activity className="h-6 w-6 text-primary" />
