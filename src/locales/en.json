@@ -216,7 +216,11 @@
   },
   "pdf": {
     "summary": "Summary",
-    "dashboardMetrics": "Dashboard Metrics"
+    "dashboardMetrics": "Dashboard Metrics",
+    "emiExamples": {
+      "title": "EMI Calculation Examples",
+      "months": "Months"
+    }
   },
   "currency": {
     "inr": "INR"

@@ -3,6 +3,7 @@ import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import type { I18nContextType } from '@/contexts/I18nContext';
 import type { LoanMetric, LoanType, Bank } from '@/types';
+import { calculateEMI } from './loanUtils';
 
 export const generateDashboardPdf = (
   i18n: I18nContextType,
@@ -37,7 +38,39 @@ export const generateDashboardPdf = (
   });
   yPos += 5; // Extra space before next section
 
-  // 3. Loan Interest Rates (from LOAN_TYPES)
+    // 3. Key Rate Statistics
+  const allBankLoanProducts = banksData.flatMap(bank =>
+    bank.loanProducts.map(product => {
+      const loanTypeDetails = loanTypes.find(lt => lt.id === product.loanTypeId);
+      return {
+        ...product,
+        bankName: bank.name,
+        loanTypeName: loanTypeDetails ? t(loanTypeDetails.nameKey) : product.loanTypeId,
+      };
+    })
+  );
+
+  if (allBankLoanProducts.length > 0) {
+    doc.setFontSize(14);
+    doc.text(t('dashboard.keyRateStatistics.title'), 14, yPos);
+    yPos += 8;
+    doc.setFontSize(10);
+
+    const rates = allBankLoanProducts.map(p => p.interestRate);
+    const averageRate = rates.reduce((acc, rate) => acc + rate, 0) / rates.length;
+    const minRate = Math.min(...rates);
+    const maxRate = Math.max(...rates);
+
+    doc.text(`${t('dashboard.keyRateStatistics.overallMinRate')}: ${formatNumber(minRate, { minimumFractionDigits: 2 })}%`, 14, yPos);
+    yPos += 7;
+    doc.text(`${t('dashboard.keyRateStatistics.overallAvgRate')}: ${formatNumber(averageRate, { minimumFractionDigits: 2 })}%`, 14, yPos);
+    yPos += 7;
+    doc.text(`${t('dashboard.keyRateStatistics.overallMaxRate')}: ${formatNumber(maxRate, { minimumFractionDigits: 2 })}%`, 14, yPos);
+    yPos += 10;
+  }
+
+
+  // 4. Loan Interest Rates (from LOAN_TYPES)
   doc.setFontSize(14);
   doc.text(t('dashboard.loanInterestRatesChart.title'), 14, yPos);
   yPos += 8;
@@ -56,8 +89,49 @@ export const generateDashboardPdf = (
   });
   yPos = (doc as any).lastAutoTable.finalY + 10;
 
+  // 5. EMI Examples Section
+  doc.setFontSize(14);
+  doc.text(t('pdf.emiExamples.title'), 14, yPos);
+  yPos += 8;
 
-  // 4. Bank Loan Rates Table
+  const emiHeaders = [
+    t('compareLoans.loanType'),
+    t('compareLoans.loanAmount'),
+    t('compareLoans.loanTenure'),
+    t('compareLoans.monthlyEMI').split(':')[0] // "Monthly EMI"
+  ];
+
+  const emiScenarios = [
+    { typeId: 'home', amount: 3000000, tenure: 240 }, // 30 Lakhs, 20 years
+    { typeId: 'home', amount: 5000000, tenure: 360 }, // 50 Lakhs, 30 years
+    { typeId: 'personal', amount: 500000, tenure: 60 }, // 5 Lakhs, 5 years
+    { typeId: 'vehicle', amount: 800000, tenure: 84 }, // 8 Lakhs, 7 years
+  ];
+
+  const emiBody = emiScenarios.map(scenario => {
+    const loanType = loanTypes.find(lt => lt.id === scenario.typeId);
+    if (!loanType) return [];
+    const emi = calculateEMI(scenario.amount, loanType.interestRate, scenario.tenure);
+    return [
+      t(loanType.nameKey),
+      formatNumber(scenario.amount, { style: 'currency', currency: 'INR' }),
+      `${scenario.tenure} ${t('pdf.emiExamples.months')}`,
+      formatNumber(emi, { style: 'currency', currency: 'INR' })
+    ];
+  }).filter(row => row.length > 0);
+
+  (doc as any).autoTable({
+    startY: yPos,
+    head: [emiHeaders],
+    body: emiBody,
+    theme: 'striped',
+    styles: { fontSize: 9 },
+    headStyles: { fillColor: [41, 128, 185] }, // Blue color
+  });
+  yPos = (doc as any).lastAutoTable.finalY + 10;
+
+
+  // 6. Bank Loan Rates Table
   doc.setFontSize(14);
   doc.text(t('dashboard.bankLoanRates.title'), 14, yPos);
   yPos += 8;
@@ -66,16 +140,7 @@ export const generateDashboardPdf = (
     t('dashboard.bankLoanRates.loanType'),
     t('dashboard.bankLoanRates.interestRate')
   ];
-  const allBankLoanProducts = banksData.flatMap(bank =>
-    bank.loanProducts.map(product => {
-      const loanTypeDetails = loanTypes.find(lt => lt.id === product.loanTypeId);
-      return {
-        bankName: bank.name,
-        loanTypeName: loanTypeDetails ? t(loanTypeDetails.nameKey) : product.loanTypeId,
-        interestRate: product.interestRate,
-      };
-    })
-  );
+  
   const bankLoanRatesBody = allBankLoanProducts.map(product => [
     product.bankName,
     product.loanTypeName,
