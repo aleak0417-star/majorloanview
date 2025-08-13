@@ -297,6 +297,10 @@
         "latePaymentDetails": "2% of EMI amount (subject to change)",
         "kfsDisclaimer": "This Key Facts Statement contains the most important information about your loan. It is a part of the loan agreement and should be read carefully. The detailed terms and conditions are provided in the full loan documentation."
     },
+    "applicationDetails": {
+      "title": "Application Details",
+      "personalTitle": "1. Personal Details"
+    },
     "loanSummary": {
       "title": "Loan Agreement Summary",
       "amountApproved": "Loan Amount Approved",

@@ -16,6 +16,7 @@ export default function ReportPage() {
     // NOTE: Since the app doesn't have a real loan approval state,
     // we generate a report with sample data.
     const sampleLoanData = {
+      // Loan Summary Data
       loanAmount: 500000,
       interestRate: 8.5,
       loanTenureMonths: 60,
@@ -23,6 +24,24 @@ export default function ReportPage() {
       borrowerName: 'Anjali Sharma',
       loanAccountNumber: 'HL-2024-84321',
       collateral: t('pdf.sampleData.collateralProperty'),
+      // Detailed Application Data
+      fatherHusbandName: "Rajesh Sharma",
+      dob: "1990-05-15",
+      gender: "Female",
+      maritalStatus: "Married",
+      currentAddress: "123, Green Avenue, Bengaluru, KA 560001",
+      permanentAddress: "456, Old City Road, Mysuru, KA 570004",
+      phone: "+91-9876543210",
+      email: "anjali.sharma@example.com",
+      aadhaarNumber: "1234-5678-9012",
+      occupation: "Software Engineer",
+      employerName: "Tech Solutions Pvt. Ltd.",
+      monthlyIncome: 85000,
+      assets: "House, Savings in Bank",
+      liabilities: "Credit Card Debt",
+      bankNameBranch: "ICICI Bank, Koramangala",
+      accountNumber: "xxxx-xxxx-1234",
+      loanPurpose: "Home Renovation",
     };
     generateLoanReportPdf(i18n, sampleLoanData);
   };
