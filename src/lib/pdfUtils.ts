@@ -197,7 +197,7 @@ export const generateLoanReportPdf = (i18n: I18nContextType, data: LoanReportDat
   });
 
 
-  // --- PAGE 3: Helpful Information ---
+  // --- PAGE 3: Terms & Conditions ---
   doc.addPage();
   addHeader(t('pdf.helpfulInfo.title'), doc.getCurrentPageInfo().pageNumber);
 
