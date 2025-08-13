@@ -1,10 +1,10 @@
 // src/app/compare/page.tsx
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
-import { calculateEMI, calculateLoanDetails } from '@/lib/loanUtils';
+import { calculateLoanDetails } from '@/lib/loanUtils';
 import type { LoanDetails } from '@/lib/loanUtils';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -22,41 +22,69 @@ export default function CompareLoansPage() {
   const [selectedLoanTypeRate, setSelectedLoanTypeRate] = useState<number | null>(LOAN_TYPES[0]?.interestRate || null);
   const [loanDetails, setLoanDetails] = useState<LoanDetails | null>(null);
 
+  useEffect(() => {
+    // On initial load, try to get data from localStorage
+    const savedData = localStorage.getItem('loanReportData');
+    if (savedData) {
+      const { loanAmount, loanTenureMonths, interestRate } = JSON.parse(savedData);
+      setLoanAmount(loanAmount || 500000);
+      setLoanTenure(loanTenureMonths || 60);
+      setSelectedLoanTypeRate(interestRate || LOAN_TYPES[0]?.interestRate || null);
+    }
+  }, []);
+
   const handleCalculateEMI = () => {
     if (loanAmount > 0 && loanTenure > 0 && selectedLoanTypeRate !== null) {
       const details = calculateLoanDetails(loanAmount, selectedLoanTypeRate, loanTenure);
       setLoanDetails(details);
+      if (details) {
+        // Save to localStorage for the report page
+        localStorage.setItem('loanReportData', JSON.stringify({
+          loanAmount: loanAmount,
+          interestRate: selectedLoanTypeRate,
+          loanTenureMonths: loanTenure,
+          ...details
+        }));
+      }
     } else {
       setLoanDetails(null);
+      localStorage.removeItem('loanReportData');
     }
   };
   
   const handleLoanTypeChangeForEMI = (rate: number) => {
     setSelectedLoanTypeRate(rate);
-    if (loanAmount > 0 && loanTenure > 0) {
-      const details = calculateLoanDetails(loanAmount, rate, loanTenure);
-      setLoanDetails(details);
-    } else {
-      setLoanDetails(null);
-    }
+    const details = calculateLoanDetails(loanAmount, rate, loanTenure);
+    setLoanDetails(details);
+     if (details) {
+        localStorage.setItem('loanReportData', JSON.stringify({
+          loanAmount: loanAmount,
+          interestRate: rate,
+          loanTenureMonths: loanTenure,
+          ...details
+        }));
+      }
   };
   
   const handleAmountChange = (value: number | string) => {
     const numValue = Number(value);
     setLoanAmount(numValue);
-    setLoanDetails(null); // Reset details on amount change
+    setLoanDetails(null); 
+    localStorage.removeItem('loanReportData');
   }
 
   const handleTenureChange = (value: number | string) => {
     const numValue = Number(value);
     setLoanTenure(numValue);
-    setLoanDetails(null); // Reset details on tenure change
+    setLoanDetails(null);
+    localStorage.removeItem('loanReportData');
   }
 
   const handleRateChange = (value: number | string) => {
     const numValue = Number(value);
     setSelectedLoanTypeRate(numValue);
-    setLoanDetails(null); // Reset details on rate change
+    setLoanDetails(null);
+    localStorage.removeItem('loanReportData');
   }
 
   return (
