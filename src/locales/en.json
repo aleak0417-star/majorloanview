@@ -7,7 +7,8 @@
     "compareLoans": "Compare Loans",
     "interestRates": "Interest Rates",
     "downloadReport": "Download Report",
-    "applicationForm": "Detailed Application"
+    "applicationForm": "Detailed Application",
+    "emiCalculator": "EMI Calculator"
   },
   "dashboard": {
     "title": "Loan Dashboard",
@@ -252,12 +253,21 @@
     "clickToCalculateEMI": "Click 'Calculate EMI' to see the monthly payment.",
     "usingSelectedRate": "Using selected loan type rate: {{rate}}%",
     "selectOrEnterRate": "Select a loan type from the table above or enter an interest rate manually.",
-    "calculateEMIButton": "Calculate EMI",
-    "emiDetails": "EMI Details",
+    "calculateEMIButton": "Calculate",
+    "emiDetails": "Repayment Summary",
     "loanRepaymentBreakdown": "Loan Repayment Breakdown",
     "principalAmount": "Principal Amount",
     "totalInterest": "Total Interest",
     "totalPayment": "Total Payment"
+  },
+  "emiCalculator": {
+    "title": "EMI Calculator",
+    "calculatorTitle": "Loan Repayment Calculator",
+    "calculatorDescription": "Enter your loan details to calculate your EMI and see a full repayment schedule.",
+    "tenureInYears": "Loan Tenure (Years)",
+    "emiOptionsTitle": "EMI Options for Different Tenures",
+    "emiOptionsDescription": "Based on a loan of {{amount}} at {{rate}}% interest.",
+    "amortizationDescription": "A month-by-month breakdown of your repayment schedule."
   },
   "interestRatesPage": {
     "title": "Current Interest Rates",
@@ -286,6 +296,7 @@
     "reportGenerated": "Report Generated on",
     "page": "Page",
     "months": "Months",
+    "years": "Years",
     "kfs": {
         "title": "Key Facts Statement (KFS)",
         "borrowerName": "Borrower(s) Name",
