@@ -218,68 +218,64 @@
     "positiveNumber": "Must be a positive number."
   },
   "pdf": {
+    "reportGenerated": "Report Generated on",
+    "page": "Page",
     "months": "Months",
-    "summary": "Summary",
-    "dashboardMetrics": "Dashboard Metrics",
-    "emiExamples": {
-      "title": "EMI Calculation Examples",
-      "months": "Months"
-    },
     "loanSummary": {
-      "title": "Loan Summary",
+      "title": "Loan Agreement Summary",
       "amountApproved": "Loan Amount Approved",
-      "monthlyEMI": "Your Monthly EMI",
+      "monthlyEMI": "Equated Monthly Installment (EMI)",
       "interestRate": "Annual Interest Rate",
       "loanDuration": "Loan Duration",
       "totalPayable": "Total Amount Payable",
-      "loanStartDate": "Loan Start Date",
-      "loanEndDate": "Loan End Date",
-      "principalAmount": "Principal Amount",
-      "totalInterest": "Total Interest Payable",
+      "loanStartDate": "Anticipated Start Date",
+      "loanEndDate": "Anticipated End Date",
+      "principalAmount": "Principal",
+      "totalInterest": "Interest",
       "loanTerm": "Loan Term",
-      "explainAmount": "This is the total principal amount that has been approved and disbursed to you.",
-      "explainEMI": "This is the fixed amount you will need to pay every month to repay your loan.",
-      "explainRate": "This is the annual rate of interest on your loan. For example, for every ₹100,000, you will pay ₹{{rate}} in interest per year.",
-      "explainDuration": "This is the total period for your loan repayment, which is {{months}} months (or {{years}} years).",
-      "explainTotalPayable": "This is the complete amount you will pay back by the end of the loan, including both the principal and all interest charges."
+      "explainAmount": "This is the total principal amount that has been approved for disbursal.",
+      "explainEMI": "This is the fixed amount to be paid each month towards the loan repayment.",
+      "explainRate": "This is the annual rate of interest. For every ₹100,000, you will pay ₹{{rate}} in interest per year.",
+      "explainDuration": "The total period for loan repayment is {{months}} months (approx. {{years}} years).",
+      "explainTotalPayable": "The complete amount to be paid back by the end of the loan, including principal and all interest charges."
     },
     "paymentPlan": {
-      "title": "Payment Plan",
-      "emiBreakdown": "EMI Breakdown",
+      "title": "Amortization Schedule",
+      "repaymentSchedule": "Repayment Schedule",
       "component": "Component",
-      "amount": "Amount",
-      "paymentSchedule": "Payment Schedule",
+      "amount": "Amount (INR)",
       "month": "Month #",
       "dueDate": "Due Date",
-      "emiAmount": "EMI Amount",
-      "scheduleNote": "*This is an example schedule for the first 12 months."
+      "emiAmount": "EMI",
+      "balance": "Remaining Balance"
     },
     "helpfulInfo": {
-      "title": "Helpful Information",
+      "title": "Terms & Conditions",
       "latePaymentCharges": "Late Payment Charges",
       "daysPastDue": "Days Past Due",
-      "charge": "Charge",
+      "charge": "Applicable Charge",
       "days": "days",
       "ofEMI": "of EMI amount",
-      "legalAction": "potential legal action",
-      "tipsToSave": "Tips to Save Money",
-      "tip1": "Pay more than the EMI to reduce principal and save on interest.",
-      "tip2": "Consider refinancing if better rates become available.",
-      "contact": "Bank Officer Contact Details",
+      "legalAction": "plus potential legal action",
+      "tipsToSave": "Prepayment Information",
+      "tip1": "Making payments greater than the stipulated EMI can help reduce the principal amount faster, thus saving on total interest paid.",
+      "tip2": "Please contact your loan officer to inquire about prepayment options and any applicable charges.",
+      "contact": "Loan Officer Contact Details",
       "officerName": "Officer Name",
-      "officerContact": "Contact"
+      "officerContact": "Contact Details"
     },
     "signatures": {
-      "title": "Borrower & Bank Signatures",
-      "borrower": "Borrower",
-      "bankOfficer": "Bank Officer",
-      "signature": "Signature"
+      "title": "Agreement & Signatures",
+      "agreementText": "By signing below, the Borrower acknowledges and agrees to the terms and conditions outlined in this Loan Agreement Summary and the full loan documentation provided. The Bank Officer confirms the accuracy of the details presented.",
+      "borrower": "Borrower Acknowledgement",
+      "bankOfficer": "Bank Officer Confirmation",
+      "signature": "Signature",
+      "date": "Date"
     },
     "sampleData": {
       "officerName": "A. K. Sharma",
-      "officerContact": "contact@loanview.example"
-    },
-    "page": "Page"
+      "officerContact": "ak.sharma@loanview.example"
+    }
   },
   "currency": {
     "inr": "INR"
