@@ -20,6 +20,9 @@ export default function ReportPage() {
       interestRate: 8.5,
       loanTenureMonths: 60,
       startDate: new Date(),
+      borrowerName: 'Anjali Sharma',
+      loanAccountNumber: 'HL-2024-84321',
+      collateral: t('pdf.sampleData.collateralProperty'),
     };
     generateLoanReportPdf(i18n, sampleLoanData);
   };
@@ -51,7 +54,7 @@ export default function ReportPage() {
       </Card>
        <div className="mt-12 flex flex-col items-center">
             <Image
-                src="https://picsum.photos/seed/reportgraphics/600/300"
+                src="https://placehold.co/600x300.png"
                 alt={t('reportPage.imageAlt')}
                 width={600}
                 height={300}

@@ -200,11 +200,8 @@
   "reportPage": {
     "title": "Download Loan Report",
     "generateTitle": "Generate Loan Report",
-    "description": "Click the button below to generate and download a PDF summary of the current loan dashboard data.",
     "description_v2": "Generate a sample multi-page PDF report for an approved loan.",
-    "infoText": "The PDF will include key metrics, loan type interest rates, and bank-specific loan offerings.",
     "infoText_v2": "The sample report includes a loan summary, payment plan, and other helpful information.",
-    "downloadButton": "Generate and Download PDF",
     "downloadButton_v2": "Download Sample Report",
     "imageAlt": "Stylized representation of a financial report",
     "imageCaption": "Your comprehensive loan data, summarized."
@@ -221,6 +218,17 @@
     "reportGenerated": "Report Generated on",
     "page": "Page",
     "months": "Months",
+    "kfs": {
+        "title": "Key Facts Statement (KFS)",
+        "borrowerName": "Borrower(s) Name",
+        "loanAccountNumber": "Loan Account Number",
+        "collateral": "Collateral / Security",
+        "processingFee": "Processing Fee",
+        "feeExample": "e.g., 1% of Loan Amount",
+        "latePaymentFee": "Late Payment Charges",
+        "latePaymentDetails": "2% of EMI amount (subject to change)",
+        "kfsDisclaimer": "This Key Facts Statement contains the most important information about your loan. It is a part of the loan agreement and should be read carefully. The detailed terms and conditions are provided in the full loan documentation."
+    },
     "loanSummary": {
       "title": "Loan Agreement Summary",
       "amountApproved": "Loan Amount Approved",
@@ -228,53 +236,35 @@
       "interestRate": "Annual Interest Rate",
       "loanDuration": "Loan Duration",
       "totalPayable": "Total Amount Payable",
-      "loanStartDate": "Anticipated Start Date",
-      "loanEndDate": "Anticipated End Date",
       "principalAmount": "Principal",
-      "totalInterest": "Interest",
-      "loanTerm": "Loan Term",
-      "explainAmount": "This is the total principal amount that has been approved for disbursal.",
-      "explainEMI": "This is the fixed amount to be paid each month towards the loan repayment.",
-      "explainRate": "This is the annual rate of interest. For every ₹100,000, you will pay ₹{{rate}} in interest per year.",
-      "explainDuration": "The total period for loan repayment is {{months}} months (approx. {{years}} years).",
-      "explainTotalPayable": "The complete amount to be paid back by the end of the loan, including principal and all interest charges."
+      "totalInterest": "Interest"
     },
     "paymentPlan": {
       "title": "Amortization Schedule",
-      "repaymentSchedule": "Repayment Schedule",
-      "component": "Component",
-      "amount": "Amount (INR)",
-      "month": "Month #",
       "dueDate": "Due Date",
-      "emiAmount": "EMI",
-      "balance": "Remaining Balance"
+      "emiAmount": "EMI Amount",
+      "balance": "Balance Outstanding"
     },
-    "helpfulInfo": {
-      "title": "Terms & Conditions",
-      "latePaymentCharges": "Late Payment Charges",
-      "daysPastDue": "Days Past Due",
-      "charge": "Applicable Charge",
-      "days": "days",
-      "ofEMI": "of EMI amount",
-      "legalAction": "plus potential legal action",
-      "tipsToSave": "Prepayment Information",
-      "tip1": "Making payments greater than the stipulated EMI can help reduce the principal amount faster, thus saving on total interest paid.",
-      "tip2": "Please contact your loan officer to inquire about prepayment options and any applicable charges.",
-      "contact": "Loan Officer Contact Details",
-      "officerName": "Officer Name",
-      "officerContact": "Contact Details"
+    "disclaimers": {
+        "title": "Important Information & Disclaimers",
+        "discrepancyTitle": "Discrepancy Reporting",
+        "discrepancyText": "Please examine this statement carefully. Any discrepancies should be reported to the bank within 30 days of the statement date, failing which the statement will be considered correct.",
+        "fraudWarningTitle": "Fraud & Security Alert",
+        "fraudWarningText": "Do not share your account details, passwords, or OTPs with anyone. LoanView or its representatives will never ask for such confidential information. Report any suspicious activity to our helpline immediately.",
+        "contactTitle": "Support & Contact Information",
+        "supportHelpline": "Customer Support Helpline",
+        "supportEmail": "Official Support Email",
+        "branchContact": "Branch Contact Details"
     },
     "signatures": {
       "title": "Agreement & Signatures",
       "agreementText": "By signing below, the Borrower acknowledges and agrees to the terms and conditions outlined in this Loan Agreement Summary and the full loan documentation provided. The Bank Officer confirms the accuracy of the details presented.",
-      "borrower": "Borrower Acknowledgement",
-      "bankOfficer": "Bank Officer Confirmation",
-      "signature": "Signature",
-      "date": "Date"
+      "borrower": "Borrower's Signature",
+      "bankOfficer": "Authorised Signatory for Bank"
     },
     "sampleData": {
-      "officerName": "A. K. Sharma",
-      "officerContact": "ak.sharma@loanview.example"
+      "branchAddress": "MG Road Branch, Bengaluru, KA 560001",
+      "collateralProperty": "Residential Property at 123, Green Avenue, Bengaluru"
     }
   },
   "currency": {
