@@ -8,25 +8,13 @@
     "interestRates": "Interest Rates",
     "downloadReport": "Download Report",
     "applicationForm": "Detailed Application",
-    "emiCalculator": "EMI Calculator"
+    "viewApplications": "View Applications"
   },
   "dashboard": {
     "title": "Loan Dashboard",
     "totalLoans": "Total Loans",
     "avgLoanSize": "Average Loan Size (INR)",
     "approvalRate": "Approval Rate",
-    "aiSuggestions": {
-      "title": "AI-Powered Localization Insights",
-      "description": "Enter a target demographic to get culturally relevant visualization and interpretation suggestions for the loan data.",
-      "demographicLabel": "Target Demographic",
-      "demographicPlaceholder": "e.g., Young Professionals in Urban Area",
-      "getSuggestions": "Get Suggestions",
-      "visualizationSuggestion": "Visualization Suggestion",
-      "interpretationSuggestion": "Interpretation Suggestion",
-      "noSuggestions": "Enter a demographic and click 'Get Suggestions' to see AI insights.",
-      "loadingSuggestions": "Loading suggestions...",
-      "errorSuggestions": "Could not fetch suggestions. Please try again."
-    },
     "recentActivity": "Recent Activity",
     "noRecentActivity": "No recent activity to display.",
     "loanInterestRatesChart": {
@@ -174,7 +162,7 @@
     "title": "Comprehensive Loan Application Form",
     "formTitle": "Loan Application Details",
     "formDescription": "Please fill out all sections accurately and completely.",
-    "submitButton": "Submit Full Application",
+    "submitButton": "Save & Submit Application",
     "sections": {
       "personalDetails": {
         "title": "1. Personal Details",
@@ -260,14 +248,16 @@
     "totalInterest": "Total Interest",
     "totalPayment": "Total Payment"
   },
-  "emiCalculator": {
-    "title": "EMI Calculator",
-    "calculatorTitle": "Loan Repayment Calculator",
-    "calculatorDescription": "Enter your loan details to calculate your EMI and see a full repayment schedule.",
-    "tenureInYears": "Loan Tenure (Years)",
-    "emiOptionsTitle": "EMI Options for Different Tenures",
-    "emiOptionsDescription": "Based on a loan of {{amount}} at {{rate}}% interest.",
-    "amortizationDescription": "A month-by-month breakdown of your repayment schedule."
+  "viewApplications": {
+    "noApplicationsTitle": "No Saved Applications",
+    "noApplicationsDesc": "Submitted applications from the 'Detailed Application' form will appear here.",
+    "submittedOn": "Submitted",
+    "purpose": "Purpose",
+    "delete": "Delete",
+    "saveSuccess": "Your application has been saved and can be viewed in the 'View Applications' tab.",
+    "submitAnother": "Submit Another Application",
+    "clearAll": "Clear All Applications",
+    "confirmClearAll": "Are you sure you want to delete all saved applications? This action cannot be undone."
   },
   "interestRatesPage": {
     "title": "Current Interest Rates",
@@ -278,9 +268,11 @@
   "reportPage": {
     "title": "Download Application Report",
     "generateTitle": "Generate Application Report",
-    "description_v2": "Generate a summary report of the application's current data.",
-    "infoText_v2": "The report includes dashboard metrics, interest rates, and bank offerings.",
-    "downloadButton_v2": "Download Report"
+    "description": "Generate a PDF report based on your calculated loan data from the 'Compare Loans' page.",
+    "infoText_v1": "The report below will be generated using the loan details you last calculated on the 'Compare Loans' page.",
+    "infoText_v2": "No loan data calculated yet. Please go to the 'Compare Loans' page to calculate your EMI. The report will be generated using sample data.",
+    "downloadButton_v1": "Download Your Loan Report",
+    "downloadButton_v2": "Download Sample Report"
   },
   "footer": {
     "copyRight": "© {{year}} LoanView. All rights reserved."
@@ -293,13 +285,23 @@
   "pdf": {
     "reportGenerated": "Report Generated on",
     "page": "Page",
-    "dashboardSummary": {
-      "title": "Dashboard Summary",
-      "metric": "Metric",
-      "value": "Value"
+    "loanSummary": {
+      "title": "Loan Summary",
+      "loanAmount": "Loan Amount",
+      "interestRate": "Annual Interest Rate",
+      "tenure": "Tenure",
+      "monthlyEMI": "Monthly EMI ({{currency}})",
+      "totalInterest": "Total Interest Payable ({{currency}})",
+      "totalPayment": "Total Payment (Principal + Interest) ({{currency}})",
+      "years": "Years"
     },
-    "bankOfferings": {
-      "title": "Bank Offerings"
+    "paymentPlan": {
+      "title": "Payment Plan (Amortization Schedule)",
+      "month": "Month",
+      "principal": "Principal ({{currency}})",
+      "interest": "Interest ({{currency}})",
+      "totalPayment": "Total Payment ({{currency}})",
+      "balance": "Remaining Balance ({{currency}})"
     }
   },
   "currency": {

@@ -1,6 +1,6 @@
 
 import type { Language, NavItem, LoanMetric, LoanType, Bank, LoanTypeId, RateType, BankCategory } from '@/types';
-import { Home, User, GraduationCap, Car, Landmark, Percent, FileText, GitCompareArrows, HandCoins, FileDown, BadgeIndianRupee, Briefcase, Gem, Building, FileEdit, Calculator } from 'lucide-react'; // Added Building, FileEdit, Calculator
+import { Home, User, GraduationCap, Car, Landmark, Percent, FileText, GitCompareArrows, HandCoins, FileDown, BadgeIndianRupee, Briefcase, Gem, Building, FileEdit, Calculator, Archive } from 'lucide-react'; // Added Archive
 
 export const APP_NAME_KEY = "appName";
 
@@ -39,8 +39,8 @@ export const NAV_ITEMS: NavItem[] = [
   { href: '/', labelKey: 'nav.dashboard', icon: Landmark },
   { href: '/apply', labelKey: 'nav.applyLoan', icon: FileText },
   { href: '/application-form', labelKey: 'nav.applicationForm', icon: FileEdit },
+  { href: '/view-applications', labelKey: 'nav.viewApplications', icon: Archive },
   { href: '/compare', labelKey: 'nav.compareLoans', icon: GitCompareArrows },
-  { href: '/emi-calculator', labelKey: 'nav.emiCalculator', icon: Calculator },
   { href: '/rates', labelKey: 'nav.interestRates', icon: HandCoins },
   { href: '/report', labelKey: 'nav.downloadReport', icon: FileDown },
 ];
@@ -224,35 +224,6 @@ export const BANKS_DATA: Bank[] = [
   }
 ];
 
-
-export const SAMPLE_LOAN_DATA_FOR_AI = JSON.stringify({
-  total_applications: 1000,
-  approved_applications: 750,
-  rejected_applications: 250,
-  average_loan_amount: 500000, 
-  loan_purposes: {
-    home_improvement: 300,
-    debt_consolidation: 250,
-    vehicle_purchase: 200,
-    education: 150,
-    business_expansion: 50,
-    gold_loan: 30,
-    other: 20,
-  },
-  demographics: {
-    age_group: {
-      "25-34": 400,
-      "35-44": 300,
-      "45-54": 200,
-      "55+": 100,
-    },
-    income_level: {
-      low: 200,
-      medium: 500,
-      high: 300,
-    },
-  },
-});
 
 export const RATE_THRESHOLDS = {
   low: 9.0,  // Rates <= 9.0% are considered low

@@ -76,6 +76,62 @@ export interface LoanApplicationFormState {
   };
 }
 
+export interface DetailedApplicationData {
+  personalDetails: {
+    fullName: string;
+    fatherHusbandName: string;
+    dob: string;
+    gender: string;
+    maritalStatus: string;
+    currentAddress: string;
+    permanentAddress: string;
+    phone: string;
+    email: string;
+    photo: string;
+    idNumber: string;
+  };
+  employmentIncome: {
+    occupation: string;
+    employerName: string;
+    monthlyIncome: string;
+    additionalIncome: string;
+    proofOfIncome: string;
+  };
+  financialPosition: {
+    assets: string;
+    liabilities: string;
+    netWorth: string;
+  };
+  bankDetails: {
+    bankNameBranch: string;
+    accountNumber: string;
+    accountType: string;
+    avgBalance: string;
+    statementAttached: string;
+  };
+  loanRequirement: {
+    purpose: string;
+    amount: string;
+    repaymentPeriod: string;
+    loanType: string;
+  };
+  creditworthiness: {
+    creditScore: string;
+    collateral: string;
+    guarantor: string;
+  };
+  govSchemes: {
+    eligibleSchemes: string;
+  };
+  verification: {
+    borrowerSignature: string;
+    communityVerification: string;
+    bankOfficerVerification: string;
+  };
+  submissionDate: string;
+}
+
+
 export interface BankLoanProduct {
   loanTypeId: LoanTypeId; 
   interestRate: number; // Bank-specific interest rate
