@@ -63,6 +63,14 @@ const prompt = ai.definePrompt({
 
   Return the visualizationSuggestion and interpretationSuggestion in a JSON format.
   `,
+  config: {
+    safetySettings: [
+        {
+            category: 'HARM_CATEGORY_DANGEROUS_CONTENT',
+            threshold: 'BLOCK_ONLY_HIGH',
+        },
+    ]
+  }
 });
 
 const suggestVisualizationsFlow = ai.defineFlow(
