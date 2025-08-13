@@ -4,41 +4,60 @@
 import { useState } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
-import { calculateEMI } from '@/lib/loanUtils';
+import { calculateEMI, calculateLoanDetails } from '@/lib/loanUtils';
+import type { LoanDetails } from '@/lib/loanUtils';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Separator } from '@/components/ui/separator';
-import { Calculator, Landmark } from 'lucide-react';
+import { Slider } from '@/components/ui/slider';
+import { Calculator, Landmark, BarChart, TrendingUp } from 'lucide-react';
 
 export default function CompareLoansPage() {
   const { t, formatNumber } = useI18n();
   const [loanAmount, setLoanAmount] = useState<number>(500000); // Default to 5 Lakh INR
   const [loanTenure, setLoanTenure] = useState<number>(60); // in months, e.g., 5 years
   const [selectedLoanTypeRate, setSelectedLoanTypeRate] = useState<number | null>(LOAN_TYPES[0]?.interestRate || null);
-  const [calculatedEMI, setCalculatedEMI] = useState<number | null>(null);
+  const [loanDetails, setLoanDetails] = useState<LoanDetails | null>(null);
 
   const handleCalculateEMI = () => {
     if (loanAmount > 0 && loanTenure > 0 && selectedLoanTypeRate !== null) {
-      const emi = calculateEMI(loanAmount, selectedLoanTypeRate, loanTenure);
-      setCalculatedEMI(emi);
+      const details = calculateLoanDetails(loanAmount, selectedLoanTypeRate, loanTenure);
+      setLoanDetails(details);
     } else {
-      setCalculatedEMI(null);
+      setLoanDetails(null);
     }
   };
   
   const handleLoanTypeChangeForEMI = (rate: number) => {
     setSelectedLoanTypeRate(rate);
     if (loanAmount > 0 && loanTenure > 0) {
-      const emi = calculateEMI(loanAmount, rate, loanTenure);
-      setCalculatedEMI(emi);
+      const details = calculateLoanDetails(loanAmount, rate, loanTenure);
+      setLoanDetails(details);
     } else {
-      setCalculatedEMI(null);
+      setLoanDetails(null);
     }
   };
+  
+  const handleAmountChange = (value: number | string) => {
+    const numValue = Number(value);
+    setLoanAmount(numValue);
+    setLoanDetails(null); // Reset details on amount change
+  }
 
+  const handleTenureChange = (value: number | string) => {
+    const numValue = Number(value);
+    setLoanTenure(numValue);
+    setLoanDetails(null); // Reset details on tenure change
+  }
+
+  const handleRateChange = (value: number | string) => {
+    const numValue = Number(value);
+    setSelectedLoanTypeRate(numValue);
+    setLoanDetails(null); // Reset details on rate change
+  }
 
   return (
     <div className="space-y-8">
@@ -88,73 +107,119 @@ export default function CompareLoansPage() {
 
       <Separator />
 
-      <Card className="shadow-lg">
-        <CardHeader>
-          <div className="flex items-center gap-2">
-             <Calculator className="h-6 w-6 text-primary" />
-            <CardTitle>{t('compareLoans.calculateEMI')}</CardTitle>
-          </div>
-          <CardDescription>
-            {selectedLoanTypeRate !== null 
-              ? t('compareLoans.usingSelectedRate', { rate: formatNumber(selectedLoanTypeRate) })
-              : t('compareLoans.selectOrEnterRate')}
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div>
-              <Label htmlFor="loanAmount">{t('compareLoans.loanAmount')} ({t('currency.inr')})</Label>
-              <Input
-                id="loanAmount"
-                type="number"
-                value={loanAmount}
-                onChange={(e) => setLoanAmount(Number(e.target.value))}
-                placeholder="e.g., 500000"
-                className="mt-1"
-              />
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <Card className="shadow-lg">
+          <CardHeader>
+            <div className="flex items-center gap-2">
+              <Calculator className="h-6 w-6 text-primary" />
+              <CardTitle>{t('compareLoans.calculateEMI')}</CardTitle>
             </div>
-            <div>
-              <Label htmlFor="loanTenure">{t('compareLoans.loanTenure')}</Label>
-              <Input
-                id="loanTenure"
-                type="number"
-                value={loanTenure}
-                onChange={(e) => setLoanTenure(Number(e.target.value))}
-                placeholder="e.g., 60"
-                className="mt-1"
-              />
+            <CardDescription>
+              {selectedLoanTypeRate !== null 
+                ? t('compareLoans.usingSelectedRate', { rate: formatNumber(selectedLoanTypeRate) })
+                : t('compareLoans.selectOrEnterRate')}
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-6">
+            <div className="space-y-2">
+              <div className="flex justify-between items-center">
+                <Label htmlFor="loanAmount">{t('compareLoans.loanAmount')} ({t('currency.inr')})</Label>
+                <span className="text-sm font-semibold text-primary">{formatNumber(loanAmount, {style: 'currency', currency:'INR', minimumFractionDigits: 0})}</span>
+              </div>
+              <div className="flex items-center gap-4">
+                 <Slider
+                    id="loanAmountSlider"
+                    min={10000}
+                    max={10000000}
+                    step={10000}
+                    value={[loanAmount]}
+                    onValueChange={(value) => handleAmountChange(value[0])}
+                    className="w-full"
+                  />
+                  <Input
+                    id="loanAmount"
+                    type="number"
+                    value={loanAmount}
+                    onChange={(e) => handleAmountChange(e.target.value)}
+                    placeholder="e.g., 500000"
+                    className="w-40"
+                  />
+              </div>
             </div>
-             <div>
-              <Label htmlFor="interestRateManual">{t('compareLoans.interestRate')} (%)</Label>
-              <Input
-                id="interestRateManual"
-                type="number"
-                step="0.01"
-                value={selectedLoanTypeRate ?? ''}
-                onChange={(e) => setSelectedLoanTypeRate(Number(e.target.value))}
-                placeholder="e.g., 8.5"
-                className="mt-1"
-              />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <Label htmlFor="loanTenure">{t('compareLoans.loanTenure')}</Label>
+                <Input
+                  id="loanTenure"
+                  type="number"
+                  value={loanTenure}
+                  onChange={(e) => handleTenureChange(e.target.value)}
+                  placeholder="e.g., 60"
+                  className="mt-1"
+                />
+              </div>
+              <div>
+                <Label htmlFor="interestRateManual">{t('compareLoans.interestRate')} (%)</Label>
+                <Input
+                  id="interestRateManual"
+                  type="number"
+                  step="0.01"
+                  value={selectedLoanTypeRate ?? ''}
+                  onChange={(e) => handleRateChange(e.target.value)}
+                  placeholder="e.g., 8.5"
+                  className="mt-1"
+                />
+              </div>
             </div>
-          </div>
-          <Button onClick={handleCalculateEMI} className="w-full sm:w-auto">
-            {t('compareLoans.calculateEMIButton')}
-          </Button>
-          {calculatedEMI !== null && (
-            <div className="mt-4 p-4 bg-accent/20 rounded-md text-center">
-              <p className="text-lg font-semibold text-accent-foreground">
-                {t('compareLoans.monthlyEMI', { emi: formatNumber(calculatedEMI, { style: 'currency', currency: 'INR' }) })}
-              </p>
-            </div>
-          )}
-          {calculatedEMI === null && loanAmount > 0 && loanTenure > 0 && selectedLoanTypeRate !== null && (
-             <p className="text-sm text-muted-foreground text-center">{t('compareLoans.clickToCalculateEMI')}</p>
-          )}
-           {calculatedEMI === null && (loanAmount <= 0 || loanTenure <= 0 || selectedLoanTypeRate === null) && (
-             <p className="text-sm text-muted-foreground text-center">{t('compareLoans.enterAllDetails')}</p>
-          )}
-        </CardContent>
-      </Card>
+            <Button onClick={handleCalculateEMI} className="w-full sm:w-auto">
+                <BarChart className="mr-2 h-4 w-4" />
+                {t('compareLoans.calculateEMIButton')}
+            </Button>
+            {!loanDetails && (loanAmount <= 0 || loanTenure <= 0 || selectedLoanTypeRate === null) && (
+              <p className="text-sm text-muted-foreground text-center pt-2">{t('compareLoans.enterAllDetails')}</p>
+            )}
+             {!loanDetails && loanAmount > 0 && loanTenure > 0 && selectedLoanTypeRate !== null && (
+               <p className="text-sm text-muted-foreground text-center pt-2">{t('compareLoans.clickToCalculateEMI')}</p>
+            )}
+          </CardContent>
+        </Card>
+        
+        {loanDetails && (
+            <Card className="shadow-lg animate-in fade-in-50 duration-500">
+                 <CardHeader>
+                    <div className="flex items-center gap-2">
+                        <TrendingUp className="h-6 w-6 text-primary" />
+                        <CardTitle>{t('compareLoans.emiDetails')}</CardTitle>
+                    </div>
+                    <CardDescription>{t('compareLoans.loanRepaymentBreakdown')}</CardDescription>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="text-center p-4 bg-primary/10 rounded-lg">
+                        <p className="text-sm text-primary font-medium">{t('compareLoans.monthlyEMI').split(':')[0]}</p>
+                        <p className="text-3xl font-bold text-primary">
+                            {formatNumber(loanDetails.emi, { style: 'currency', currency: 'INR' })}
+                        </p>
+                    </div>
+                    <div className="space-y-2 text-sm">
+                        <div className="flex justify-between p-2 rounded-md hover:bg-muted/50">
+                            <span className="text-muted-foreground">{t('compareLoans.principalAmount')}</span>
+                            <span className="font-medium text-foreground">{formatNumber(loanDetails.principal, { style: 'currency', currency: 'INR' })}</span>
+                        </div>
+                         <div className="flex justify-between p-2 rounded-md hover:bg-muted/50">
+                            <span className="text-muted-foreground">{t('compareLoans.totalInterest')}</span>
+                            <span className="font-medium text-foreground">{formatNumber(loanDetails.totalInterest, { style: 'currency', currency: 'INR' })}</span>
+                        </div>
+                         <Separator />
+                         <div className="flex justify-between p-2 rounded-md hover:bg-muted/50 text-base">
+                            <span className="font-semibold text-foreground">{t('compareLoans.totalPayment')}</span>
+                            <span className="font-bold text-primary">{formatNumber(loanDetails.totalPayment, { style: 'currency', currency: 'INR' })}</span>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+        )}
+      </div>
     </div>
   );
 }

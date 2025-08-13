@@ -184,7 +184,12 @@
     "clickToCalculateEMI": "মাসিক পেমেন্ট দেখতে 'EMI গণনা করুন' ক্লিক করুন।",
     "usingSelectedRate": "নির্বাচিত ঋণের প্রকারের হার ব্যবহার করে: {{rate}}%",
     "selectOrEnterRate": "উপরের টেবিল থেকে একটি ঋণের প্রকার নির্বাচন করুন বা ম্যানুয়ালি একটি সুদের হার লিখুন।",
-    "calculateEMIButton": "EMI গণনা করুন"
+    "calculateEMIButton": "EMI গণনা করুন",
+    "emiDetails": "ইএমআই বিবরণ",
+    "loanRepaymentBreakdown": "ঋণ পরিশোধের ভাঙ্গন",
+    "principalAmount": "মূল পরিমাণ",
+    "totalInterest": "মোট সুদ",
+    "totalPayment": "মোট পেমেন্ট"
   },
   "interestRatesPage": {
     "title": "বর্তমান সুদের হার",

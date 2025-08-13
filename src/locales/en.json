@@ -184,7 +184,12 @@
     "clickToCalculateEMI": "Click 'Calculate EMI' to see the monthly payment.",
     "usingSelectedRate": "Using selected loan type rate: {{rate}}%",
     "selectOrEnterRate": "Select a loan type from the table above or enter an interest rate manually.",
-    "calculateEMIButton": "Calculate EMI"
+    "calculateEMIButton": "Calculate EMI",
+    "emiDetails": "EMI Details",
+    "loanRepaymentBreakdown": "Loan Repayment Breakdown",
+    "principalAmount": "Principal Amount",
+    "totalInterest": "Total Interest",
+    "totalPayment": "Total Payment"
   },
   "interestRatesPage": {
     "title": "Current Interest Rates",
@@ -218,4 +223,3 @@
   },
   "N/A": "N/A"
 }
-

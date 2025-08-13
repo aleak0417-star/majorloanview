@@ -184,7 +184,12 @@
     "clickToCalculateEMI": "मासिक भुगतान देखने के लिए 'EMI की गणना करें' पर क्लिक करें।",
     "usingSelectedRate": "चयनित ऋण प्रकार दर का उपयोग करते हुए: {{rate}}%",
     "selectOrEnterRate": "उपरोक्त तालिका से एक ऋण प्रकार चुनें या मैन्युअल रूप से ब्याज दर दर्ज करें।",
-    "calculateEMIButton": "EMI की गणना करें"
+    "calculateEMIButton": "EMI की गणना करें",
+    "emiDetails": "ईएमआई विवरण",
+    "loanRepaymentBreakdown": "ऋण चुकौती का विवरण",
+    "principalAmount": "मूल राशि",
+    "totalInterest": "कुल ब्याज",
+    "totalPayment": "कुल भुगतान"
   },
   "interestRatesPage": {
     "title": "वर्तमान ब्याज दरें",

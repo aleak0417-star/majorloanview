@@ -184,7 +184,12 @@
     "clickToCalculateEMI": "Cliquez sur 'Calculer l'EMI' pour voir le paiement mensuel.",
     "usingSelectedRate": "Utilisation du taux de type de prêt sélectionné : {{rate}}%",
     "selectOrEnterRate": "Sélectionnez un type de prêt dans le tableau ci-dessus ou saisissez manuellement un taux d'intérêt.",
-    "calculateEMIButton": "Calculer l'EMI"
+    "calculateEMIButton": "Calculer l'EMI",
+    "emiDetails": "Détails de l'EMI",
+    "loanRepaymentBreakdown": "Répartition du Remboursement du Prêt",
+    "principalAmount": "Montant Principal",
+    "totalInterest": "Intérêt Total",
+    "totalPayment": "Paiement Total"
   },
   "interestRatesPage": {
     "title": "Taux d'Intérêt Actuels",

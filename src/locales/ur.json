@@ -83,7 +83,7 @@
     "bankRatesComparisonChart": {
       "title": "منتخب کردہ قرض کی قسم کے لئے بینک کی شرحوں کا موازنہ",
       "description": "مختلف بینکوں کے درمیان سود کی شرحیں کیسے موازنہ کرتی ہیں یہ دیکھنے کے لئے قرض کی قسم منتخب کریں۔",
-      "selectLoanTypePlaceholder": "موازنہ کرنے کے لئے قرض کی قسم منتخب کریں",
+      "selectLoanTypePlaceholder": "موازنہ करने के لئے قرض کی قسم منتخب کریں",
       "noData": "منتخب کردہ قرض کی قسم اور فلٹرز کے لئے کوئی ڈیٹا دستیاب نہیں ہے۔",
       "yAxisLabel": "سود کی شرح (%)"
     }
@@ -184,7 +184,12 @@
     "clickToCalculateEMI": "ماہانہ ادائیگی دیکھنے کے لئے 'EMI کا حساب لگائیں' پر کلک کریں۔",
     "usingSelectedRate": "منتخب کردہ قرض کی قسم کی شرح کا استعمال کرتے ہوئے: {{rate}}%",
     "selectOrEnterRate": "اوپر دی گئی جدول سے قرض کی قسم منتخب کریں یا دستی طور پر سود کی شرح درج کریں۔",
-    "calculateEMIButton": "EMI کا حساب لگائیں"
+    "calculateEMIButton": "EMI کا حساب لگائیں",
+    "emiDetails": "ای ایم آئی کی تفصیلات",
+    "loanRepaymentBreakdown": "قرض کی واپسی کا بریک ڈاؤن",
+    "principalAmount": "اصل رقم",
+    "totalInterest": "کل سود",
+    "totalPayment": "کل ادائیگی"
   },
   "interestRatesPage": {
     "title": "موجودہ سود کی شرحیں",

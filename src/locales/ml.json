@@ -184,7 +184,12 @@
     "clickToCalculateEMI": "പ്രതിമാസ പേയ്‌മെന്റ് കാണുന്നതിന് 'EMI കണക്കാക്കുക' ക്ലിക്ക് ചെയ്യുക.",
     "usingSelectedRate": "തിരഞ്ഞെടുത്ത വായ്പ തരം നിരക്ക് ഉപയോഗിക്കുന്നു: {{rate}}%",
     "selectOrEnterRate": "മുകളിലുള്ള പട്ടികയിൽ നിന്ന് ഒരു വായ്പ തരം തിരഞ്ഞെടുക്കുക അല്ലെങ്കിൽ നേരിട്ട് ഒരു പലിശ നിരക്ക് നൽകുക.",
-    "calculateEMIButton": "EMI കണക്കാക്കുക"
+    "calculateEMIButton": "EMI കണക്കാക്കുക",
+    "emiDetails": "ഇഎംഐ വിശദാംശങ്ങൾ",
+    "loanRepaymentBreakdown": "വായ്പ തിരിച്ചടവ് വിഭജനം",
+    "principalAmount": "അസൽ തുക",
+    "totalInterest": "ആകെ പലിശ",
+    "totalPayment": "ആകെ അടവ്"
   },
   "interestRatesPage": {
     "title": "നിലവിലെ പലിശ നിരക്കുകൾ",

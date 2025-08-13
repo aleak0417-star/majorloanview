@@ -184,7 +184,12 @@
     "clickToCalculateEMI": "માસિક ચુકવણી જોવા માટે 'EMI ગણતરી કરો' પર ક્લિક કરો.",
     "usingSelectedRate": "પસંદ કરેલ લોન પ્રકાર દરનો ઉપયોગ કરીને: {{rate}}%",
     "selectOrEnterRate": "ઉપરના કોષ્ટકમાંથી લોનનો પ્રકાર પસંદ કરો અથવા જાતે વ્યાજ દર દાખલ કરો.",
-    "calculateEMIButton": "EMI ગણતરી કરો"
+    "calculateEMIButton": "EMI ગણતરી કરો",
+    "emiDetails": "EMI વિગતો",
+    "loanRepaymentBreakdown": "લોન ચુકવણીનું વિભાજન",
+    "principalAmount": "મૂળ રકમ",
+    "totalInterest": "કુલ વ્યાજ",
+    "totalPayment": "કુલ ચુકવણી"
   },
   "interestRatesPage": {
     "title": "વર્તમાન વ્યાજ દરો",

@@ -184,7 +184,12 @@
     "clickToCalculateEMI": "Klicken Sie auf 'EMI Berechnen', um die monatliche Zahlung anzuzeigen.",
     "usingSelectedRate": "Verwendung des ausgewählten Kreditzinssatzes: {{rate}}%",
     "selectOrEnterRate": "Wählen Sie eine Kreditart aus der obigen Tabelle oder geben Sie einen Zinssatz manuell ein.",
-    "calculateEMIButton": "EMI Berechnen"
+    "calculateEMIButton": "EMI Berechnen",
+    "emiDetails": "EMI-Details",
+    "loanRepaymentBreakdown": "Kreditrückzahlungsaufschlüsselung",
+    "principalAmount": "Hauptbetrag",
+    "totalInterest": "Gesamtzinsen",
+    "totalPayment": "Gesamtzahlung"
   },
   "interestRatesPage": {
     "title": "Aktuelle Zinssätze",

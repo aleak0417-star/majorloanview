@@ -25,8 +25,8 @@
       "loadingSuggestions": "ಸಲಹೆಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ...",
       "errorSuggestions": "ಸಲಹೆಗಳನ್ನು ಪಡೆಯಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
     },
-    "recentActivity": "ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ",
-    "noRecentActivity": "ಪ್ರದರ್ಶಿಸಲು ಯಾವುದೇ ಇತ್ತೀಚಿನ ಚಟುವಟಿಕೆ ಇಲ್ಲ.",
+    "recentActivity": "ಇತ್ತೀಚಿನ ಚಟುಟಿಕೆ",
+    "noRecentActivity": "ಪ್ರದರ್ಶಿಸಲು ಯಾವುದೇ ಇತ್ತೀಚಿನ ಚಟುಟಿಕೆ ಇಲ್ಲ.",
     "loanInterestRatesChart": {
       "title": "ಸಾಲದ ಬಡ್ಡಿ ದರಗಳ ಅವಲೋಕನ",
       "description": "ವಿವಿಧ ರೀತಿಯ ಸಾಲಗಳಿಗೆ ಬಡ್ಡಿ ದರಗಳ ದೃಶ್ಯ ಹೋಲಿಕೆ."
@@ -184,7 +184,12 @@
     "clickToCalculateEMI": "ಮಾಸಿಕ ಪಾವತಿಯನ್ನು ನೋಡಲು 'EMI ಲೆಕ್ಕಾಚಾರ ಮಾಡಿ' ಕ್ಲಿಕ್ ಮಾಡಿ.",
     "usingSelectedRate": "ಆಯ್ದ ಸಾಲದ ಪ್ರಕಾರದ ದರವನ್ನು ಬಳಸಲಾಗುತ್ತಿದೆ: {{rate}}%",
     "selectOrEnterRate": "ಮೇಲಿನ ಕೋಷ್ಟಕದಿಂದ ಸಾಲದ ಪ್ರಕಾರವನ್ನು ಆಯ್ಕೆಮಾಡಿ ಅಥವಾ ಕೈಯಾರೆ ಬಡ್ಡಿ ದರವನ್ನು ನಮೂದಿಸಿ.",
-    "calculateEMIButton": "EMI ಲೆಕ್ಕಾಚಾರ ಮಾಡಿ"
+    "calculateEMIButton": "EMI ಲೆಕ್ಕಾಚಾರ ಮಾಡಿ",
+    "emiDetails": "ಇಎಂಐ ವಿವರಗಳು",
+    "loanRepaymentBreakdown": "ಸಾಲ ಮರುಪಾವತಿ ವಿಭಜನೆ",
+    "principalAmount": "ಅಸಲು ಮೊತ್ತ",
+    "totalInterest": "ಒಟ್ಟು ಬಡ್ಡಿ",
+    "totalPayment": "ಒಟ್ಟು ಪಾವತಿ"
   },
   "interestRatesPage": {
     "title": "ಪ್ರಸ್ತುತ ಬಡ್ಡಿ ದರಗಳು",

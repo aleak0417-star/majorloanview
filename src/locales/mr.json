@@ -180,11 +180,16 @@
     "loanAmount": "कर्ज रक्कम",
     "loanTenure": "कर्ज कालावधी (महिने)",
     "monthlyEMI": "मासिक EMI: {{emi}}",
-    "enterAllDetails": "कृपया कर्ज रक्कम, کاलावधी प्रविष्ट करा आणि व्याज दर निवडा/प्रविष्ट करा.",
+    "enterAllDetails": "कृपया कर्ज रक्कम, कालावधी प्रविष्ट करा आणि व्याज दर निवडा/प्रविष्ट करा.",
     "clickToCalculateEMI": "मासिक पेमेंट पाहण्यासाठी 'EMI गणना करा' वर क्लिक करा.",
     "usingSelectedRate": "निवडलेल्या कर्ज प्रकाराचा दर वापरून: {{rate}}%",
     "selectOrEnterRate": "वरील टेबलमधून कर्जाचा प्रकार निवडा किंवा व्यक्तिचलितपणे व्याज दर प्रविष्ट करा.",
-    "calculateEMIButton": "EMI गणना करा"
+    "calculateEMIButton": "EMI गणना करा",
+    "emiDetails": "ईएमआय तपशील",
+    "loanRepaymentBreakdown": "कर्ज परतफेड तपशील",
+    "principalAmount": "मुद्दल रक्कम",
+    "totalInterest": "एकूण व्याज",
+    "totalPayment": "एकूण परतफेड"
   },
   "interestRatesPage": {
     "title": "सध्याचे व्याज दर",

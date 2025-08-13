@@ -184,7 +184,12 @@
     "clickToCalculateEMI": "నెలవారీ చెల్లింపును చూడటానికి 'EMI లెక్కించండి' క్లిక్ చేయండి.",
     "usingSelectedRate": "ఎంచుకున్న రుణ రకం రేటును ఉపయోగిస్తోంది: {{rate}}%",
     "selectOrEnterRate": "పై పట్టిక నుండి రుణ రకాన్ని ఎంచుకోండి లేదా మాన్యువల్‌గా వడ్డీ రేటును నమోదు చేయండి.",
-    "calculateEMIButton": "EMI లెక్కించండి"
+    "calculateEMIButton": "EMI లెక్కించండి",
+    "emiDetails": "EMI వివరాలు",
+    "loanRepaymentBreakdown": "రుణ తిరిగి చెల్లింపు విచ్ఛిన్నం",
+    "principalAmount": "అసలు మొత్తం",
+    "totalInterest": "మొత్తం వడ్డీ",
+    "totalPayment": "మొత్తం చెల్లింపు"
   },
   "interestRatesPage": {
     "title": "ప్రస్తుత వడ్డీ రేట్లు",
@@ -202,7 +207,7 @@
     "imageCaption": "మీ సమగ్ర రుణ డేటా, సంగ్రహించబడింది."
   },
   "footer": {
-    "copyRight": "© {{year}} LoanView. సర్వ హక్కులు ప్రత్యేకించబడ్డాయి。"
+    "copyRight": "© {{year}} LoanView. సర్వ హక్కులు ప్రత్యేకించబడ్డాయి."
   },
   "formValidation": {
     "required": "ఈ ఫీల్డ్ అవసరం.",

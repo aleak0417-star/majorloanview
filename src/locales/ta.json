@@ -184,7 +184,12 @@
     "clickToCalculateEMI": "மாதாந்திர கட்டணத்தைப் பார்க்க 'EMI கணக்கிடவும்' என்பதைக் கிளிக் செய்யவும்.",
     "usingSelectedRate": "தேர்ந்தெடுக்கப்பட்ட கடன் வகை விகிதத்தைப் பயன்படுத்துகிறது: {{rate}}%",
     "selectOrEnterRate": "மேலே உள்ள அட்டவணையில் இருந்து ஒரு கடன் வகையைத் தேர்ந்தெடுக்கவும் அல்லது கைமுறையாக ஒரு வட்டி விகிதத்தை உள்ளிடவும்.",
-    "calculateEMIButton": "EMI கணக்கிடவும்"
+    "calculateEMIButton": "EMI கணக்கிடவும்",
+    "emiDetails": "EMI விவரங்கள்",
+    "loanRepaymentBreakdown": "கடன் திருப்பிச் செலுத்தும் விவரம்",
+    "principalAmount": "அசல் தொகை",
+    "totalInterest": "மொத்த வட்டி",
+    "totalPayment": "மொத்த கட்டணம்"
   },
   "interestRatesPage": {
     "title": "தற்போதைய வட்டி விகிதங்கள்",

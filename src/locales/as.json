@@ -184,7 +184,12 @@
     "clickToCalculateEMI": "মাহিলী পৰিশোধ চাবলৈ 'EMI গণনা কৰক' ক্লিক কৰক।",
     "usingSelectedRate": "বাছনি কৰা ঋণৰ প্ৰকাৰৰ হাৰ ব্যৱহাৰ কৰি: {{rate}}%",
     "selectOrEnterRate": "ওপৰৰ তালিকাৰ পৰা এটা ঋণৰ প্ৰকাৰ বাছনি কৰক বা নিজে এটা সুদৰ হাৰ প্ৰবিষ্ট কৰক।",
-    "calculateEMIButton": "EMI গণনা কৰক"
+    "calculateEMIButton": "EMI গণনা কৰক",
+    "emiDetails": "EMI বিৱৰণ",
+    "loanRepaymentBreakdown": "ঋণ পৰিশোধৰ বিভাজন",
+    "principalAmount": "মূলধনৰ পৰিমাণ",
+    "totalInterest": "মুঠ সুদ",
+    "totalPayment": "মুঠ পৰিশোধ"
   },
   "interestRatesPage": {
     "title": "বৰ্তমানৰ সুদৰ হাৰ",
