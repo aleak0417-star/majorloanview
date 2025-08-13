@@ -1,6 +1,6 @@
 
 import type { Language, NavItem, LoanMetric, LoanType, Bank, LoanTypeId, RateType, BankCategory } from '@/types';
-import { Home, User, GraduationCap, Car, Landmark, Percent, FileText, GitCompareArrows, HandCoins, FileDown, BadgeIndianRupee, Briefcase, Gem, Building } from 'lucide-react'; // Added Building
+import { Home, User, GraduationCap, Car, Landmark, Percent, FileText, GitCompareArrows, HandCoins, FileDown, BadgeIndianRupee, Briefcase, Gem, Building, FileEdit } from 'lucide-react'; // Added Building, FileEdit
 
 export const APP_NAME_KEY = "appName";
 
@@ -38,6 +38,7 @@ export const DEFAULT_LANGUAGE: Language = 'en';
 export const NAV_ITEMS: NavItem[] = [
   { href: '/', labelKey: 'nav.dashboard', icon: Landmark },
   { href: '/apply', labelKey: 'nav.applyLoan', icon: FileText },
+  { href: '/application-form', labelKey: 'nav.applicationForm', icon: FileEdit },
   { href: '/compare', labelKey: 'nav.compareLoans', icon: GitCompareArrows },
   { href: '/rates', labelKey: 'nav.interestRates', icon: HandCoins },
   { href: '/report', labelKey: 'nav.downloadReport', icon: FileDown },

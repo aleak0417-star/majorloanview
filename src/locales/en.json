@@ -6,7 +6,8 @@
     "applyLoan": "Apply for Loan",
     "compareLoans": "Compare Loans",
     "interestRates": "Interest Rates",
-    "downloadReport": "Download Report"
+    "downloadReport": "Download Report",
+    "applicationForm": "Detailed Application"
   },
   "dashboard": {
     "title": "Loan Dashboard",
@@ -168,6 +169,73 @@
     "applicationSubmitted": "Application Submitted!",
     "applicationSubmittedDesc": "Your loan application has been successfully submitted. We will contact you shortly."
   },
+  "applicationForm": {
+    "title": "Comprehensive Loan Application Form",
+    "formTitle": "Loan Application Details",
+    "formDescription": "Please fill out all sections accurately and completely.",
+    "submitButton": "Submit Full Application",
+    "sections": {
+      "personalDetails": {
+        "title": "1. Personal Details",
+        "fullName": "Full Name",
+        "fatherHusbandName": "Father's / Husband's Name",
+        "dob": "Date of Birth / Age",
+        "gender": "Gender",
+        "maritalStatus": "Marital Status",
+        "currentAddress": "Address (Current)",
+        "permanentAddress": "Address (Permanent)",
+        "phone": "Phone Number",
+        "email": "Email",
+        "photo": "Photo (Upload)",
+        "idNumber": "Aadhaar / Voter ID / PAN Number"
+      },
+      "employmentIncome": {
+        "title": "2. Employment & Income Details",
+        "occupation": "Occupation",
+        "employerName": "Employer/Business Name",
+        "monthlyIncome": "Monthly Income (Last 6 months avg)",
+        "additionalIncome": "Additional Income Sources",
+        "proofOfIncome": "Proof of Income (Upload)"
+      },
+      "financialPosition": {
+        "title": "3. Financial Position",
+        "assets": "Assets Owned (Land, House, Livestock, Savings)",
+        "liabilities": "Liabilities (Existing Loans, Monthly Debts)",
+        "netWorth": "Net Worth (Assets - Liabilities)"
+      },
+      "bankDetails": {
+        "title": "4. Bank Account Details",
+        "bankNameBranch": "Bank Name & Branch",
+        "accountNumber": "Account Number",
+        "accountType": "Type of Account",
+        "avgBalance": "Average Monthly Balance",
+        "statementAttached": "Passbook/Bank Statement Attached (Yes/No)"
+      },
+      "loanRequirement": {
+        "title": "5. Loan Requirement",
+        "purpose": "Purpose of Loan",
+        "amount": "Loan Amount Needed",
+        "repaymentPeriod": "Preferred Repayment Period",
+        "loanType": "Type of Loan"
+      },
+      "creditworthiness": {
+        "title": "6. Creditworthiness & Supporting Documents",
+        "creditScore": "Credit Score",
+        "collateral": "Collateral Offered",
+        "guarantor": "Guarantor Details"
+      },
+      "govSchemes": {
+        "title": "7. Supporting Government Schemes",
+        "eligibleSchemes": "Eligible Schemes & IDs"
+      },
+      "verification": {
+        "title": "8. Signatures & Verification",
+        "borrowerSignature": "Borrower's Signature/Thumb Impression",
+        "communityVerification": "Local Panchayat/Community Leader Verification",
+        "bankOfficerVerification": "Bank Officer Verification"
+      }
+    }
+  },
   "compareLoans": {
     "title": "Compare Loan Options",
     "loanTypeComparison": "Loan Type Comparison",
@@ -179,7 +247,7 @@
     "selectForEMI": "Select for EMI Calc",
     "loanAmount": "Loan Amount",
     "loanTenure": "Loan Tenure (Months)",
-    "monthlyEMI": "Monthly EMI: {{emi}}",
+    "monthlyEMI": "Monthly EMI",
     "enterAllDetails": "Please enter Loan Amount, Tenure, and select/enter an Interest Rate.",
     "clickToCalculateEMI": "Click 'Calculate EMI' to see the monthly payment.",
     "usingSelectedRate": "Using selected loan type rate: {{rate}}%",
