@@ -7,30 +7,41 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { generateLoanReportPdf } from '@/lib/pdfUtils';
 import type { LoanDetails } from '@/lib/loanUtils';
+import type { DetailedApplicationData } from '@/types';
 import { FileDown, DownloadCloud, AlertTriangle } from 'lucide-react';
 
 export default function ReportPage() {
   const i18n = useI18n();
   const { t } = i18n;
   const [loanData, setLoanData] = useState<(LoanDetails & { loanAmount: number; interestRate: number; loanTenureMonths: number; }) | null>(null);
+  const [applicationData, setApplicationData] = useState<DetailedApplicationData | null>(null);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
 
   useEffect(() => {
     try {
-      const savedData = localStorage.getItem('loanReportData');
-      if (savedData) {
-        setLoanData(JSON.parse(savedData));
+      // Load loan calculation data
+      const savedLoanData = localStorage.getItem('loanReportData');
+      if (savedLoanData) {
+        setLoanData(JSON.parse(savedLoanData));
       }
+
+      // Load the most recent application data
+      const savedApplications: DetailedApplicationData[] = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
+      if (savedApplications.length > 0) {
+        setApplicationData(savedApplications[savedApplications.length - 1]); // Get the last one
+      }
+
     } catch (error) {
-      console.error("Failed to load loan data from local storage:", error);
+      console.error("Failed to load data from local storage:", error);
       setLoanData(null);
+      setApplicationData(null);
     } finally {
       setIsDataLoaded(true);
     }
   }, []);
 
   const handleDownloadPdf = () => {
-    generateLoanReportPdf(i18n, loanData);
+    generateLoanReportPdf(i18n, loanData, applicationData);
   };
 
   return (
@@ -53,7 +64,13 @@ export default function ReportPage() {
           <DownloadCloud className="h-24 w-24 text-primary opacity-75" />
           
           {isDataLoaded && (
-            <div className="text-center p-4 rounded-lg bg-secondary/70 max-w-md">
+            <div className="text-center p-4 rounded-lg bg-secondary/70 max-w-md space-y-2">
+                {applicationData ? (
+                    <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v3_application')}</p>
+                ) : (
+                    <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v3_no_application')}</p>
+                )}
+
                 {loanData ? (
                     <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v1')}</p>
                 ) : (
@@ -67,7 +84,7 @@ export default function ReportPage() {
 
           <Button onClick={handleDownloadPdf} size="lg" className="shadow-md hover:shadow-lg transition-shadow">
             <DownloadCloud className="mr-2 h-5 w-5" />
-            {loanData ? t('reportPage.downloadButton_v1') : t('reportPage.downloadButton_v2')}
+            {loanData || applicationData ? t('reportPage.downloadButton_v1') : t('reportPage.downloadButton_v2')}
           </Button>
         </CardContent>
       </Card>
