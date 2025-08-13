@@ -45,42 +45,74 @@ export const generateLoanReportPdf = (i18n: I18nContextType, data: LoanReportDat
     }
   };
 
+  const addExplanatoryText = (y: number, titleKey: string, value: string, explanationKey: string, explanationSubs?: Record<string, string | number>) => {
+    doc.setFontSize(12);
+    doc.setTextColor(SECONDARY_COLOR);
+    doc.text(t(titleKey), 14, y);
+    
+    doc.setFontSize(16);
+    doc.setFont('helvetica', 'bold');
+    doc.text(value, 14, y + 8);
+    
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(10);
+    doc.setTextColor(100);
+    doc.text(t(explanationKey, explanationSubs), 14, y + 15, { maxWidth: 180 });
+    return y + 30; // Return new y position
+  };
+
+
   // --- PAGE 1: Loan Summary ---
   addHeader(t('pdf.loanSummary.title'));
   
-  // Big bold letters for amount
-  doc.setFontSize(28);
+  let currentY = 40;
+
+  currentY = addExplanatoryText(
+    currentY,
+    'pdf.loanSummary.amountApproved',
+    formatNumber(data.loanAmount, { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }),
+    'pdf.loanSummary.explainAmount'
+  );
+
+  currentY = addExplanatoryText(
+    currentY,
+    'pdf.loanSummary.monthlyEMI',
+    formatNumber(loanDetails.emi, { style: 'currency', currency: 'INR' }),
+    'pdf.loanSummary.explainEMI'
+  );
+
+  currentY = addExplanatoryText(
+    currentY,
+    'pdf.loanSummary.interestRate',
+    `${formatNumber(data.interestRate)}%`,
+    'pdf.loanSummary.explainRate',
+    { rate: data.interestRate }
+  );
+  
+  currentY = addExplanatoryText(
+    currentY,
+    'pdf.loanSummary.loanDuration',
+    `${data.loanTenureMonths} ${t('pdf.months')}`,
+    'pdf.loanSummary.explainDuration',
+    { months: data.loanTenureMonths, years: (data.loanTenureMonths / 12).toFixed(1) }
+  );
+
+  currentY = addExplanatoryText(
+    currentY,
+    'pdf.loanSummary.totalPayable',
+    formatNumber(loanDetails.totalPayment, { style: 'currency', currency: 'INR' }),
+    'pdf.loanSummary.explainTotalPayable'
+  );
+
+  // Dates don't need the same large-font treatment, so we do them separately.
+  doc.setFontSize(12);
   doc.setTextColor(SECONDARY_COLOR);
-  doc.text(formatNumber(data.loanAmount, { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }), 14, 40);
+  doc.text(t('pdf.loanSummary.loanTerm'), 14, currentY);
   doc.setFontSize(10);
   doc.setTextColor(100);
-  doc.text(t('pdf.loanSummary.amountApproved'), 14, 45);
+  doc.text(`${t('pdf.loanSummary.loanStartDate')}: ${formatDate(data.startDate)}`, 14, currentY + 7);
+  doc.text(`${t('pdf.loanSummary.loanEndDate')}: ${formatDate(endDate)}`, 14, currentY + 14);
 
-  // EMI
-  doc.setFontSize(22);
-  doc.setTextColor(PRIMARY_COLOR);
-  doc.text(formatNumber(loanDetails.emi, { style: 'currency', currency: 'INR' }), 196, 40, { align: 'right' });
-  doc.setFontSize(10);
-  doc.setTextColor(100);
-  doc.text(t('pdf.loanSummary.monthlyEMI'), 196, 45, { align: 'right' });
-
-  // Other Details Table
-  (doc as any).autoTable({
-    startY: 60,
-    theme: 'plain',
-    styles: { fontSize: 11, cellPadding: 3 },
-    body: [
-      [t('pdf.loanSummary.interestRate'), `${formatNumber(data.interestRate)}%`],
-      [t('pdf.loanSummary.loanDuration'), `${data.loanTenureMonths} ${t('pdf.months')}`],
-      [t('pdf.loanSummary.totalPayable'), formatNumber(loanDetails.totalPayment, { style: 'currency', currency: 'INR' })],
-      [t('pdf.loanSummary.loanStartDate'), formatDate(data.startDate)],
-      [t('pdf.loanSummary.loanEndDate'), formatDate(endDate)],
-    ],
-    columnStyles: {
-      0: { fontStyle: 'bold', textColor: SECONDARY_COLOR },
-      1: { halign: 'right' }
-    }
-  });
 
   // --- PAGE 2: Payment Plan ---
   doc.addPage();

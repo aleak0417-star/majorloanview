@@ -218,6 +218,7 @@
     "positiveNumber": "Must be a positive number."
   },
   "pdf": {
+    "months": "Months",
     "summary": "Summary",
     "dashboardMetrics": "Dashboard Metrics",
     "emiExamples": {
@@ -227,14 +228,20 @@
     "loanSummary": {
       "title": "Loan Summary",
       "amountApproved": "Loan Amount Approved",
-      "monthlyEMI": "Monthly EMI",
-      "interestRate": "Interest Rate",
+      "monthlyEMI": "Your Monthly EMI",
+      "interestRate": "Annual Interest Rate",
       "loanDuration": "Loan Duration",
-      "totalPayable": "Total Payable Amount",
+      "totalPayable": "Total Amount Payable",
       "loanStartDate": "Loan Start Date",
       "loanEndDate": "Loan End Date",
       "principalAmount": "Principal Amount",
-      "totalInterest": "Total Interest Payable"
+      "totalInterest": "Total Interest Payable",
+      "loanTerm": "Loan Term",
+      "explainAmount": "This is the total principal amount that has been approved and disbursed to you.",
+      "explainEMI": "This is the fixed amount you will need to pay every month to repay your loan.",
+      "explainRate": "This is the annual rate of interest on your loan. For example, for every ₹100,000, you will pay ₹{{rate}} in interest per year.",
+      "explainDuration": "This is the total period for your loan repayment, which is {{months}} months (or {{years}} years).",
+      "explainTotalPayable": "This is the complete amount you will pay back by the end of the loan, including both the principal and all interest charges."
     },
     "paymentPlan": {
       "title": "Payment Plan",
