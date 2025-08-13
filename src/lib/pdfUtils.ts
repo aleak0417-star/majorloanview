@@ -2,29 +2,40 @@
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import type { I18nContextType } from '@/contexts/I18nContext';
-import type { Bank, LoanMetric, LoanType } from '@/types';
+import type { LoanDetails } from './loanUtils';
 
-interface SimpleReportData {
-  metrics: LoanMetric[];
-  loanTypes: LoanType[];
-  banks: Bank[];
-}
+type LoanReportData = (LoanDetails & { loanAmount: number; interestRate: number; loanTenureMonths: number; }) | null;
 
-const PRIMARY_COLOR = '#008080'; // Deep Teal
-const HEADER_COLOR = '#2F4F4F'; // Dark Slate Gray
+const PRIMARY_COLOR = '#008080'; 
+const HEADER_COLOR = '#2F4F4F'; 
+const TEXT_COLOR = '#333333';
 const BORDER_COLOR = '#CCCCCC';
 
-export const generateSimpleLoanReportPdf = (i18n: I18nContextType, data: SimpleReportData) => {
+// Sample data for when no calculated data is available
+const createSampleLoanData = (): NonNullable<LoanReportData> => ({
+  loanAmount: 500000,
+  interestRate: 8.5,
+  loanTenureMonths: 60,
+  emi: 10258,
+  principal: 500000,
+  totalInterest: 115480,
+  totalPayment: 615480,
+});
+
+export const generateLoanReportPdf = (i18n: I18nContextType, data: LoanReportData) => {
   const { t, formatNumber, formatDate } = i18n;
   const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
-  let finalY = 35; // Initial Y position after header
+  const pageHeight = doc.internal.pageSize.getHeight();
+  const pageWidth = doc.internal.pageSize.getWidth();
+  let finalY = 40; 
+  
+  const loanData = data || createSampleLoanData();
 
   // --- HELPER FUNCTIONS ---
   const addHeaderFooter = () => {
     const pageCount = doc.getNumberOfPages();
     for (let i = 1; i <= pageCount; i++) {
         doc.setPage(i);
-        // Header
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(18);
         doc.setTextColor(PRIMARY_COLOR);
@@ -32,92 +43,115 @@ export const generateSimpleLoanReportPdf = (i18n: I18nContextType, data: SimpleR
 
         doc.setFontSize(10);
         doc.setTextColor(150);
-        doc.text(`${t('pdf.reportGenerated')}: ${formatDate(new Date())}`, 195, 15, { align: 'right' });
-        doc.text(`${t('pdf.page')} ${i} / ${pageCount}`, 195, 20, { align: 'right' });
+        doc.text(`${t('pdf.reportGenerated')}: ${formatDate(new Date())}`, pageWidth - 15, 15, { align: 'right' });
+        doc.text(`${t('pdf.page')} ${i} / ${pageCount}`, pageWidth - 15, 20, { align: 'right' });
         
         doc.setDrawColor(BORDER_COLOR);
-        doc.line(15, 25, 195, 25);
+        doc.line(15, 25, pageWidth - 15, 25);
 
-        // Footer
         doc.setFontSize(8);
         doc.setTextColor(150);
         const footerText = `${t('footer.copyRight', { year: new Date().getFullYear().toString() })}`;
-        doc.text(footerText, 105, 287, { align: 'center' });
+        doc.text(footerText, pageWidth / 2, pageHeight - 10, { align: 'center' });
     }
   };
 
   const addSectionTitle = (title: string, y: number) => {
-    doc.setFontSize(16);
+    doc.setFontSize(14);
     doc.setFont('helvetica', 'bold');
     doc.setTextColor(HEADER_COLOR);
     doc.text(title, 15, y);
-    return y + 8;
+    doc.setDrawColor(PRIMARY_COLOR);
+    doc.setLineWidth(0.5);
+    doc.line(15, y + 2, pageWidth - 15, y + 2);
+    return y + 10;
   };
   
-  // --- SECTION 1: DASHBOARD SUMMARY ---
-  finalY = addSectionTitle(t('pdf.dashboardSummary.title'), finalY);
-  const metricsBody = data.metrics.map(metric => {
-    const value = typeof metric.value === 'number' 
-        ? formatNumber(metric.value, metric.currency ? { style: 'currency', currency: 'INR' } : {})
-        : metric.value;
-    const displayValue = metric.percentage ? `${value}%` : value;
-    return [t(metric.labelKey), displayValue];
+  // --- KEY FACTS STATEMENT ---
+  doc.setFontSize(16);
+  doc.setFont('helvetica', 'bold');
+  doc.setTextColor(PRIMARY_COLOR);
+  doc.text(t('pdf.keyFacts.title'), pageWidth / 2, finalY, { align: 'center' });
+  finalY += 8;
+
+  const keyFactsBody = [
+    [t('pdf.loanSummary.loanAmount'), formatNumber(loanData.loanAmount, { style: 'currency', currency: 'INR' })],
+    [t('pdf.loanSummary.interestRate'), `${formatNumber(loanData.interestRate, { minimumFractionDigits: 2 })}%`],
+    [t('pdf.loanSummary.tenure'), `${loanData.loanTenureMonths / 12} ${t('pdf.years')}`],
+    [t('pdf.loanSummary.monthlyEMI', { currency: 'INR' }), formatNumber(loanData.emi, { style: 'currency', currency: 'INR' })],
+    [t('pdf.loanSummary.totalInterest', { currency: 'INR' }), formatNumber(loanData.totalInterest, { style: 'currency', currency: 'INR' })],
+    [t('pdf.loanSummary.totalPayment', { currency: 'INR' }), formatNumber(loanData.totalPayment, { style: 'currency', currency: 'INR' })]
+  ];
+
+  (doc as any).autoTable({
+      startY: finalY,
+      theme: 'plain',
+      styles: { fontSize: 10, cellPadding: 2, textColor: TEXT_COLOR },
+      headStyles: { fontStyle: 'bold', textColor: HEADER_COLOR },
+      body: keyFactsBody,
+      columnStyles: { 0: { fontStyle: 'bold' } },
   });
+  finalY = (doc as any).lastAutoTable.finalY + 15;
+
+
+  // --- AMORTIZATION SCHEDULE ---
+  doc.addPage();
+  finalY = 40;
+  finalY = addSectionTitle(t('pdf.paymentPlan.title'), finalY);
   
+  const scheduleBody: (string | number)[][] = [];
+  let balance = loanData.loanAmount;
+  const monthlyRate = loanData.interestRate / 12 / 100;
+
+  for (let i = 1; i <= loanData.loanTenureMonths; i++) {
+    const interestPayment = balance * monthlyRate;
+    const principalPayment = loanData.emi - interestPayment;
+    balance -= principalPayment;
+    scheduleBody.push([
+      i,
+      formatNumber(principalPayment, { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }),
+      formatNumber(interestPayment, { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }),
+      formatNumber(Math.max(0, balance), { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }),
+    ]);
+  }
+
   (doc as any).autoTable({
       startY: finalY,
       theme: 'grid',
-      headStyles: { fillColor: PRIMARY_COLOR, textColor: 255 },
-      head: [[t('pdf.dashboardSummary.metric'), t('pdf.dashboardSummary.value')]],
-      body: metricsBody,
-  });
-  finalY = (doc as any).lastAutoTable.finalY + 15;
-
-  // --- SECTION 2: INTEREST RATES ---
-  finalY = addSectionTitle(t('nav.interestRates'), finalY);
-  const ratesBody = data.loanTypes.map(lt => [t(lt.nameKey), `${formatNumber(lt.interestRate)}%`]);
-  
-  (doc as any).autoTable({
-      startY: finalY,
-      theme: 'striped',
-      headStyles: { fillColor: PRIMARY_COLOR, textColor: 255 },
-      head: [[t('interestRatesPage.loanCategory'), t('interestRatesPage.rate')]],
-      body: ratesBody,
-  });
-  finalY = (doc as any).lastAutoTable.finalY + 15;
-
-  // --- SECTION 3: BANK OFFERINGS ---
-  finalY = addSectionTitle(t('pdf.bankOfferings.title'), finalY);
-  const bankOfferingsBody = data.banks.flatMap(bank => 
-    bank.loanProducts.map(product => {
-        const loanType = data.loanTypes.find(lt => lt.id === product.loanTypeId);
-        return [
-            bank.name,
-            loanType ? t(loanType.nameKey) : product.loanTypeId,
-            `${formatNumber(product.interestRate, { minimumFractionDigits: 2 })}%`
-        ];
-    })
-  );
-
-  (doc as any).autoTable({
-      startY: finalY,
-      theme: 'striped',
-      headStyles: { fillColor: PRIMARY_COLOR, textColor: 255 },
+      headStyles: { fillColor: HEADER_COLOR, textColor: 255, fontSize: 10 },
+      bodyStyles: { fontSize: 9 },
       head: [[
-          t('dashboard.bankLoanRates.bankName'), 
-          t('dashboard.bankLoanRates.loanType'), 
-          t('dashboard.bankLoanRates.interestRate')
+          `#`,
+          t('pdf.paymentPlan.principal', { currency: 'INR' }),
+          t('pdf.paymentPlan.interest', { currency: 'INR' }),
+          t('pdf.paymentPlan.balance', { currency: 'INR' })
       ]],
-      body: bankOfferingsBody,
-      willDrawPage: (data: any) => {
-        // Redraw title on new page
-        if(data.pageNumber > 1 && data.cursor.y < 50) {
-           addSectionTitle(t('pdf.bankOfferings.title'), 35);
-           data.cursor.y = 43;
-        }
-      }
+      body: scheduleBody,
   });
 
+  // --- DISCLAIMERS AND SUPPORT ---
+  finalY = (doc as any).lastAutoTable.finalY;
+  if (pageHeight - finalY < 50) { // Check if there's enough space
+    doc.addPage();
+    finalY = 40;
+  } else {
+    finalY += 15;
+  }
+  
+  finalY = addSectionTitle(t('pdf.disclaimers.title'), finalY);
+  doc.setFontSize(9);
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(TEXT_COLOR);
+  const disclaimerText = doc.splitTextToSize(`${t('pdf.disclaimers.discrepancy')}\n\n${t('pdf.disclaimers.fraudWarning')}`, pageWidth - 30);
+  doc.text(disclaimerText, 15, finalY);
+  finalY += disclaimerText.length * 4 + 5;
+  
+  doc.setFont('helvetica', 'bold');
+  doc.text(t('pdf.support.title'), 15, finalY);
+  finalY += 5;
+  doc.setFont('helvetica', 'normal');
+  doc.text(`${t('pdf.support.helpline')}: 1-800-LOAN-VIEW`, 15, finalY);
+  
   // --- FINALIZATION ---
   addHeaderFooter();
   
