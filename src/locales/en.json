@@ -276,18 +276,11 @@
     "updatedOn": "Rates updated on {{date}}"
   },
   "reportPage": {
-    "title": "Download Loan Report",
-    "generateTitle": "Generate Loan Report",
-    "description_v2": "Generate a sample multi-page PDF report for a hypothetical approved loan.",
-    "infoText_v2": "The sample report includes a loan summary, payment plan, and other helpful information.",
-    "downloadButton_v2": "Download Sample Report",
-    "description_v2_calculated": "Generate a PDF report based on the loan details you calculated on the 'Compare Loans' page.",
-    "infoText_v2_calculated": "The report will use the amount, rate, and tenure from your calculation.",
-    "downloadButton_v2_calculated": "Download Your Report",
-    "borrowerNameCalculated": "Valued Customer",
-    "collateralCalculated": "Based on Calculation",
-    "imageAlt": "Stylized representation of a financial report",
-    "imageCaption": "Your comprehensive loan data, summarized."
+    "title": "Download Application Report",
+    "generateTitle": "Generate Application Report",
+    "description_v2": "Generate a summary report of the application's current data.",
+    "infoText_v2": "The report includes dashboard metrics, interest rates, and bank offerings.",
+    "downloadButton_v2": "Download Report"
   },
   "footer": {
     "copyRight": "© {{year}} LoanView. All rights reserved."
@@ -300,59 +293,13 @@
   "pdf": {
     "reportGenerated": "Report Generated on",
     "page": "Page",
-    "months": "Months",
-    "years": "Years",
-    "kfs": {
-        "title": "Key Facts Statement (KFS)",
-        "borrowerName": "Borrower(s) Name",
-        "loanAccountNumber": "Loan Account Number",
-        "collateral": "Collateral / Security",
-        "processingFee": "Processing Fee",
-        "feeExample": "e.g., 1% of Loan Amount",
-        "latePaymentFee": "Late Payment Charges",
-        "latePaymentDetails": "2% of EMI amount (subject to change)",
-        "kfsDisclaimer": "This Key Facts Statement contains the most important information about your loan. It is a part of the loan agreement and should be read carefully. The detailed terms and conditions are provided in the full loan documentation."
+    "dashboardSummary": {
+      "title": "Dashboard Summary",
+      "metric": "Metric",
+      "value": "Value"
     },
-    "applicationDetails": {
-      "title": "Application Details",
-      "personalTitle": "1. Personal Details"
-    },
-    "loanSummary": {
-      "title": "Loan Agreement Summary",
-      "amountApproved": "Loan Amount Approved",
-      "monthlyEMI": "Equated Monthly Installment (EMI)",
-      "interestRate": "Annual Interest Rate",
-      "loanDuration": "Loan Duration",
-      "totalPayable": "Total Amount Payable",
-      "principalAmount": "Principal",
-      "totalInterest": "Interest"
-    },
-    "paymentPlan": {
-      "title": "Amortization Schedule",
-      "dueDate": "Due Date",
-      "emiAmount": "EMI Amount",
-      "balance": "Balance Outstanding"
-    },
-    "disclaimers": {
-        "title": "Important Information & Disclaimers",
-        "discrepancyTitle": "Discrepancy Reporting",
-        "discrepancyText": "Please examine this statement carefully. Any discrepancies should be reported to the bank within 30 days of the statement date, failing which the statement will be considered correct.",
-        "fraudWarningTitle": "Fraud & Security Alert",
-        "fraudWarningText": "Do not share your account details, passwords, or OTPs with anyone. LoanView or its representatives will never ask for such confidential information. Report any suspicious activity to our helpline immediately.",
-        "contactTitle": "Support & Contact Information",
-        "supportHelpline": "Customer Support Helpline",
-        "supportEmail": "Official Support Email",
-        "branchContact": "Branch Contact Details"
-    },
-    "signatures": {
-      "title": "Agreement & Signatures",
-      "agreementText": "By signing below, the Borrower acknowledges and agrees to the terms and conditions outlined in this Loan Agreement Summary and the full loan documentation provided. The Bank Officer confirms the accuracy of the details presented.",
-      "borrower": "Borrower's Signature",
-      "bankOfficer": "Authorised Signatory for Bank"
-    },
-    "sampleData": {
-      "branchAddress": "MG Road Branch, Bengaluru, KA 560001",
-      "collateralProperty": "Residential Property at 123, Green Avenue, Bengaluru"
+    "bankOfferings": {
+      "title": "Bank Offerings"
     }
   },
   "currency": {
