@@ -12,16 +12,19 @@ import { FileDown, DownloadCloud } from 'lucide-react';
 export default function ReportPage() {
   const i18n = useI18n();
   const { t } = i18n;
-  const [detailedApplications, setDetailedApplications] = useState<DetailedApplicationData[]>([]);
+  const [detailedApplication, setDetailedApplication] = useState<DetailedApplicationData | null>(null);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
 
   useEffect(() => {
     try {
       const savedDetailed: DetailedApplicationData[] = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
-      setDetailedApplications(savedDetailed);
+      // Get the most recent application
+      if (savedDetailed.length > 0) {
+        setDetailedApplication(savedDetailed[savedDetailed.length - 1]);
+      }
     } catch (error) {
       console.error("Failed to load data from local storage:", error);
-      setDetailedApplications([]);
+      setDetailedApplication(null);
     } finally {
       setIsDataLoaded(true);
     }
@@ -29,7 +32,7 @@ export default function ReportPage() {
 
   const handleDownloadPdf = () => {
     if (!isDataLoaded) return;
-    generateLoanReportPdf(i18n, detailedApplications);
+    generateLoanReportPdf(i18n, detailedApplication);
   };
 
   return (

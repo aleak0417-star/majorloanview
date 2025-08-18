@@ -28,7 +28,7 @@ const initializePdf = (i18n: I18nContextType) => {
     doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
     pageHeight = doc.internal.pageSize.getHeight();
     pageWidth = doc.internal.pageSize.getWidth();
-
+    
     // Set Font to Times New Roman
     doc.setFont('times', 'normal');
     
@@ -230,18 +230,16 @@ const createAppendixSection = () => {
 // --- EXPORTED FUNCTION ---
 export const generateLoanReportPdf = (
     i18n: I18nContextType,
-    detailedApplications: DetailedApplicationData[]
+    application: DetailedApplicationData | null
 ) => {
     initializePdf(i18n);
     
-    const latestApp = detailedApplications.length > 0 ? detailedApplications[detailedApplications.length - 1] : null;
-
     // Build PDF
-    createCoverPage(latestApp);
-    createApplicantInfoSection(latestApp);
-    createLoanRequestSection(latestApp);
-    createFinancialProfileSection(latestApp);
-    createCreditAssessmentSection(latestApp);
+    createCoverPage(application);
+    createApplicantInfoSection(application);
+    createLoanRequestSection(application);
+    createFinancialProfileSection(application);
+    createCreditAssessmentSection(application);
     finalY = checkPageBreak(finalY + 10); // Add space
     createLoanEligibilitySection();
     createEmiPlanSection();
