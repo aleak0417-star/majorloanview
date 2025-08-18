@@ -9,6 +9,7 @@ import { generateLoanReportPdf } from '@/lib/pdfUtils';
 import type { LoanDetails } from '@/lib/loanUtils';
 import type { DetailedApplicationData } from '@/types';
 import { FileDown, DownloadCloud, AlertTriangle } from 'lucide-react';
+import { DASHBOARD_METRICS, LOAN_TYPES, BANKS_DATA } from '@/constants/appConstants';
 
 export default function ReportPage() {
   const i18n = useI18n();
@@ -41,7 +42,13 @@ export default function ReportPage() {
   }, []);
 
   const handleDownloadPdf = () => {
-    generateLoanReportPdf(i18n, loanData, applicationData);
+    generateLoanReportPdf(i18n, {
+        metrics: DASHBOARD_METRICS,
+        loanTypes: LOAN_TYPES,
+        banks: BANKS_DATA,
+        loanCalculation: loanData,
+        application: applicationData
+    });
   };
 
   return (
@@ -57,7 +64,7 @@ export default function ReportPage() {
         <CardHeader>
           <CardTitle>{t('reportPage.generateTitle')}</CardTitle>
           <CardDescription>
-            {t('reportPage.description')}
+            {t('reportPage.description_v2')}
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center justify-center space-y-6 py-12">
@@ -65,12 +72,7 @@ export default function ReportPage() {
           
           {isDataLoaded && (
             <div className="text-center p-4 rounded-lg bg-secondary/70 max-w-md space-y-2">
-                {applicationData ? (
-                    <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v3_application')}</p>
-                ) : (
-                    <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v3_no_application')}</p>
-                )}
-
+                <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v4')}</p>
                 {loanData ? (
                     <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v1')}</p>
                 ) : (
@@ -79,12 +81,17 @@ export default function ReportPage() {
                         <p>{t('reportPage.infoText_v2')}</p>
                     </div>
                 )}
+                 {applicationData ? (
+                    <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v3_application')}</p>
+                ) : (
+                     <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v3_no_application')}</p>
+                )}
             </div>
           )}
 
           <Button onClick={handleDownloadPdf} size="lg" className="shadow-md hover:shadow-lg transition-shadow">
             <DownloadCloud className="mr-2 h-5 w-5" />
-            {loanData || applicationData ? t('reportPage.downloadButton_v1') : t('reportPage.downloadButton_v2')}
+            {t('reportPage.downloadButton_v1')}
           </Button>
         </CardContent>
       </Card>

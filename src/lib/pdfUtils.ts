@@ -3,34 +3,33 @@ import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import type { I18nContextType } from '@/contexts/I18nContext';
 import type { LoanDetails } from './loanUtils';
-import type { DetailedApplicationData } from '@/types';
+import type { DetailedApplicationData, Bank, LoanMetric, LoanType } from '@/types';
 
-type LoanReportData = (LoanDetails & { loanAmount: number; interestRate: number; loanTenureMonths: number; }) | null;
+type LoanCalculationData = (LoanDetails & { loanAmount: number; interestRate: number; loanTenureMonths: number; }) | null;
+
+interface ReportData {
+    metrics: LoanMetric[];
+    loanTypes: LoanType[];
+    banks: Bank[];
+    loanCalculation: LoanCalculationData;
+    application: DetailedApplicationData | null;
+}
+
 
 const PRIMARY_COLOR = '#008080';
 const HEADER_COLOR = '#2F4F4F';
 const TEXT_COLOR = '#333333';
 const BORDER_COLOR = '#CCCCCC';
 
-// Sample data for when no calculated data is available
-const createSampleLoanData = (): NonNullable<LoanReportData> => ({
-  loanAmount: 500000,
-  interestRate: 8.5,
-  loanTenureMonths: 60,
-  emi: 10258,
-  principal: 500000,
-  totalInterest: 115480,
-  totalPayment: 615480,
-});
 
-export const generateLoanReportPdf = (i18n: I18nContextType, loanCalculationData: LoanReportData, applicationData: DetailedApplicationData | null) => {
+export const generateLoanReportPdf = (i18n: I18nContextType, reportData: ReportData) => {
   const { t, formatNumber, formatDate } = i18n;
+  const { metrics, loanTypes, banks, loanCalculation, application } = reportData;
+
   const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
   const pageHeight = doc.internal.pageSize.getHeight();
   const pageWidth = doc.internal.pageSize.getWidth();
-  let finalY = 40;
-
-  const loanData = loanCalculationData || createSampleLoanData();
+  let finalY = 0;
 
   // --- HELPER FUNCTIONS ---
   const addHeaderFooter = () => {
@@ -67,125 +66,120 @@ export const generateLoanReportPdf = (i18n: I18nContextType, loanCalculationData
     doc.line(15, y + 2, pageWidth - 15, y + 2);
     return y + 10;
   };
+  
+  const checkPageBreak = (currentY: number) => {
+    if (currentY > pageHeight - 30) {
+        doc.addPage();
+        return 35;
+    }
+    return currentY;
+  }
 
-  const createTwoColumnTable = (data: Record<string, any>, y: number) => {
-     (doc as any).autoTable({
-        startY: y,
+  // --- START PDF GENERATION ---
+  
+  finalY = 35;
+
+  // --- DASHBOARD SUMMARY ---
+  finalY = addSectionTitle(t('pdf.dashboardSummary.title'), finalY);
+  const metricsBody = metrics.map(metric => {
+      let value = typeof metric.value === 'number' 
+        ? formatNumber(metric.value, metric.currency ? { style: 'currency', currency: metric.currency, minimumFractionDigits: 0 } : {})
+        : metric.value;
+      if (metric.percentage) value = `${value}%`;
+      return [t(metric.labelKey), value];
+  });
+   (doc as any).autoTable({
+        startY: finalY,
         theme: 'plain',
-        body: Object.entries(data).map(([key, value]) => [t(key), value || 'N/A']),
+        body: metricsBody,
         styles: { fontSize: 9, cellPadding: 1.5, textColor: TEXT_COLOR },
         columnStyles: { 0: { fontStyle: 'bold', cellWidth: 50 } },
     });
-    return (doc as any).lastAutoTable.finalY + 5;
-  }
+  finalY = (doc as any).lastAutoTable.finalY + 10;
+  
+  finalY = checkPageBreak(finalY);
 
-  // --- LOAN APPLICATION SUMMARY ---
-  if (applicationData) {
+
+  // --- LOAN CALCULATION SUMMARY ---
+  if (loanCalculation) {
+    finalY = addSectionTitle(t('pdf.loanCalculation.title'), finalY);
+    const calculationBody = [
+        [t('pdf.loanSummary.loanAmount'), formatNumber(loanCalculation.loanAmount, { style: 'currency', currency: 'INR' })],
+        [t('pdf.loanSummary.interestRate'), `${formatNumber(loanCalculation.interestRate, { minimumFractionDigits: 2 })}%`],
+        [t('pdf.loanSummary.tenure'), `${loanCalculation.loanTenureMonths} ${t('pdf.months')}`],
+        [t('pdf.loanSummary.monthlyEMI'), formatNumber(loanCalculation.emi, { style: 'currency', currency: 'INR' })],
+        [t('pdf.loanSummary.totalInterest'), formatNumber(loanCalculation.totalInterest, { style: 'currency', currency: 'INR' })],
+        [t('pdf.loanSummary.totalPayment'), formatNumber(loanCalculation.totalPayment, { style: 'currency', currency: 'INR' })]
+    ];
+     (doc as any).autoTable({
+        startY: finalY,
+        theme: 'grid',
+        headStyles: { fillColor: HEADER_COLOR, textColor: 255, fontSize: 10 },
+        body: calculationBody,
+        columnStyles: { 0: { fontStyle: 'bold', cellWidth: 70 } },
+    });
+    finalY = (doc as any).lastAutoTable.finalY + 10;
+  }
+  
+  finalY = checkPageBreak(finalY);
+  
+
+  // --- APPLICATION SUMMARY ---
+  if (application) {
     finalY = addSectionTitle(t('pdf.applicationSummary.title'), finalY);
-    
-    // Personal Details
-    finalY = createTwoColumnTable({
-      'applicationForm.sections.personalDetails.fullName': applicationData.personalDetails.fullName,
-      'applicationForm.sections.personalDetails.dob': applicationData.personalDetails.dob,
-      'applicationForm.sections.personalDetails.phone': applicationData.personalDetails.phone,
-      'applicationForm.sections.personalDetails.email': applicationData.personalDetails.email,
-      'applicationForm.sections.personalDetails.currentAddress': applicationData.personalDetails.currentAddress,
-    }, finalY);
-
-    // Loan Requirement
-     finalY = createTwoColumnTable({
-      'applicationForm.sections.loanRequirement.purpose': applicationData.loanRequirement.purpose,
-      'applicationForm.sections.loanRequirement.amount': applicationData.loanRequirement.amount,
-      'applicationForm.sections.loanRequirement.repaymentPeriod': applicationData.loanRequirement.repaymentPeriod,
-    }, finalY);
-
-    finalY += 5; // Add extra space before next section
+    const applicationBody = [
+        [t('applicationForm.sections.personalDetails.fullName'), application.personalDetails.fullName],
+        [t('applicationForm.sections.personalDetails.phone'), application.personalDetails.phone],
+        [t('applicationForm.sections.personalDetails.email'), application.personalDetails.email],
+        [t('applicationForm.sections.loanRequirement.purpose'), application.loanRequirement.purpose],
+        [t('applicationForm.sections.loanRequirement.amount'), application.loanRequirement.amount],
+    ];
+     (doc as any).autoTable({
+        startY: finalY,
+        theme: 'plain',
+        body: applicationBody,
+        styles: { fontSize: 9, cellPadding: 1.5, textColor: TEXT_COLOR },
+        columnStyles: { 0: { fontStyle: 'bold', cellWidth: 50 } },
+    });
+    finalY = (doc as any).lastAutoTable.finalY + 10;
   }
+  
+  finalY = checkPageBreak(finalY);
 
-  // --- KEY FACTS STATEMENT ---
-  doc.setFontSize(16);
-  doc.setFont('helvetica', 'bold');
-  doc.setTextColor(PRIMARY_COLOR);
-  doc.text(t('pdf.keyFacts.title'), pageWidth / 2, finalY, { align: 'center' });
-  finalY += 8;
-
-  const keyFactsBody = [
-    [t('pdf.loanSummary.loanAmount'), formatNumber(loanData.loanAmount, { style: 'currency', currency: 'INR' })],
-    [t('pdf.loanSummary.interestRate'), `${formatNumber(loanData.interestRate, { minimumFractionDigits: 2 })}%`],
-    [t('pdf.loanSummary.tenure'), `${loanData.loanTenureMonths / 12} ${t('pdf.years')}`],
-    [t('pdf.loanSummary.monthlyEMI', { currency: 'INR' }), formatNumber(loanData.emi, { style: 'currency', currency: 'INR' })],
-    [t('pdf.loanSummary.totalInterest', { currency: 'INR' }), formatNumber(loanData.totalInterest, { style: 'currency', currency: 'INR' })],
-    [t('pdf.loanSummary.totalPayment', { currency: 'INR' }), formatNumber(loanData.totalPayment, { style: 'currency', currency: 'INR' })]
-  ];
-
-  (doc as any).autoTable({
-    startY: finalY,
-    theme: 'plain',
-    styles: { fontSize: 10, cellPadding: 2, textColor: TEXT_COLOR },
-    headStyles: { fontStyle: 'bold', textColor: HEADER_COLOR },
-    body: keyFactsBody,
-    columnStyles: { 0: { fontStyle: 'bold' } },
-  });
-  finalY = (doc as any).lastAutoTable.finalY + 15;
-
-
-  // --- AMORTIZATION SCHEDULE ---
-  doc.addPage();
-  finalY = 40;
-  finalY = addSectionTitle(t('pdf.paymentPlan.title'), finalY);
-
-  const scheduleBody: (string | number)[][] = [];
-  let balance = loanData.loanAmount;
-  const monthlyRate = loanData.interestRate / 12 / 100;
-
-  for (let i = 1; i <= loanData.loanTenureMonths; i++) {
-    const interestPayment = balance * monthlyRate;
-    const principalPayment = loanData.emi - interestPayment;
-    balance -= principalPayment;
-    scheduleBody.push([
-      i,
-      formatNumber(principalPayment, { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }),
-      formatNumber(interestPayment, { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }),
-      formatNumber(Math.max(0, balance), { style: 'currency', currency: 'INR', minimumFractionDigits: 0 }),
-    ]);
-  }
-
+  // --- LOAN TYPES ---
+  finalY = addSectionTitle(t('pdf.interestRates.title'), finalY);
   (doc as any).autoTable({
     startY: finalY,
     theme: 'grid',
     headStyles: { fillColor: HEADER_COLOR, textColor: 255, fontSize: 10 },
     bodyStyles: { fontSize: 9 },
-    head: [[
-      `#`,
-      t('pdf.paymentPlan.principal', { currency: 'INR' }),
-      t('pdf.paymentPlan.interest', { currency: 'INR' }),
-      t('pdf.paymentPlan.balance', { currency: 'INR' })
-    ]],
-    body: scheduleBody,
+    head: [[t('interestRatesPage.loanCategory'), t('interestRatesPage.rate')]],
+    body: loanTypes.map(lt => [t(lt.nameKey), `${formatNumber(lt.interestRate)}%`]),
+  });
+  finalY = (doc as any).lastAutoTable.finalY + 10;
+  
+  // --- BANK OFFERINGS ---
+  if (finalY > pageHeight - 60) {
+      doc.addPage();
+      finalY = 35;
+  }
+  
+  finalY = addSectionTitle(t('pdf.bankOfferings.title'), finalY);
+  const bankOfferingsBody = banks.flatMap(bank => 
+    bank.loanProducts.map(product => {
+        const loanType = loanTypes.find(lt => lt.id === product.loanTypeId);
+        return [bank.name, loanType ? t(loanType.nameKey) : product.loanTypeId, `${formatNumber(product.interestRate, {minimumFractionDigits: 2})}%`];
+    })
+  );
+  (doc as any).autoTable({
+    startY: finalY,
+    theme: 'striped',
+    headStyles: { fillColor: HEADER_COLOR, textColor: 255, fontSize: 10 },
+    bodyStyles: { fontSize: 9 },
+    head: [[t('dashboard.bankLoanRates.bankName'), t('dashboard.bankLoanRates.loanType'), t('dashboard.bankLoanRates.interestRate')]],
+    body: bankOfferingsBody,
   });
 
-  // --- DISCLAIMERS AND SUPPORT ---
-  finalY = (doc as any).lastAutoTable.finalY;
-  if (pageHeight - finalY < 50) { // Check if there's enough space
-    doc.addPage();
-    finalY = 40;
-  } else {
-    finalY += 15;
-  }
-
-  finalY = addSectionTitle(t('pdf.disclaimers.title'), finalY);
-  doc.setFontSize(9);
-  doc.setFont('helvetica', 'normal');
-  doc.setTextColor(TEXT_COLOR);
-  const disclaimerText = doc.splitTextToSize(`${t('pdf.disclaimers.discrepancy')}\n\n${t('pdf.disclaimers.fraudWarning')}`, pageWidth - 30);
-  doc.text(disclaimerText, 15, finalY);
-  finalY += disclaimerText.length * 4 + 5;
-
-  doc.setFont('helvetica', 'bold');
-  doc.text(t('pdf.support.title'), 15, finalY);
-  finalY += 5;
-  doc.setFont('helvetica', 'normal');
-  doc.text(`${t('pdf.support.helpline')}: 1-800-LOAN-VIEW`, 15, finalY);
 
   // --- FINALIZATION ---
   addHeaderFooter();
