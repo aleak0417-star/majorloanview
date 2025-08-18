@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { generateLoanReportPdf } from '@/lib/pdfUtils';
 import type { LoanDetails } from '@/lib/loanUtils';
-import type { DetailedApplicationData } from '@/types';
+import type { DetailedApplicationData, SimpleApplicationData } from '@/types';
 import { FileDown, DownloadCloud, AlertTriangle } from 'lucide-react';
 import { DASHBOARD_METRICS, LOAN_TYPES, BANKS_DATA } from '@/constants/appConstants';
 
@@ -15,7 +15,8 @@ export default function ReportPage() {
   const i18n = useI18n();
   const { t } = i18n;
   const [loanData, setLoanData] = useState<(LoanDetails & { loanAmount: number; interestRate: number; loanTenureMonths: number; }) | null>(null);
-  const [applicationData, setApplicationData] = useState<DetailedApplicationData | null>(null);
+  const [detailedApplications, setDetailedApplications] = useState<DetailedApplicationData[]>([]);
+  const [simpleApplications, setSimpleApplications] = useState<SimpleApplicationData[]>([]);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
 
   useEffect(() => {
@@ -26,16 +27,18 @@ export default function ReportPage() {
         setLoanData(JSON.parse(savedLoanData));
       }
 
-      // Load the most recent application data
-      const savedApplications: DetailedApplicationData[] = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
-      if (savedApplications.length > 0) {
-        setApplicationData(savedApplications[savedApplications.length - 1]); // Get the last one
-      }
+      // Load all saved applications
+      const savedDetailed: DetailedApplicationData[] = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
+      setDetailedApplications(savedDetailed);
+      
+      const savedSimple: SimpleApplicationData[] = JSON.parse(localStorage.getItem('simpleApplications') || '[]');
+      setSimpleApplications(savedSimple);
 
     } catch (error) {
       console.error("Failed to load data from local storage:", error);
       setLoanData(null);
-      setApplicationData(null);
+      setDetailedApplications([]);
+      setSimpleApplications([]);
     } finally {
       setIsDataLoaded(true);
     }
@@ -47,7 +50,8 @@ export default function ReportPage() {
         loanTypes: LOAN_TYPES,
         banks: BANKS_DATA,
         loanCalculation: loanData,
-        application: applicationData
+        detailedApplications: detailedApplications,
+        simpleApplications: simpleApplications
     });
   };
 
@@ -81,8 +85,8 @@ export default function ReportPage() {
                         <p>{t('reportPage.infoText_v2')}</p>
                     </div>
                 )}
-                 {applicationData ? (
-                    <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v3_application')}</p>
+                 {detailedApplications.length > 0 || simpleApplications.length > 0 ? (
+                    <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v3_application_plural', { count: detailedApplications.length + simpleApplications.length })}</p>
                 ) : (
                      <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v3_no_application')}</p>
                 )}

@@ -239,8 +239,6 @@
     "monthlyEMI": "Monthly EMI",
     "enterAllDetails": "Please enter Loan Amount, Tenure, and select/enter an Interest Rate.",
     "clickToCalculateEMI": "Click 'Calculate' to see the monthly payment and save for your report.",
-    "usingSelectedRate": "Using selected loan type rate: {{rate}}%",
-    "selectOrEnterRate": "Select a loan type from the table above or enter an interest rate manually.",
     "calculateEMIButton": "Calculate & Save for Report",
     "emiDetails": "Repayment Summary",
     "loanRepaymentBreakdown": "Loan Repayment Breakdown",
@@ -277,6 +275,7 @@
     "infoText_v1": "The report will use loan details you last calculated on the 'Compare Loans' page.",
     "infoText_v2": "No loan data calculated yet. Please go to the 'Compare Loans' page to calculate your EMI. The report will be generated using sample data.",
     "infoText_v3_application": "It will also include details from your most recently saved detailed application.",
+    "infoText_v3_application_plural": "It will also include details from your {{count}} saved applications.",
     "infoText_v3_no_application": "No detailed application has been saved yet. You can save one from the 'Detailed Application' page.",
     "infoText_v4": "This report is a real-time summary of the data across all sections of the application.",
     "downloadButton_v1": "Download Your Loan Report",
@@ -308,7 +307,8 @@
         "title": "Bank Loan Offerings"
     },
     "applicationSummary": {
-      "title": "Most Recent Application Summary"
+      "title": "Most Recent Application Summary",
+      "title_plural": "Application Summaries"
     },
     "keyFacts": {
       "title": "Key Facts Statement"

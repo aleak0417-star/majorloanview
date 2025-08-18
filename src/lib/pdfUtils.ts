@@ -3,7 +3,7 @@ import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import type { I18nContextType } from '@/contexts/I18nContext';
 import type { LoanDetails } from './loanUtils';
-import type { DetailedApplicationData, Bank, LoanMetric, LoanType } from '@/types';
+import type { DetailedApplicationData, Bank, LoanMetric, LoanType, SimpleApplicationData } from '@/types';
 
 type LoanCalculationData = (LoanDetails & { loanAmount: number; interestRate: number; loanTenureMonths: number; }) | null;
 
@@ -12,9 +12,9 @@ interface ReportData {
     loanTypes: LoanType[];
     banks: Bank[];
     loanCalculation: LoanCalculationData;
-    application: DetailedApplicationData | null;
+    detailedApplications: DetailedApplicationData[];
+    simpleApplications: SimpleApplicationData[];
 }
-
 
 const PRIMARY_COLOR = '#008080';
 const HEADER_COLOR = '#2F4F4F';
@@ -24,7 +24,7 @@ const BORDER_COLOR = '#CCCCCC';
 
 export const generateLoanReportPdf = (i18n: I18nContextType, reportData: ReportData) => {
   const { t, formatNumber, formatDate } = i18n;
-  const { metrics, loanTypes, banks, loanCalculation, application } = reportData;
+  const { metrics, loanTypes, banks, loanCalculation, detailedApplications, simpleApplications } = reportData;
 
   const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
   const pageHeight = doc.internal.pageSize.getHeight();
@@ -79,42 +79,77 @@ export const generateLoanReportPdf = (i18n: I18nContextType, reportData: ReportD
   
   finalY = 35;
 
-  // --- APPLICATION SUMMARY (FIRST PAGE) ---
-  if (application) {
-    finalY = addSectionTitle(t('pdf.applicationSummary.title'), finalY);
+  // --- APPLICATION SUMMARIES ---
+  if (simpleApplications.length > 0 || detailedApplications.length > 0) {
+    finalY = addSectionTitle(t('pdf.applicationSummary.title_plural'), finalY);
+    
+    // Simple Applications
+    if (simpleApplications.length > 0) {
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(TEXT_COLOR);
+        doc.text(t('viewApplications.simpleApplications'), 15, finalY);
+        finalY += 6;
 
-    const addSubSection = (titleKey: string, data: [string, string | undefined][]) => {
-        (doc as any).autoTable({
-            startY: finalY,
-            theme: 'plain',
-            head: [[{ content: t(titleKey), styles: { fontStyle: 'bold', fillColor: '#F0F0F0', textColor: TEXT_COLOR } }]],
-            body: data.filter(([, value]) => value), // Filter out empty values
-            styles: { fontSize: 9, cellPadding: 1.5, textColor: TEXT_COLOR },
-            columnStyles: { 0: { fontStyle: 'bold', cellWidth: 50 } },
+        simpleApplications.forEach((app, index) => {
+             const body = [
+                [t('loanApplication.personalDetailsForm.fullName'), app.personalDetails.fullName],
+                [t('loanApplication.selectLoanType'), app.loanType],
+                [t('loanApplication.incomeDetailsForm.monthlyIncome'), formatNumber(app.incomeDetails.monthlyIncome, { style: 'currency', currency: 'INR' })],
+                [t('viewApplications.submittedOn'), formatDate(new Date(app.submissionDate))],
+            ];
+            (doc as any).autoTable({
+                startY: finalY,
+                theme: 'plain',
+                body: body,
+                styles: { fontSize: 9, cellPadding: 1.5, textColor: TEXT_COLOR },
+                columnStyles: { 0: { fontStyle: 'bold', cellWidth: 50 } },
+                margin: { left: 15 }
+            });
+            finalY = (doc as any).lastAutoTable.finalY + 3;
+            if (index < simpleApplications.length - 1) {
+                doc.setDrawColor(BORDER_COLOR);
+                doc.line(15, finalY, pageWidth - 15, finalY);
+                finalY += 3;
+            }
+             finalY = checkPageBreak(finalY + 10);
         });
-        finalY = (doc as any).lastAutoTable.finalY + 2; // Add a small gap
-    };
-
-    addSubSection('applicationForm.sections.personalDetails.title', [
-        [t('applicationForm.sections.personalDetails.fullName'), application.personalDetails.fullName],
-        [t('applicationForm.sections.personalDetails.fatherHusbandName'), application.personalDetails.fatherHusbandName],
-        [t('applicationForm.sections.personalDetails.dob'), application.personalDetails.dob],
-        [t('applicationForm.sections.personalDetails.phone'), application.personalDetails.phone],
-        [t('applicationForm.sections.personalDetails.email'), application.personalDetails.email],
-        [t('applicationForm.sections.personalDetails.currentAddress'), application.personalDetails.currentAddress],
-    ]);
-
-    addSubSection('applicationForm.sections.employmentIncome.title', [
-        [t('applicationForm.sections.employmentIncome.occupation'), application.employmentIncome.occupation],
-        [t('applicationForm.sections.employmentIncome.monthlyIncome'), application.employmentIncome.monthlyIncome],
-    ]);
+        finalY += 5;
+    }
     
-    addSubSection('applicationForm.sections.loanRequirement.title', [
-        [t('applicationForm.sections.loanRequirement.purpose'), application.loanRequirement.purpose],
-        [t('applicationForm.sections.loanRequirement.amount'), application.loanRequirement.amount],
-        [t('applicationForm.sections.loanRequirement.repaymentPeriod'), application.loanRequirement.repaymentPeriod],
-    ]);
-    
+    // Detailed Applications
+    if (detailedApplications.length > 0) {
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'bold');
+        doc.setTextColor(TEXT_COLOR);
+        doc.text(t('viewApplications.detailedApplications'), 15, finalY);
+        finalY += 6;
+
+        detailedApplications.forEach((app, index) => {
+            const body = [
+                [t('applicationForm.sections.personalDetails.fullName'), app.personalDetails.fullName],
+                [t('applicationForm.sections.loanRequirement.purpose'), app.loanRequirement.purpose],
+                [t('applicationForm.sections.loanRequirement.amount'), app.loanRequirement.amount],
+                [t('viewApplications.submittedOn'), formatDate(new Date(app.submissionDate))],
+            ];
+             (doc as any).autoTable({
+                startY: finalY,
+                theme: 'plain',
+                body: body,
+                styles: { fontSize: 9, cellPadding: 1.5, textColor: TEXT_COLOR },
+                columnStyles: { 0: { fontStyle: 'bold', cellWidth: 50 } },
+                margin: { left: 15 }
+            });
+            finalY = (doc as any).lastAutoTable.finalY + 3;
+            if (index < detailedApplications.length - 1) {
+                doc.setDrawColor(BORDER_COLOR);
+                doc.line(15, finalY, pageWidth - 15, finalY);
+                finalY += 3;
+            }
+             finalY = checkPageBreak(finalY + 10);
+        });
+    }
+
     doc.addPage();
     finalY = 35;
   }
