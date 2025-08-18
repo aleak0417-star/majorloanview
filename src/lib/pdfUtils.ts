@@ -29,7 +29,7 @@ const initializePdf = (i18n: I18nContextType) => {
     pageHeight = doc.internal.pageSize.getHeight();
     pageWidth = doc.internal.pageSize.getWidth();
 
-    // Set Font
+    // Set Font to Times New Roman
     doc.setFont('times', 'normal');
     
     finalY = 0; // Reset Y position
@@ -72,73 +72,76 @@ const addSectionHeader = (title: string, shape: 'rectangle' | 'square' | 'circle
     return finalY;
 };
 
-const addKeyValuePairs = (data: [string, string][], yPos: number) => {
+const addKeyValuePairs = (data: [string, string][], yPos: number, columns: 1 | 2 = 2) => {
     finalY = checkPageBreak(yPos);
     doc.setFontSize(11);
     doc.setFont('times', 'normal');
     doc.setTextColor(TEXT_COLOR);
 
     let currentX = PAGE_MARGIN;
-    const itemWidth = (pageWidth - (PAGE_MARGIN * 2)) / 2; // Two columns
+    const itemWidth = (pageWidth - (PAGE_MARGIN * 2)) / columns;
 
     data.forEach(([key, value], index) => {
-        if (index > 0 && index % 2 === 0) {
-            finalY = checkPageBreak(finalY + 12);
-            currentX = PAGE_MARGIN;
+        if (columns === 2) {
+            if (index > 0 && index % 2 === 0) {
+                finalY = checkPageBreak(finalY + 7);
+                currentX = PAGE_MARGIN;
+            }
+        } else {
+             if (index > 0) {
+                finalY = checkPageBreak(finalY + 7);
+             }
         }
 
         doc.setFont('times', 'bold');
+        const keyWidth = doc.getTextWidth(`${key}: `);
         doc.text(`${key}:`, currentX, finalY);
+
         doc.setFont('times', 'normal');
-        doc.text(value || 'N/A', currentX + 35, finalY);
+        doc.text(value || 'N/A', currentX + keyWidth + 1, finalY);
         
-        currentX += itemWidth;
+        if (columns === 2) {
+            currentX += itemWidth;
+        }
     });
 
     finalY += 12;
     return finalY;
 };
 
+
 // --- SECTION GENERATORS ---
 
 const createCoverPage = (app: DetailedApplicationData | null) => {
-    doc.setFillColor(PRIMARY_COLOR);
-    doc.rect(0, 0, pageWidth, 50, 'F');
+    finalY = addSectionHeader(t('pdf.report.sectionTitles.coverPage'), 'rectangle', PAGE_MARGIN + 10);
     
-    doc.setFont('times', 'bold');
     doc.setFontSize(24);
-    doc.setTextColor('#FFFFFF');
-    doc.text(t('pdf.report.mainTitle'), pageWidth / 2, 25, { align: 'center' });
-
-    doc.setFontSize(12);
-    doc.setTextColor('#E0E0E0');
-    doc.text(t('pdf.report.bankName'), pageWidth / 2, 35, { align: 'center' });
-
-    // Applicant Details Box
-    finalY = 70;
-    doc.setDrawColor(PRIMARY_COLOR);
-    doc.setLineWidth(0.5);
-    doc.rect(PAGE_MARGIN, finalY, pageWidth - (PAGE_MARGIN * 2), 40);
-
+    doc.setFont('times', 'bold');
     doc.setTextColor(TEXT_COLOR);
-    doc.setFont('times', 'normal');
-    doc.setFontSize(12);
+    doc.text(t('pdf.report.mainTitle'), pageWidth / 2, finalY + 10, { align: 'center' });
+
+    finalY += 20;
 
     const applicantName = app ? app.personalDetails.fullName : t('pdf.report.sampleData');
     const submissionDate = app ? formatDate(new Date(app.submissionDate)) : formatDate(new Date());
-    
-    doc.text(`${t('pdf.report.applicantName')}: ${applicantName}`, PAGE_MARGIN + 5, finalY + 10);
-    doc.text(`${t('pdf.report.applicantId')}: APP-001`, PAGE_MARGIN + 5, finalY + 20);
-    doc.text(`${t('pdf.report.date')}: ${submissionDate}`, PAGE_MARGIN + 5, finalY + 30);
-    
+
+    const coverDetails: [string, string][] = [
+      [t('pdf.report.bankNameLabel'), t('pdf.report.bankName')],
+      [t('pdf.report.applicantName'), applicantName],
+      [t('pdf.report.applicantId'), 'APP-001'],
+      [t('pdf.report.date'), submissionDate],
+    ];
+
+    addKeyValuePairs(coverDetails, finalY, 1);
     doc.addPage();
     finalY = PAGE_MARGIN + 10;
 };
 
 const createApplicantInfoSection = (app: DetailedApplicationData | null) => {
-    finalY = addSectionHeader(t('pdf.report.applicantInfoTitle'), 'rectangle', finalY);
+    finalY = addSectionHeader(t('pdf.report.sectionTitles.applicantInfo'), 'rectangle', finalY);
     addKeyValuePairs([
         [t('applicationForm.sections.personalDetails.fullName'), app?.personalDetails.fullName ?? 'John Doe'],
+        [t('applicationForm.sections.personalDetails.dob'), app?.personalDetails.dob ?? '01/01/1990'],
         [t('applicationForm.sections.personalDetails.phone'), app?.personalDetails.phone ?? 'N/A'],
         [t('applicationForm.sections.personalDetails.email'), app?.personalDetails.email ?? 'N/A'],
         [t('applicationForm.sections.personalDetails.currentAddress'), app?.personalDetails.currentAddress ?? 'N/A'],
@@ -148,7 +151,7 @@ const createApplicantInfoSection = (app: DetailedApplicationData | null) => {
 };
 
 const createLoanRequestSection = (app: DetailedApplicationData | null) => {
-    finalY = addSectionHeader(t('pdf.report.loanRequestTitle'), 'square', finalY);
+    finalY = addSectionHeader(t('pdf.report.sectionTitles.loanRequest'), 'square', finalY);
     addKeyValuePairs([
         [t('applicationForm.sections.loanRequirement.loanType'), app?.loanRequirement.loanType ?? 'Home Loan'],
         [t('applicationForm.sections.loanRequirement.amount'), formatNumber(Number(app?.loanRequirement.amount || 5000000), { style: 'currency', currency: 'INR' })],
@@ -158,7 +161,7 @@ const createLoanRequestSection = (app: DetailedApplicationData | null) => {
 };
 
 const createFinancialProfileSection = (app: DetailedApplicationData | null) => {
-    finalY = addSectionHeader(t('pdf.report.financialProfileTitle'), 'square', finalY);
+    finalY = addSectionHeader(t('pdf.report.sectionTitles.financialProfile'), 'square', finalY);
     addKeyValuePairs([
         [t('applicationForm.sections.employmentIncome.monthlyIncome'), formatNumber(Number(app?.employmentIncome.monthlyIncome || 100000), { style: 'currency', currency: 'INR' })],
         [t('applicationForm.sections.financialPosition.liabilities'), formatNumber(Number(app?.financialPosition.liabilities || 20000), { style: 'currency', currency: 'INR' })],
@@ -168,7 +171,7 @@ const createFinancialProfileSection = (app: DetailedApplicationData | null) => {
 };
 
 const createCreditAssessmentSection = (app: DetailedApplicationData | null) => {
-    finalY = addSectionHeader(t('pdf.report.creditAssessmentTitle'), 'circle', finalY);
+    finalY = addSectionHeader(t('pdf.report.sectionTitles.creditAssessment'), 'circle', finalY);
     addKeyValuePairs([
         [t('applicationForm.sections.creditworthiness.creditScore'), app?.creditworthiness.creditScore ?? '780'],
         [t('pdf.report.loanHistory'), '1 Auto Loan (Closed), 1 Credit Card'],
@@ -177,7 +180,7 @@ const createCreditAssessmentSection = (app: DetailedApplicationData | null) => {
 };
 
 const createLoanEligibilitySection = () => {
-    finalY = addSectionHeader(t('pdf.report.loanEligibilityTitle'), 'rectangle', finalY);
+    finalY = addSectionHeader(t('pdf.report.sectionTitles.loanEligibility'), 'rectangle', finalY);
     addKeyValuePairs([
         [t('pdf.report.eligibleAmount'), formatNumber(5000000, { style: 'currency', currency: 'INR' })],
         [t('pdf.report.approvedTenure'), `240 ${t('pdf.months')}`],
@@ -186,7 +189,7 @@ const createLoanEligibilitySection = () => {
 };
 
 const createEmiPlanSection = () => {
-    finalY = addSectionHeader(t('pdf.report.emiPlanTitle'), 'square', finalY);
+    finalY = addSectionHeader(t('pdf.report.sectionTitles.emiPlan'), 'square', finalY);
      addKeyValuePairs([
         [t('pdf.loanSummary.monthlyEMI'), formatNumber(43391, { style: 'currency', currency: 'INR' })],
         [t('pdf.loanSummary.totalInterest'), formatNumber(5413840, { style: 'currency', currency: 'INR' })],
@@ -198,7 +201,7 @@ const createEmiPlanSection = () => {
 };
 
 const createRiskAssessmentSection = () => {
-    finalY = addSectionHeader(t('pdf.report.riskAssessmentTitle'), 'circle', finalY);
+    finalY = addSectionHeader(t('pdf.report.sectionTitles.riskAssessment'), 'circle', finalY);
      addKeyValuePairs([
         [t('pdf.report.riskLevel'), 'Low'],
         [t('pdf.report.keyFactors'), 'High Credit Score, Stable Income'],
@@ -206,7 +209,7 @@ const createRiskAssessmentSection = () => {
 };
 
 const createRecommendationSection = () => {
-    finalY = addSectionHeader(t('pdf.report.recommendationTitle'), 'rectangle', finalY);
+    finalY = addSectionHeader(t('pdf.report.sectionTitles.recommendation'), 'rectangle', finalY);
      addKeyValuePairs([
         [t('pdf.report.loanStatus'), 'Approved'],
         [t('pdf.report.officerComments'), 'Applicant meets all criteria.'],
@@ -215,7 +218,7 @@ const createRecommendationSection = () => {
 };
 
 const createAppendixSection = () => {
-    finalY = addSectionHeader(t('pdf.report.appendixTitle'), 'rectangle', finalY);
+    finalY = addSectionHeader(t('pdf.report.sectionTitles.appendix'), 'rectangle', finalY);
     doc.setFontSize(11);
     doc.setFont('times', 'normal');
     doc.setTextColor(TEXT_COLOR);
