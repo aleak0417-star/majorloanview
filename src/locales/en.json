@@ -270,16 +270,13 @@
   "reportPage": {
     "title": "Download Loan Report",
     "generateTitle": "Generate Loan Report",
-    "description": "Generate a PDF report based on your calculated loan data from the 'Compare Loans' page and your latest detailed application.",
     "description_v2": "Generate a real-time PDF report summarizing all key data from across the application.",
     "infoText_v1": "The report will use loan details you last calculated on the 'Compare Loans' page.",
-    "infoText_v2": "No loan data calculated yet. Please go to the 'Compare Loans' page to calculate your EMI. The report will be generated using sample data.",
-    "infoText_v3_application": "It will also include details from your most recently saved detailed application.",
-    "infoText_v3_application_plural": "It will also include details from your {{count}} saved applications.",
-    "infoText_v3_no_application": "No detailed application has been saved yet. You can save one from the 'Detailed Application' page.",
+    "infoText_v2_no_calc": "No loan data calculated yet. Go to 'Compare Loans' to calculate your EMI to include it in the report.",
+    "infoText_v3_application_plural": "It will also include summaries of your {{count}} saved applications.",
+    "infoText_v3_no_application": "No application has been saved yet.",
     "infoText_v4": "This report is a real-time summary of the data across all sections of the application.",
-    "downloadButton_v1": "Download Your Loan Report",
-    "downloadButton_v2": "Download Sample Report"
+    "downloadButton_v1": "Download Your Loan Report"
   },
   "footer": {
     "copyRight": "© {{year}} LoanView. All rights reserved."
@@ -290,28 +287,37 @@
     "positiveNumber": "Must be a positive number."
   },
   "pdf": {
+    "reportTitle": "Comprehensive Loan Report",
     "reportGenerated": "Report Generated on",
     "page": "Page",
     "years": "Years",
     "months": "Months",
     "dashboardSummary": {
-        "title": "Dashboard Summary"
+      "title": "Dashboard Summary"
+    },
+    "applicationPortfolio": {
+      "title": "Application Portfolio"
     },
     "loanCalculation": {
-        "title": "Loan Calculation Scenario"
+      "title": "Loan Calculation Scenario"
+    },
+    "marketRates": {
+      "title": "Market Rates & Offerings"
     },
     "interestRates": {
-        "title": "Standard Loan Interest Rates"
+      "title": "Standard Loan Interest Rates"
     },
     "bankOfferings": {
-        "title": "Bank Loan Offerings"
+      "title": "Bank Loan Offerings"
     },
     "applicationSummary": {
       "title": "Most Recent Application Summary",
       "title_plural": "Application Summaries"
     },
     "keyFacts": {
-      "title": "Key Facts Statement"
+      "title": "Key Facts Statement",
+      "subTitle": "This statement summarizes the details of the most recent detailed application saved.",
+      "applicationDate": "Application Date: {{date}}"
     },
     "loanSummary": {
       "title": "Loan Summary",

@@ -80,9 +80,9 @@ export default function ReportPage() {
                 {loanData ? (
                     <p className="text-sm text-secondary-foreground">{t('reportPage.infoText_v1')}</p>
                 ) : (
-                    <div className="flex items-center gap-2 text-sm text-secondary-foreground">
+                    <div className="flex items-center justify-center gap-2 text-sm text-secondary-foreground">
                         <AlertTriangle className="h-5 w-5 text-yellow-600 dark:text-yellow-400" />
-                        <p>{t('reportPage.infoText_v2')}</p>
+                        <p>{t('reportPage.infoText_v2_no_calc')}</p>
                     </div>
                 )}
                  {detailedApplications.length > 0 || simpleApplications.length > 0 ? (
