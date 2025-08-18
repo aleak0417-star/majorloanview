@@ -182,14 +182,14 @@
         "title": "2. Employment & Income Details",
         "occupation": "Occupation",
         "employerName": "Employer/Business Name",
-        "monthlyIncome": "Monthly Income (Last 6 months avg)",
+        "monthlyIncome": "Monthly Income",
         "additionalIncome": "Additional Income Sources",
-        "proofOfIncome": "Proof of Income (Upload)"
+        "proofOfIncome": "Proof of Income"
       },
       "financialPosition": {
         "title": "3. Financial Position",
-        "assets": "Assets Owned (Land, House, Livestock, Savings)",
-        "liabilities": "Liabilities (Existing Loans, Monthly Debts)",
+        "assets": "Assets Owned (Land, House, etc.)",
+        "liabilities": "Liabilities (Existing Loans)",
         "netWorth": "Net Worth (Assets - Liabilities)"
       },
       "bankDetails": {
@@ -270,12 +270,7 @@
   "reportPage": {
     "title": "Download Loan Report",
     "generateTitle": "Generate Loan Report",
-    "description_v2": "Generate a real-time PDF report summarizing all key data from across the application.",
-    "infoText_v1": "The report will use loan details you last calculated on the 'Compare Loans' page.",
-    "infoText_v2_no_calc": "No loan data calculated yet. Go to 'Compare Loans' to calculate your EMI to include it in the report.",
-    "infoText_v3_application_plural": "It will also include summaries of your {{count}} saved applications.",
-    "infoText_v3_no_application": "No application has been saved yet.",
-    "infoText_v4": "This report is a real-time summary of the data across all sections of the application.",
+    "description_v2": "Generate a PDF report based on your latest detailed application.",
     "downloadButton_v1": "Download Your Loan Report"
   },
   "footer": {
@@ -287,6 +282,37 @@
     "positiveNumber": "Must be a positive number."
   },
   "pdf": {
+    "report": {
+        "mainTitle": "Bank Loan Application Report",
+        "bankName": "LoanView Financial Services",
+        "applicantName": "Applicant Name",
+        "applicantId": "Applicant ID",
+        "date": "Date",
+        "sampleData": "Sample Data (No application submitted)",
+        "infoText": "The report will be generated based on the latest 'Detailed Application' submitted. If no application is found, sample data will be used.",
+        "applicantInfoTitle": "2. Applicant Information",
+        "loanRequestTitle": "3. Loan Request Summary",
+        "interestRateOffered": "Interest Rate Offered",
+        "financialProfileTitle": "4. Applicant Financial Profile",
+        "dtiRatio": "Debt-to-Income Ratio",
+        "creditAssessmentTitle": "5. Credit Assessment",
+        "loanHistory": "Loan History",
+        "repaymentTrack": "Repayment Track Record",
+        "loanEligibilityTitle": "6. Loan Eligibility",
+        "eligibleAmount": "Eligible Loan Amount",
+        "approvedTenure": "Approved Tenure",
+        "maxEMICapacity": "Max EMI Capacity",
+        "emiPlanTitle": "7. EMI & Repayment Plan",
+        "emiChartPlaceholder": "[Chart showing EMI vs Tenure Comparison will be rendered here]",
+        "riskAssessmentTitle": "8. Risk Assessment",
+        "riskLevel": "Risk Level",
+        "keyFactors": "Key Factors Considered",
+        "recommendationTitle": "9. Recommendation & Approval",
+        "loanStatus": "Loan Status",
+        "officerComments": "Officer's Comments",
+        "nextSteps": "Next Steps",
+        "appendixTitle": "10. Appendix"
+    },
     "reportTitle": "Comprehensive Loan Report",
     "reportGenerated": "Report Generated on",
     "page": "Page",
@@ -327,23 +353,6 @@
       "monthlyEMI": "Monthly EMI",
       "totalInterest": "Total Interest Payable",
       "totalPayment": "Total Payment (Principal + Interest)"
-    },
-    "paymentPlan": {
-      "title": "Payment Plan (Amortization Schedule)",
-      "month": "Month",
-      "principal": "Principal",
-      "interest": "Interest",
-      "totalPayment": "Total Payment",
-      "balance": "Remaining Balance"
-    },
-    "disclaimers": {
-      "title": "Disclaimers and Alerts",
-      "discrepancy": "Please review this statement carefully. Any discrepancy should be reported to the bank within 30 days of the statement date.",
-      "fraudWarning": "Fraud Alert: Do not share your PIN, OTP, or any confidential banking details with anyone. The bank never asks for this information."
-    },
-    "support": {
-      "title": "Support & Contact Information",
-      "helpline": "Customer Support Helpline"
     }
   },
   "currency": {
