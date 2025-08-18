@@ -76,6 +76,24 @@ export interface LoanApplicationFormState {
   };
 }
 
+export interface SimpleApplicationData {
+  loanType: string;
+  personalDetails: {
+    fullName: string;
+    email: string;
+    phone: string;
+  };
+  incomeDetails: {
+    monthlyIncome: number;
+    employmentStatus: string;
+  };
+  documents: {
+    idProof: string | null;
+    addressProof: string | null;
+  };
+  submissionDate: string;
+}
+
 export interface DetailedApplicationData {
   personalDetails: {
     fullName: string;

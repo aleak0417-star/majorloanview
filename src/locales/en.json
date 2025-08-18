@@ -251,13 +251,17 @@
   "viewApplications": {
     "noApplicationsTitle": "No Saved Applications",
     "noApplicationsDesc": "Submitted applications from the 'Detailed Application' form will appear here.",
+    "noSimpleApplicationsDesc": "Submitted applications from the 'Apply for Loan' form will appear here.",
     "submittedOn": "Submitted",
     "purpose": "Purpose",
     "delete": "Delete",
     "saveSuccess": "Your application has been saved and can be viewed in the 'View Applications' tab.",
+    "saveSuccessSimple": "Your application has been saved and can be viewed in the 'View Applications' tab under 'Simple Applications'.",
     "submitAnother": "Submit Another Application",
     "clearAll": "Clear All Applications",
-    "confirmClearAll": "Are you sure you want to delete all saved applications? This action cannot be undone."
+    "confirmClearAll": "Are you sure you want to delete all saved applications? This action cannot be undone.",
+    "simpleApplications": "Simple Applications",
+    "detailedApplications": "Detailed Applications"
   },
   "interestRatesPage": {
     "title": "Current Interest Rates",
@@ -268,7 +272,7 @@
   "reportPage": {
     "title": "Download Loan Report",
     "generateTitle": "Generate Loan Report",
-    "description": "Generate a PDF report based on your calculated loan data from the 'Compare Loans' page.",
+    "description": "Generate a PDF report based on your calculated loan data from the 'Compare Loans' page and your latest detailed application.",
     "infoText_v1": "The report will use loan details you last calculated on the 'Compare Loans' page.",
     "infoText_v2": "No loan data calculated yet. Please go to the 'Compare Loans' page to calculate your EMI. The report will be generated using sample data.",
     "infoText_v3_application": "It will also include details from your most recently saved detailed application.",

@@ -104,23 +104,46 @@ export default function ApplyLoanPage() {
 
   const handlePrevious = () => {
     if (currentStep > 0) {
-      setCurrentStep((prev) => prev - 1);
+      setCurrentStep((prev) => prev + 1);
     }
   };
 
   const onSubmit = async (data: LoanApplicationFormState & { loanType: string }) => {
     setIsSubmitting(true);
-    console.log('Loan application data:', data);
+    
     // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 2000));
-    setIsSubmitting(false);
-    setIsSubmitted(true);
-    toast({
-      title: t('loanApplication.applicationSubmitted'),
-      description: t('loanApplication.applicationSubmittedDesc'),
-      variant: "default",
-      className: "bg-accent text-accent-foreground border-accent-foreground"
-    });
+    await new Promise(resolve => setTimeout(resolve, 1500));
+
+    try {
+      const simplifiedData = {
+        ...data,
+        documents: {
+          idProof: data.documents.idProof?.name || null,
+          addressProof: data.documents.addressProof?.name || null,
+        },
+        submissionDate: new Date().toISOString(),
+      };
+      
+      const existingApplications = JSON.parse(localStorage.getItem('simpleApplications') || '[]');
+      localStorage.setItem('simpleApplications', JSON.stringify([...existingApplications, simplifiedData]));
+
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+      toast({
+        title: t('loanApplication.applicationSubmitted'),
+        description: t('viewApplications.saveSuccessSimple'),
+        variant: "default",
+        className: "bg-accent text-accent-foreground border-accent-foreground"
+      });
+    } catch (error) {
+      console.error("Failed to save application:", error);
+      setIsSubmitting(false);
+      toast({
+        title: "Error",
+        description: "Failed to save application.",
+        variant: "destructive"
+      });
+    }
   };
   
   if (isSubmitted) {
@@ -133,7 +156,7 @@ export default function ApplyLoanPage() {
           setIsSubmitted(false);
           setCurrentStep(0);
           methods.reset();
-        }}>{t('nav.applyLoan')} Again</Button>
+        }}>{t('viewApplications.submitAnother')}</Button>
       </div>
     );
   }
