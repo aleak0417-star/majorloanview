@@ -79,6 +79,46 @@ export const generateLoanReportPdf = (i18n: I18nContextType, reportData: ReportD
   
   finalY = 35;
 
+  // --- APPLICATION SUMMARY (FIRST PAGE) ---
+  if (application) {
+    finalY = addSectionTitle(t('pdf.applicationSummary.title'), finalY);
+
+    const addSubSection = (titleKey: string, data: [string, string | undefined][]) => {
+        (doc as any).autoTable({
+            startY: finalY,
+            theme: 'plain',
+            head: [[{ content: t(titleKey), styles: { fontStyle: 'bold', fillColor: '#F0F0F0', textColor: TEXT_COLOR } }]],
+            body: data.filter(([, value]) => value), // Filter out empty values
+            styles: { fontSize: 9, cellPadding: 1.5, textColor: TEXT_COLOR },
+            columnStyles: { 0: { fontStyle: 'bold', cellWidth: 50 } },
+        });
+        finalY = (doc as any).lastAutoTable.finalY + 2; // Add a small gap
+    };
+
+    addSubSection('applicationForm.sections.personalDetails.title', [
+        [t('applicationForm.sections.personalDetails.fullName'), application.personalDetails.fullName],
+        [t('applicationForm.sections.personalDetails.fatherHusbandName'), application.personalDetails.fatherHusbandName],
+        [t('applicationForm.sections.personalDetails.dob'), application.personalDetails.dob],
+        [t('applicationForm.sections.personalDetails.phone'), application.personalDetails.phone],
+        [t('applicationForm.sections.personalDetails.email'), application.personalDetails.email],
+        [t('applicationForm.sections.personalDetails.currentAddress'), application.personalDetails.currentAddress],
+    ]);
+
+    addSubSection('applicationForm.sections.employmentIncome.title', [
+        [t('applicationForm.sections.employmentIncome.occupation'), application.employmentIncome.occupation],
+        [t('applicationForm.sections.employmentIncome.monthlyIncome'), application.employmentIncome.monthlyIncome],
+    ]);
+    
+    addSubSection('applicationForm.sections.loanRequirement.title', [
+        [t('applicationForm.sections.loanRequirement.purpose'), application.loanRequirement.purpose],
+        [t('applicationForm.sections.loanRequirement.amount'), application.loanRequirement.amount],
+        [t('applicationForm.sections.loanRequirement.repaymentPeriod'), application.loanRequirement.repaymentPeriod],
+    ]);
+    
+    doc.addPage();
+    finalY = 35;
+  }
+  
   // --- DASHBOARD SUMMARY ---
   finalY = addSectionTitle(t('pdf.dashboardSummary.title'), finalY);
   const metricsBody = metrics.map(metric => {
@@ -123,28 +163,6 @@ export const generateLoanReportPdf = (i18n: I18nContextType, reportData: ReportD
   
   finalY = checkPageBreak(finalY);
   
-
-  // --- APPLICATION SUMMARY ---
-  if (application) {
-    finalY = addSectionTitle(t('pdf.applicationSummary.title'), finalY);
-    const applicationBody = [
-        [t('applicationForm.sections.personalDetails.fullName'), application.personalDetails.fullName],
-        [t('applicationForm.sections.personalDetails.phone'), application.personalDetails.phone],
-        [t('applicationForm.sections.personalDetails.email'), application.personalDetails.email],
-        [t('applicationForm.sections.loanRequirement.purpose'), application.loanRequirement.purpose],
-        [t('applicationForm.sections.loanRequirement.amount'), application.loanRequirement.amount],
-    ];
-     (doc as any).autoTable({
-        startY: finalY,
-        theme: 'plain',
-        body: applicationBody,
-        styles: { fontSize: 9, cellPadding: 1.5, textColor: TEXT_COLOR },
-        columnStyles: { 0: { fontStyle: 'bold', cellWidth: 50 } },
-    });
-    finalY = (doc as any).lastAutoTable.finalY + 10;
-  }
-  
-  finalY = checkPageBreak(finalY);
 
   // --- LOAN TYPES ---
   finalY = addSectionTitle(t('pdf.interestRates.title'), finalY);
