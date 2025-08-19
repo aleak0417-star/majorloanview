@@ -40,6 +40,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: '/compare', labelKey: 'nav.compareLoans', icon: GitCompareArrows },
   { href: '/rates', labelKey: 'nav.interestRates', icon: HandCoins },
   { href: '/report', labelKey: 'nav.downloadReport', icon: FileDown },
+  { href: '/emi-calculator', labelKey: 'nav.emiCalculator', icon: Calculator },
 ];
 
 export const DASHBOARD_METRICS: LoanMetric[] = [
@@ -130,7 +131,7 @@ export const BANKS_DATA: Bank[] = [
   {
     id: 'sbi',
     name: 'State Bank of India', 
-    logoUrl: 'https://picsum.photos/seed/sbi/40/40',
+    logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Public Sector',
     loanProducts: [
       { loanTypeId: 'home', interestRate: 8.60, rateType: 'floating' },
@@ -144,7 +145,7 @@ export const BANKS_DATA: Bank[] = [
   {
     id: 'hdfc',
     name: 'HDFC Bank', 
-    logoUrl: 'https://picsum.photos/seed/hdfc/40/40',
+    logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Private Sector',
     loanProducts: [
       { loanTypeId: 'home', interestRate: 8.70, rateType: 'floating' },
@@ -157,7 +158,7 @@ export const BANKS_DATA: Bank[] = [
   {
     id: 'icici',
     name: 'ICICI Bank', 
-    logoUrl: 'https://picsum.photos/seed/icici/40/40',
+    logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Private Sector',
     loanProducts: [
       { loanTypeId: 'home', interestRate: 8.75, rateType: 'floating' },
@@ -171,7 +172,7 @@ export const BANKS_DATA: Bank[] = [
   {
     id: 'axis',
     name: 'Axis Bank',
-    logoUrl: 'https://picsum.photos/seed/axis/40/40',
+    logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Private Sector',
     loanProducts: [
       { loanTypeId: 'home', interestRate: 8.80, rateType: 'floating' },
@@ -183,7 +184,7 @@ export const BANKS_DATA: Bank[] = [
   {
     id: 'pnb',
     name: 'Punjab National Bank',
-    logoUrl: 'https://picsum.photos/seed/pnb/40/40',
+    logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Public Sector',
     loanProducts: [
       { loanTypeId: 'home', interestRate: 8.50, rateType: 'floating' },
@@ -196,7 +197,7 @@ export const BANKS_DATA: Bank[] = [
   {
     id: 'kotak',
     name: 'Kotak Mahindra Bank',
-    logoUrl: 'https://picsum.photos/seed/kotak/40/40',
+    logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Private Sector',
     loanProducts: [
       { loanTypeId: 'home', interestRate: 8.70, rateType: 'floating' },
@@ -209,7 +210,7 @@ export const BANKS_DATA: Bank[] = [
   {
     id: 'bob',
     name: 'Bank of Baroda',
-    logoUrl: 'https://picsum.photos/seed/bob/40/40',
+    logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Public Sector',
     loanProducts: [
       { loanTypeId: 'home', interestRate: 8.40, rateType: 'floating' },
