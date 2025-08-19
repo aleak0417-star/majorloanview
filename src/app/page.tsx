@@ -1,14 +1,14 @@
 // src/app/page.tsx
 "use client";
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { DASHBOARD_METRICS, BANKS_DATA, LOAN_TYPES } from '@/constants/appConstants';
-import type { FilteredBankLoanProduct } from '@/types';
+import type { FilteredBankLoanProduct, Bank } from '@/types';
 import { MetricCard } from '@/components/dashboard/MetricCard';
 import { DashboardControls } from '@/components/dashboard/DashboardControls';
-import { KeyRateStats } from '@/components/dashboard/KeyRateStats'; // New
-import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart'; // New
+import { KeyRateStats } from '@/components/dashboard/KeyRateStats';
+import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
 import { Activity, Building } from 'lucide-react';
@@ -20,15 +20,37 @@ export default function DashboardPage() {
   const i18n = useI18n();
   const { t, formatNumber } = i18n;
 
+  const [banksData, setBanksData] = useState<Bank[]>(BANKS_DATA);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBank, setSelectedBank] = useState('all');
   const [selectedLoanType, setSelectedLoanType] = useState('all');
-  const [selectedBankCategory, setSelectedBankCategory] = useState('all'); // New filter state
+  const [selectedBankCategory, setSelectedBankCategory] = useState('all');
   const [minRate, setMinRate] = useState('');
   const [maxRate, setMaxRate] = useState('');
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setBanksData(prevBanksData => {
+        return prevBanksData.map(bank => ({
+          ...bank,
+          loanProducts: bank.loanProducts.map(product => {
+            // ~10% chance to update a rate
+            if (Math.random() < 0.1) {
+              const change = (Math.random() - 0.5) * 0.1; // small fluctuation +/- 0.05
+              const newRate = parseFloat((product.interestRate + change).toFixed(2));
+              return { ...product, interestRate: newRate };
+            }
+            return product;
+          })
+        }));
+      });
+    }, 3000); // Update every 3 seconds
+
+    return () => clearInterval(interval);
+  }, []);
+
   const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
-    return BANKS_DATA.flatMap(bank => 
+    return banksData.flatMap(bank => 
       bank.loanProducts.map(product => {
         const loanTypeDetails = LOAN_TYPES.find(lt => lt.id === product.loanTypeId);
         return {
@@ -36,7 +58,7 @@ export default function DashboardPage() {
           bankId: bank.id,
           bankName: bank.name,
           bankLogoUrl: bank.logoUrl,
-          bankCategory: bank.bankCategory, // Add bankCategory
+          bankCategory: bank.bankCategory,
           loanTypeNameKey: loanTypeDetails?.nameKey || product.loanTypeId,
           loanTypeDescriptionKey: loanTypeDetails?.descriptionKey || '',
           loanTypeIcon: loanTypeDetails?.icon,
@@ -44,11 +66,10 @@ export default function DashboardPage() {
           maxTenure: loanTypeDetails?.maxTenure || 0,
           maxAmount: loanTypeDetails?.maxAmount || 0,
           typicalProcessingFeeKey: loanTypeDetails?.typicalProcessingFeeKey,
-          // rateType is already spread from product
         };
       })
     );
-  }, []);
+  }, [banksData]);
 
   const filteredLoanProducts = useMemo(() => {
     return allBankLoanProducts.filter(product => {
@@ -58,7 +79,7 @@ export default function DashboardPage() {
 
       const bankFilterMatch = selectedBank === 'all' || product.bankId === selectedBank;
       const loanTypeFilterMatch = selectedLoanType === 'all' || product.loanTypeId === selectedLoanType;
-      const bankCategoryFilterMatch = selectedBankCategory === 'all' || product.bankCategory === selectedBankCategory; // New filter logic
+      const bankCategoryFilterMatch = selectedBankCategory === 'all' || product.bankCategory === selectedBankCategory;
       
       const minRateFilter = minRate === '' || product.interestRate >= parseFloat(minRate);
       const maxRateFilter = maxRate === '' || product.interestRate <= parseFloat(maxRate);
@@ -119,7 +140,7 @@ export default function DashboardPage() {
 
       <section>
         <DashboardControls
-            banks={BANKS_DATA}
+            banks={banksData}
             loanTypes={LOAN_TYPES}
             searchTerm={searchTerm}
             onSearchTermChange={setSearchTerm}
@@ -127,8 +148,8 @@ export default function DashboardPage() {
             onSelectedBankChange={setSelectedBank}
             selectedLoanType={selectedLoanType}
             onSelectedLoanTypeChange={setSelectedLoanType}
-            selectedBankCategory={selectedBankCategory} // Pass new state
-            onSelectedBankCategoryChange={setSelectedBankCategory} // Pass new handler
+            selectedBankCategory={selectedBankCategory}
+            onSelectedBankCategoryChange={setSelectedBankCategory}
             minRate={minRate}
             onMinRateChange={setMinRate}
             maxRate={maxRate}
