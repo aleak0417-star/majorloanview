@@ -10,13 +10,14 @@ import { DashboardControls } from '@/components/dashboard/DashboardControls';
 import { KeyRateStats } from '@/components/dashboard/KeyRateStats';
 import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import Image from 'next/image';
-import { Activity, Building, Loader2 } from 'lucide-react';
+import { Activity, Building, Loader2, Sparkles } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
 import { db } from '@/lib/firebase';
 import { collection, onSnapshot } from 'firebase/firestore';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AiLoanAdvisor } from '@/components/dashboard/AiLoanAdvisor';
 
 export default function DashboardPage() {
   const i18n = useI18n();
@@ -42,7 +43,6 @@ export default function DashboardPage() {
       setLoading(false);
     });
 
-    // Cleanup subscription on component unmount
     return () => unsubscribe();
   }, []);
 
@@ -94,7 +94,7 @@ export default function DashboardPage() {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
-        <p className="ml-4 text-lg text-muted-foreground">Connecting to Live Data Feed...</p>
+        <p className="ml-4 text-lg text-muted-foreground">{t('dashboard.loadingData')}</p>
       </div>
     );
   }
@@ -120,50 +120,42 @@ export default function DashboardPage() {
         <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
       </section>
       
-      <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
-        <Card className="shadow-lg lg:col-span-3">
-          <CardHeader>
-            <div className="flex items-center gap-2">
-              <Activity className="h-6 w-6 text-primary" />
-              <CardTitle>{t('dashboard.recentActivity')}</CardTitle>
-            </div>
-          </CardHeader>
-          <CardContent>
-            <div className="flex flex-col items-center justify-center h-40 space-y-2 text-center">
-              <Image 
-                src="https://picsum.photos/seed/activity/200/100" 
-                alt="Abstract activity representation"
-                width={200}
-                height={100}
-                className="rounded-md opacity-75"
-                data-ai-hint="abstract graph"
-              />
-              <p className="text-sm text-muted-foreground">{t('dashboard.noRecentActivity')}</p>
-            </div>
-          </CardContent>
-        </Card>
-      </section>
+      <Tabs defaultValue="offerings" className="w-full">
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="offerings">
+             <Activity className="mr-2 h-4 w-4" />
+             {t('dashboard.tabs.loanOfferings')}
+          </TabsTrigger>
+          <TabsTrigger value="ai-advisor">
+             <Sparkles className="mr-2 h-4 w-4" />
+             {t('dashboard.tabs.aiLoanAdvisor')}
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="offerings" className="mt-6">
+           <DashboardControls
+              banks={banksData}
+              loanTypes={LOAN_TYPES}
+              searchTerm={searchTerm}
+              onSearchTermChange={setSearchTerm}
+              selectedBank={selectedBank}
+              onSelectedBankChange={setSelectedBank}
+              selectedLoanType={selectedLoanType}
+              onSelectedLoanTypeChange={setSelectedLoanType}
+              selectedBankCategory={selectedBankCategory}
+              onSelectedBankCategoryChange={setSelectedBankCategory}
+              minRate={minRate}
+              onMinRateChange={setMinRate}
+              maxRate={maxRate}
+              onMaxRateChange={setMaxRate}
+              onDownloadCsv={handleDownloadCsv}
+          />
+          <BankLoanRatesTable banksLoanProducts={filteredLoanProducts} />
+        </TabsContent>
+        <TabsContent value="ai-advisor" className="mt-6">
+          <AiLoanAdvisor />
+        </TabsContent>
+      </Tabs>
 
-      <section>
-        <DashboardControls
-            banks={banksData}
-            loanTypes={LOAN_TYPES}
-            searchTerm={searchTerm}
-            onSearchTermChange={setSearchTerm}
-            selectedBank={selectedBank}
-            onSelectedBankChange={setSelectedBank}
-            selectedLoanType={selectedLoanType}
-            onSelectedLoanTypeChange={setSelectedLoanType}
-            selectedBankCategory={selectedBankCategory}
-            onSelectedBankCategoryChange={setSelectedBankCategory}
-            minRate={minRate}
-            onMinRateChange={setMinRate}
-            maxRate={maxRate}
-            onMaxRateChange={setMaxRate}
-            onDownloadCsv={handleDownloadCsv}
-        />
-        <BankLoanRatesTable banksLoanProducts={filteredLoanProducts} />
-      </section>
 
       <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
          <LoanInterestRatesChart />

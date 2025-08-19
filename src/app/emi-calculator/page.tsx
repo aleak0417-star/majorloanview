@@ -176,8 +176,8 @@ export default function EMICalculatorPage() {
                       <TableHeader className="sticky top-0 bg-card">
                           <TableRow>
                               <TableHead>#</TableHead>
-                              <TableHead className="text-right">{t('pdf.loanSummary.principalAmount')}</TableHead>
-                              <TableHead className="text-right">{t('compareLoans.totalInterest')}</TableHead>
+                              <TableHead className="text-right">{t('pdf.paymentPlan.principal')}</TableHead>
+                              <TableHead className="text-right">{t('pdf.paymentPlan.interest')}</TableHead>
                               <TableHead className="text-right">{t('pdf.paymentPlan.balance')}</TableHead>
                           </TableRow>
                       </TableHeader>

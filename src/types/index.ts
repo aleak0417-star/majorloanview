@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 export type Language =
   | 'en'
   | 'hi'
@@ -181,3 +183,10 @@ export interface KeyRateStat {
     icon?: React.ElementType;
     descriptionKey?: string;
 }
+
+// AI Loan Advisor Types
+export const LoanAdviceSchema = z.object({
+  suggestion: z.string().describe("A concise suggestion for the most suitable loan type(s) and why."),
+  thingsToConsider: z.array(z.string()).describe("A list of important factors or next steps the user should consider."),
+});
+export type LoanAdvice = z.infer<typeof LoanAdviceSchema>;

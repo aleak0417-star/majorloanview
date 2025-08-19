@@ -17,6 +17,24 @@
     "approvalRate": "Approval Rate",
     "recentActivity": "Recent Activity",
     "noRecentActivity": "No recent activity to display.",
+    "loadingData": "Connecting to Live Data Feed...",
+    "tabs": {
+        "loanOfferings": "Loan Offerings",
+        "aiLoanAdvisor": "AI Loan Advisor"
+    },
+    "aiAdvisor": {
+        "title": "AI Loan Advisor",
+        "description": "Describe your situation to get personalized loan advice from our AI assistant.",
+        "demographicLabel": "Describe your situation",
+        "demographicPlaceholder": "e.g., 'I am a 28-year-old software engineer in Bangalore, looking to buy my first apartment.' or 'I am a small business owner in need of funds to expand my shop.'",
+        "getAdviceButton": "Get Advice",
+        "loading": "Analyzing...",
+        "error": "Sorry, I couldn't generate advice at the moment. Please try again.",
+        "errorTitle": "Error",
+        "recommendationTitle": "AI Recommendation",
+        "suggestionTitle": "Suggestion",
+        "considerationsTitle": "Things to Consider"
+    },
     "loanInterestRatesChart": {
       "title": "Loan Interest Rates Overview",
       "description": "A visual comparison of interest rates for different loan types."
@@ -239,6 +257,8 @@
     "monthlyEMI": "Monthly EMI",
     "enterAllDetails": "Please enter Loan Amount, Tenure, and select/enter an Interest Rate.",
     "clickToCalculateEMI": "Click 'Calculate' to see the monthly payment and save for your report.",
+    "usingSelectedRate": "Using selected loan type rate: {{rate}}%",
+    "selectOrEnterRate": "Select a loan type from the table above or enter an interest rate manually.",
     "calculateEMIButton": "Calculate & Save for Report",
     "emiDetails": "Repayment Summary",
     "loanRepaymentBreakdown": "Loan Repayment Breakdown",
@@ -283,6 +303,15 @@
     "invalidEmail": "Invalid email address.",
     "positiveNumber": "Must be a positive number."
   },
+  "emiCalculator": {
+    "title": "Advanced EMI Calculator",
+    "calculatorTitle": "EMI Calculator",
+    "calculatorDescription": "Enter your loan details to calculate your monthly payment and see a full breakdown.",
+    "tenureInYears": "Loan Tenure (Years)",
+    "emiOptionsTitle": "EMI Options for Different Tenures",
+    "emiOptionsDescription": "How your EMI changes for a {{amount}} loan at {{rate}}% over different time periods.",
+    "amortizationDescription": "A month-by-month breakdown of your principal and interest payments."
+  },
   "pdf": {
     "months": "Months",
     "years": "Years",
@@ -292,6 +321,7 @@
       "date": "Report Date",
       "sampleData": "No Applicant Data Found",
       "noSimpleApplication": "No simple application data found.",
+      "infoText": "This report aggregates data from your application submissions, EMI calculations, and live market data to provide a comprehensive financial overview.",
       "sectionTitles": {
         "personalDetails": "Applicant's Personal & Financial Profile",
         "dashboardSummary": "Market Summary",
