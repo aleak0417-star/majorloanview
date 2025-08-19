@@ -16,8 +16,6 @@ import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
 import { db } from '@/lib/firebase';
 import { collection, onSnapshot } from 'firebase/firestore';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { AiLoanAdvisor } from '@/components/dashboard/AiLoanAdvisor';
 
 export default function DashboardPage() {
   const i18n = useI18n();
@@ -120,18 +118,7 @@ export default function DashboardPage() {
         <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
       </section>
       
-      <Tabs defaultValue="offerings" className="w-full">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="offerings">
-             <Activity className="mr-2 h-4 w-4" />
-             {t('dashboard.tabs.loanOfferings')}
-          </TabsTrigger>
-          <TabsTrigger value="ai-advisor">
-             <Sparkles className="mr-2 h-4 w-4" />
-             {t('dashboard.tabs.aiLoanAdvisor')}
-          </TabsTrigger>
-        </TabsList>
-        <TabsContent value="offerings" className="mt-6">
+      <section>
            <DashboardControls
               banks={banksData}
               loanTypes={LOAN_TYPES}
@@ -150,12 +137,7 @@ export default function DashboardPage() {
               onDownloadCsv={handleDownloadCsv}
           />
           <BankLoanRatesTable banksLoanProducts={filteredLoanProducts} />
-        </TabsContent>
-        <TabsContent value="ai-advisor" className="mt-6">
-          <AiLoanAdvisor />
-        </TabsContent>
-      </Tabs>
-
+      </section>
 
       <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
          <LoanInterestRatesChart />

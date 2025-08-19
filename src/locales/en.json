@@ -3,12 +3,14 @@
   "appName": "LoanView",
   "nav": {
     "dashboard": "Dashboard",
+    "aiAdvisor": "AI Advisor",
     "applyLoan": "Apply for Loan",
     "compareLoans": "Compare Loans",
     "interestRates": "Interest Rates",
     "downloadReport": "Download Report",
     "applicationForm": "Detailed Application",
-    "viewApplications": "View Applications"
+    "viewApplications": "View Applications",
+    "emiCalculator": "EMI Calculator"
   },
   "dashboard": {
     "title": "Loan Dashboard",
