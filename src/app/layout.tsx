@@ -3,13 +3,10 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import { I18nProvider } from '@/contexts/I18nContext';
-import { Header } from '@/components/layout/Header';
-import { Footer } from '@/components/layout/Footer';
-import { AppSidebar } from '@/components/layout/AppSidebar';
-import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
 import ClientOnly from '@/components/shared/ClientOnly';
+import { ClientLayout } from '@/components/layout/ClientLayout';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -42,18 +39,11 @@ export default function RootLayout({
         suppressHydrationWarning={true}
       >
         <I18nProvider>
-            <ClientOnly>
-              <SidebarProvider defaultOpen={true}>
-                <AppSidebar />
-                <SidebarInset className="flex flex-col min-h-screen">
-                  <Header />
-                  <main className="flex-grow container py-8">
-                    {children}
-                  </main>
-                  <Footer />
-                </SidebarInset>
-              </SidebarProvider>
-            </ClientOnly>
+          <ClientOnly>
+            <ClientLayout>
+              {children}
+            </ClientLayout>
+          </ClientOnly>
           <Toaster />
         </I18nProvider>
       </body>
