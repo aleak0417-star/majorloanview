@@ -1,8 +1,5 @@
 export type Language =
   | 'en'
-  | 'es'
-  | 'fr'
-  | 'de'
   | 'hi'
   | 'bn'
   | 'te'

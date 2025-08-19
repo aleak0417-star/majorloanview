@@ -8,77 +8,77 @@ body {
 
 @layer base {
   :root {
-    --background: 0 0% 94.1%; /* Light Gray #F0F0F0 */
-    --foreground: 0 0% 20%;    /* Dark Gray #333333 */
-    --card: 0 0% 100%;         /* White */
-    --card-foreground: 0 0% 20%; /* Dark Gray */
-    --popover: 0 0% 100%;      /* White */
-    --popover-foreground: 0 0% 20%; /* Dark Gray */
-    --primary: 180 100% 25.1%; /* Deep Teal #008080 */
-    --primary-foreground: 0 0% 100%; /* White */
-    --secondary: 0 0% 87.8%;   /* Slightly darker gray for secondary backgrounds #E0E0E0 */
-    --secondary-foreground: 0 0% 15%; /* Darker gray for text on secondary #262626 */
-    --muted: 0 0% 80%;         /* Even lighter gray for muted elements #CCCCCC */
-    --muted-foreground: 0 0% 40%; /* Medium gray for muted text #666666 */
-    --accent: 120 73.3% 75.3%; /* Soft Green #90EE90 */
-    --accent-foreground: 120 60% 20%; /* Dark Green #285A28 */
-    --destructive: 0 70% 55%;  /* Red */
-    --destructive-foreground: 0 0% 100%; /* White */
-    --border: 0 0% 80%;        /* #CCCCCC, same as muted for borders */
-    --input: 0 0% 90%;         /* Lighter gray for input background #E5E5E5 */
-    --ring: 180 100% 30%;      /* Slightly lighter Deep Teal for focus ring */
-    
-    --chart-1: 180 100% 30%; /* Primary variant */
-    --chart-2: 120 73.3% 70%; /* Accent variant */
-    --chart-3: 210 80% 60%; /* A blue shade */
-    --chart-4: 43 74% 66%; 
-    --chart-5: 27 87% 67%; 
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 180 100% 25.1%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 120 73.3% 75.3%;
+    --accent-foreground: 120 60% 20%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 180 100% 30%;
     --radius: 0.5rem;
 
-    --sidebar-background: 0 0% 92%; 
-    --sidebar-foreground: 0 0% 20%; 
-    --sidebar-primary: 180 100% 25.1%; 
-    --sidebar-primary-foreground: 0 0% 100%; 
-    --sidebar-accent: var(--accent); /* Use main accent for active/hover tab background */
-    --sidebar-accent-foreground: var(--accent-foreground); /* Use main accent foreground for active/hover tab text */
-    --sidebar-border: 0 0% 80%;
+    --chart-1: 180 100% 30%;
+    --chart-2: 120 73.3% 70%;
+    --chart-3: 210 80% 60%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+
+    --sidebar-background: 220 10% 95%;
+    --sidebar-foreground: 222.2 84% 4.9%;
+    --sidebar-primary: 180 100% 25.1%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: hsl(var(--primary) / 0.1);
+    --sidebar-accent-foreground: hsl(var(--primary));
+    --sidebar-border: 214.3 31.8% 91.4%;
     --sidebar-ring: 180 100% 30%;
   }
 
   .dark {
-    --background: 0 0% 13%;    /* Dark Gray #212121 */
-    --foreground: 0 0% 85%;    /* Light Gray #D9D9D9 */
-    --card: 0 0% 18%;          /* Slightly Lighter Dark Gray #2E2E2E */
-    --card-foreground: 0 0% 85%; /* Light Gray */
-    --popover: 0 0% 15%;       /* Darker Popover #262626 */
-    --popover-foreground: 0 0% 85%; /* Light Gray */
-    --primary: 180 100% 35%;   /* Brighter Deep Teal */
-    --primary-foreground: 0 0% 100%; /* White */
-    --secondary: 0 0% 23%;     /* #3B3B3B */
-    --secondary-foreground: 0 0% 80%; /* #CCCCCC */
-    --muted: 0 0% 28%;         /* #474747 */
-    --muted-foreground: 0 0% 60%; /* #999999 */
-    --accent: 120 73.3% 65.3%; /* Slightly darker Soft Green for dark mode contrast */
-    --accent-foreground: 0 0% 10%; /* Black for high contrast on soft green in dark mode */
-    --destructive: 0 60% 50%;  /* Darker Red */
-    --destructive-foreground: 0 0% 95%; /* Light Gray */
-    --border: 0 0% 28%;        /* #474747 */
-    --input: 0 0% 25%;         /* #404040 */
-    --ring: 180 100% 40%;      /* Brighter Teal Ring */
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 180 100% 35%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 120 73.3% 65.3%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 180 100% 40%;
 
     --chart-1: 180 100% 40%;
     --chart-2: 120 73.3% 60%;
     --chart-3: 210 80% 65%;
-    --chart-4: 40 65% 70%; 
+    --chart-4: 40 65% 70%;
     --chart-5: 20 75% 65%;
 
-    --sidebar-background: 0 0% 15%; 
-    --sidebar-foreground: 0 0% 85%; 
-    --sidebar-primary: 180 100% 35%; 
-    --sidebar-primary-foreground: 0 0% 100%; 
-    --sidebar-accent: var(--accent); /* Use main accent for active/hover tab background in dark mode */
-    --sidebar-accent-foreground: var(--accent-foreground); /* Use main accent foreground for active/hover tab text in dark mode */
-    --sidebar-border: 0 0% 28%;
+    --sidebar-background: 222.2 84% 4.9%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 180 100% 35%;
+    --sidebar-primary-foreground: 210 40% 98%;
+    --sidebar-accent: hsl(var(--primary) / 0.1);
+    --sidebar-accent-foreground: hsl(var(--primary));
+    --sidebar-border: 217.2 32.6% 17.5%;
     --sidebar-ring: 180 100% 40%;
   }
 }

@@ -6,9 +6,6 @@ export const APP_NAME_KEY = "appName";
 
 export const SUPPORTED_LANGUAGES: { code: Language; name: string }[] = [
   { code: 'en', name: 'English' },
-  { code: 'es', name: 'Español' },
-  { code: 'fr', name: 'Français' },
-  { code: 'de', name: 'Deutsch' },
   { code: 'hi', name: 'हिंदी' },
   { code: 'bn', name: 'বাংলা' },
   { code: 'te', name: 'తెలుగు' },
