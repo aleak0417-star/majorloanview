@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useI18n } from '@/hooks/useI18n';
-import { DASHBOARD_METRICS, BANKS_DATA, LOAN_TYPES } from '@/constants/appConstants';
+import { DASHBOARD_METRICS, LOAN_TYPES } from '@/constants/appConstants';
 import type { FilteredBankLoanProduct, Bank } from '@/types';
 import { MetricCard } from '@/components/dashboard/MetricCard';
 import { DashboardControls } from '@/components/dashboard/DashboardControls';
@@ -11,16 +11,19 @@ import { KeyRateStats } from '@/components/dashboard/KeyRateStats';
 import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import Image from 'next/image';
-import { Activity, Building } from 'lucide-react';
+import { Activity, Building, Loader2 } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
+import { db } from '@/lib/firebase';
+import { collection, onSnapshot } from 'firebase/firestore';
 
 export default function DashboardPage() {
   const i18n = useI18n();
-  const { t, formatNumber } = i18n;
+  const { t } = i18n;
 
-  const [banksData, setBanksData] = useState<Bank[]>(BANKS_DATA);
+  const [banksData, setBanksData] = useState<Bank[]>([]);
+  const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBank, setSelectedBank] = useState('all');
   const [selectedLoanType, setSelectedLoanType] = useState('all');
@@ -29,24 +32,18 @@ export default function DashboardPage() {
   const [maxRate, setMaxRate] = useState('');
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      setBanksData(prevBanksData => {
-        return prevBanksData.map(bank => ({
-          ...bank,
-          loanProducts: bank.loanProducts.map(product => {
-            // ~10% chance to update a rate
-            if (Math.random() < 0.1) {
-              const change = (Math.random() - 0.5) * 0.1; // small fluctuation +/- 0.05
-              const newRate = parseFloat((product.interestRate + change).toFixed(2));
-              return { ...product, interestRate: newRate };
-            }
-            return product;
-          })
-        }));
-      });
-    }, 3000); // Update every 3 seconds
+    const banksCollectionRef = collection(db, 'banks');
+    const unsubscribe = onSnapshot(banksCollectionRef, (snapshot) => {
+      const newBanksData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Bank));
+      setBanksData(newBanksData);
+      setLoading(false);
+    }, (error) => {
+      console.error("Error fetching real-time bank data:", error);
+      setLoading(false);
+    });
 
-    return () => clearInterval(interval);
+    // Cleanup subscription on component unmount
+    return () => unsubscribe();
   }, []);
 
   const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
@@ -92,6 +89,15 @@ export default function DashboardPage() {
     const filename = t('appName') + '_' + t('dashboard.bankLoanRates.title');
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-[calc(100vh-200px)]">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+        <p className="ml-4 text-lg text-muted-foreground">Connecting to Live Data Feed...</p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">

@@ -1,0 +1,13 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Allow read access to the banks collection for all users,
+    // but deny all write operations (create, update, delete).
+    // This makes the data public but read-only from the client-side.
+    match /banks/{bankId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
