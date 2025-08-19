@@ -5,8 +5,12 @@ import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { AppSidebar } from '@/components/layout/AppSidebar';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
+import { useTheme } from '@/hooks/useTheme';
 
 export function ClientLayout({ children }: { children: React.ReactNode }) {
+  // Initialize theme hook here in the top-level client component
+  useTheme();
+  
   return (
     <SidebarProvider defaultOpen={true}>
       <AppSidebar />
