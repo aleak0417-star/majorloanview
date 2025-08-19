@@ -291,12 +291,15 @@
       "reportFor": "Report For",
       "date": "Report Date",
       "sampleData": "No Applicant Data Found",
+      "noSimpleApplication": "No simple application data found.",
       "sectionTitles": {
-        "dashboardSummary": "1. Dashboard Market Summary",
-        "emiComparison": "2. EMI Calculation Summary",
-        "applicationSummary": "3. Application Data Summary",
-        "standardRates": "4. Standard Loan Interest Rates",
-        "bankOfferings": "5. Live Bank Loan Offerings"
+        "personalDetails": "Applicant's Personal & Financial Profile",
+        "dashboardSummary": "Market Summary",
+        "emiComparison": "Loan Repayment Calculation",
+        "applicationSummary": "Application Overview",
+        "standardRates": "Standard Loan Interest Rates",
+        "bankOfferings": "Live Bank Loan Offerings",
+        "loanDetails": "Loan Details & Market Rates"
       }
     },
     "loanSummary": {

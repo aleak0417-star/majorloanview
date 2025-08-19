@@ -80,6 +80,21 @@ const addKeyValue = (key: string, value: string | number | undefined | null) => 
     finalY += 7;
 };
 
+const addTable = (titleKey: string, head: string[][], body: any[][]) => {
+    finalY = checkPageBreak(finalY + 5);
+    addHeader(i18n.t(titleKey));
+    (doc as any).autoTable({
+        head,
+        body,
+        startY: finalY,
+        theme: 'grid',
+        headStyles: { fillColor: PRIMARY_COLOR },
+        styles: { font: 'times' }
+    });
+    finalY = (doc as any).lastAutoTable.finalY + 10;
+};
+
+
 // --- SECTION GENERATORS ---
 
 const createCoverPage = (data: LoanReportData) => {
@@ -99,90 +114,111 @@ const createCoverPage = (data: LoanReportData) => {
     doc.text(`${i18n.t('pdf.report.date')}: ${i18n.formatDate(new Date())}`, pageWidth / 2, 130, { align: 'center' });
 };
 
-const createDashboardSummary = () => {
+const createPersonalDetailsPage = (data: LoanReportData) => {
+    if (!data.detailedApplication) return;
+    doc.addPage();
+    finalY = PAGE_MARGIN;
+    
+    const { personalDetails, employmentIncome, financialPosition, bankDetails } = data.detailedApplication;
+
+    addHeader(i18n.t('pdf.report.sectionTitles.personalDetails'));
+    
+    addSubHeader(i18n.t('applicationForm.sections.personalDetails.title'));
+    addKeyValue(i18n.t('applicationForm.sections.personalDetails.fullName'), personalDetails.fullName);
+    addKeyValue(i18n.t('applicationForm.sections.personalDetails.fatherHusbandName'), personalDetails.fatherHusbandName);
+    addKeyValue(i18n.t('applicationForm.sections.personalDetails.dob'), personalDetails.dob);
+    addKeyValue(i18n.t('applicationForm.sections.personalDetails.gender'), personalDetails.gender);
+    addKeyValue(i18n.t('applicationForm.sections.personalDetails.maritalStatus'), personalDetails.maritalStatus);
+    addKeyValue(i18n.t('applicationForm.sections.personalDetails.currentAddress'), personalDetails.currentAddress);
+    addKeyValue(i18n.t('applicationForm.sections.personalDetails.permanentAddress'), personalDetails.permanentAddress);
+    addKeyValue(i18n.t('applicationForm.sections.personalDetails.phone'), personalDetails.phone);
+    addKeyValue(i18n.t('applicationForm.sections.personalDetails.email'), personalDetails.email);
+    addKeyValue(i18n.t('applicationForm.sections.personalDetails.idNumber'), personalDetails.idNumber);
+
+    finalY = checkPageBreak(finalY + 5);
+    addSubHeader(i18n.t('applicationForm.sections.employmentIncome.title'));
+    addKeyValue(i18n.t('applicationForm.sections.employmentIncome.occupation'), employmentIncome.occupation);
+    addKeyValue(i18n.t('applicationForm.sections.employmentIncome.employerName'), employmentIncome.employerName);
+    addKeyValue(i18n.t('applicationForm.sections.employmentIncome.monthlyIncome'), employmentIncome.monthlyIncome);
+    
+    finalY = checkPageBreak(finalY + 5);
+    addSubHeader(i18n.t('applicationForm.sections.financialPosition.title'));
+    addKeyValue(i18n.t('applicationForm.sections.financialPosition.assets'), financialPosition.assets);
+    addKeyValue(i18n.t('applicationForm.sections.financialPosition.liabilities'), financialPosition.liabilities);
+    addKeyValue(i18n.t('applicationForm.sections.financialPosition.netWorth'), financialPosition.netWorth);
+
+    finalY = checkPageBreak(finalY + 5);
+    addSubHeader(i18n.t('applicationForm.sections.bankDetails.title'));
+    addKeyValue(i18n.t('applicationForm.sections.bankDetails.bankNameBranch'), bankDetails.bankNameBranch);
+    addKeyValue(i18n.t('applicationForm.sections.bankDetails.accountNumber'), bankDetails.accountNumber);
+    addKeyValue(i18n.t('applicationForm.sections.bankDetails.avgBalance'), bankDetails.avgBalance);
+};
+
+
+const createMarketAndApplicationSummaryPage = (data: LoanReportData) => {
+    doc.addPage();
+    finalY = PAGE_MARGIN;
+    
+    // Dashboard Summary
     addHeader(i18n.t('pdf.report.sectionTitles.dashboardSummary'));
     DASHBOARD_METRICS.forEach(metric => {
         let value = metric.percentage ? `${metric.value}%` : i18n.formatNumber(Number(metric.value), metric.currency ? { style: 'currency', currency: metric.currency, minimumFractionDigits: 0 } : {});
         addKeyValue(i18n.t(metric.labelKey), value);
     });
     finalY += 5;
-};
 
-const createEmiComparisonSummary = (data: LoanReportData) => {
-    if (!data.loanComparisonData) return;
-    addHeader(i18n.t('pdf.report.sectionTitles.emiComparison'));
-    const { loanAmount, interestRate, loanTenureMonths, emi, totalInterest, totalPayment } = data.loanComparisonData;
-    addKeyValue(i18n.t('pdf.loanSummary.loanAmount'), i18n.formatNumber(loanAmount, { style: 'currency', currency: 'INR' }));
-    addKeyValue(i18n.t('pdf.loanSummary.interestRate'), `${interestRate}%`);
-    addKeyValue(i18n.t('pdf.loanSummary.tenure'), `${loanTenureMonths} ${i18n.t('pdf.months')}`);
-    addKeyValue(i18n.t('pdf.loanSummary.monthlyEMI'), i18n.formatNumber(emi, { style: 'currency', currency: 'INR' }));
-    addKeyValue(i18n.t('pdf.loanSummary.totalInterest'), i18n.formatNumber(totalInterest, { style: 'currency', currency: 'INR' }));
-    addKeyValue(i18n.t('pdf.loanSummary.totalPayment'), i18n.formatNumber(totalPayment, { style: 'currency', currency: 'INR' }));
-    finalY += 5;
-};
-
-const createApplicationSummary = (data: LoanReportData) => {
+    // Application Summary
+    finalY = checkPageBreak(finalY);
     addHeader(i18n.t('pdf.report.sectionTitles.applicationSummary'));
-    
     if (data.simpleApplication) {
         addSubHeader(i18n.t('viewApplications.simpleApplications'));
         const { personalDetails, incomeDetails, loanType } = data.simpleApplication;
         addKeyValue(i18n.t('compareLoans.loanType'), loanType);
         addKeyValue(i18n.t('loanApplication.personalDetailsForm.fullName'), personalDetails.fullName);
-        addKeyValue(i18n.t('loanApplication.personalDetailsForm.email'), personalDetails.email);
         addKeyValue(i18n.t('loanApplication.incomeDetailsForm.monthlyIncome'), i18n.formatNumber(incomeDetails.monthlyIncome, { style: 'currency', currency: 'INR' }));
-        finalY += 3;
+    } else {
+        doc.text(i18n.t('pdf.report.noSimpleApplication'), PAGE_MARGIN, finalY);
+        finalY += 7;
     }
+};
 
+
+const createLoanDetailsPage = (data: LoanReportData) => {
+    doc.addPage();
+    finalY = PAGE_MARGIN;
+
+    addHeader(i18n.t('pdf.report.sectionTitles.loanDetails'));
+
+    // Loan Requirement from Detailed App
     if (data.detailedApplication) {
-        addSubHeader(i18n.t('viewApplications.detailedApplications'));
-        const { personalDetails, loanRequirement } = data.detailedApplication;
-        addKeyValue(i18n.t('loanApplication.personalDetailsForm.fullName'), personalDetails.fullName);
-        addKeyValue(i18n.t('applicationForm.sections.personalDetails.phone'), personalDetails.phone);
+        const { loanRequirement, creditworthiness } = data.detailedApplication;
+        addSubHeader(i18n.t('applicationForm.sections.loanRequirement.title'));
         addKeyValue(i18n.t('applicationForm.sections.loanRequirement.purpose'), loanRequirement.purpose);
         addKeyValue(i18n.t('applicationForm.sections.loanRequirement.amount'), i18n.formatNumber(Number(loanRequirement.amount), { style: 'currency', currency: 'INR' }));
+        addKeyValue(i18n.t('applicationForm.sections.loanRequirement.repaymentPeriod'), loanRequirement.repaymentPeriod);
+        addKeyValue(i18n.t('applicationForm.sections.creditworthiness.collateral'), creditworthiness.collateral);
         finalY += 5;
     }
-};
 
-const createInterestRatesTable = (data: LoanReportData, titleKey: string, tableData: any[], head: string[][], body: any[][]) => {
-    finalY = checkPageBreak(finalY + 5);
-    addHeader(i18n.t(titleKey));
-    (doc as any).autoTable({
-        head,
-        body,
-        startY: finalY,
-        theme: 'grid',
-        headStyles: { fillColor: PRIMARY_COLOR },
-        styles: { font: 'times' }
-    });
-    finalY = (doc as any).lastAutoTable.finalY + 10;
-};
-
-// --- EXPORTED FUNCTION ---
-export const generateLoanReportPdf = (
-    i18nContext: I18nContextType,
-    data: LoanReportData | null
-) => {
-    if (!data) return;
+    // EMI Comparison Summary
+    if (data.loanComparisonData) {
+        finalY = checkPageBreak(finalY);
+        addSubHeader(i18n.t('pdf.report.sectionTitles.emiComparison'));
+        const { loanAmount, interestRate, loanTenureMonths, emi, totalInterest, totalPayment } = data.loanComparisonData;
+        addKeyValue(i18n.t('pdf.loanSummary.loanAmount'), i18n.formatNumber(loanAmount, { style: 'currency', currency: 'INR' }));
+        addKeyValue(i18n.t('pdf.loanSummary.interestRate'), `${interestRate}%`);
+        addKeyValue(i18n.t('pdf.loanSummary.tenure'), `${loanTenureMonths} ${i18n.t('pdf.months')}`);
+        addKeyValue(i18n.t('pdf.loanSummary.monthlyEMI'), i18n.formatNumber(emi, { style: 'currency', currency: 'INR' }));
+        addKeyValue(i18n.t('pdf.loanSummary.totalInterest'), i18n.formatNumber(totalInterest, { style: 'currency', currency: 'INR' }));
+        addKeyValue(i18n.t('pdf.loanSummary.totalPayment'), i18n.formatNumber(totalPayment, { style: 'currency', currency: 'INR' }));
+        finalY += 5;
+    }
     
-    initializePdf(i18nContext);
-    
-    // Page 1: Cover
-    createCoverPage(data);
-    doc.addPage();
-    
-    // Page 2 onwards: Details
-    createDashboardSummary();
-    createEmiComparisonSummary(data);
-    createApplicationSummary(data);
-
-    // Interest Rates Table
+    // Interest Rates Tables
     const loanTypesHead = [[i18n.t('interestRatesPage.loanCategory'), i18n.t('interestRatesPage.rate')]];
     const loanTypesBody = data.loanTypes.map(lt => [i18n.t(lt.nameKey), `${lt.interestRate}%`]);
-    createInterestRatesTable(data, 'pdf.report.sectionTitles.standardRates', data.loanTypes, loanTypesHead, loanTypesBody);
+    addTable('pdf.report.sectionTitles.standardRates', loanTypesHead, loanTypesBody);
 
-    // Bank Offerings Table
     const bankDataBody = data.banksData.flatMap(bank => 
         bank.loanProducts.map(p => {
             const loanType = data.loanTypes.find(lt => lt.id === p.loanTypeId);
@@ -194,7 +230,30 @@ export const generateLoanReportPdf = (
         })
     );
      const bankDataHead = [[i18n.t('dashboard.bankLoanRates.bankName'), i18n.t('dashboard.bankLoanRates.loanType'), i18n.t('dashboard.bankLoanRates.interestRate')]];
-    createInterestRatesTable(data, 'dashboard.bankLoanRates.title', bankDataBody, bankDataHead, bankDataBody);
+    addTable('dashboard.bankLoanRates.title', bankDataHead, bankDataBody);
+};
+
+
+// --- EXPORTED FUNCTION ---
+export const generateLoanReportPdf = (
+    i18nContext: I18nContextType,
+    data: LoanReportData | null
+) => {
+    if (!data) return;
+    
+    initializePdf(i18nContext);
+    
+    // Page 1: Cover Page
+    createCoverPage(data);
+    
+    // Page 2: Personal Details
+    createPersonalDetailsPage(data);
+
+    // Page 3: Market & Application Summary
+    createMarketAndApplicationSummaryPage(data);
+    
+    // Page 4: Loan Details
+    createLoanDetailsPage(data);
 
     // Finalization
     const filename = `${i18n.t('appName')}_Comprehensive_Report_${i18n.formatDate(new Date(), { year: 'numeric', month: '2-digit', day: '2-digit' })}.pdf`.replace(/[^a-zA-Z0-9_.-]/g, '_');
