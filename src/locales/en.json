@@ -269,9 +269,11 @@
   },
   "reportPage": {
     "title": "Download Loan Report",
-    "generateTitle": "Generate Loan Report",
-    "description_v2": "Generate a PDF report based on your latest detailed application.",
-    "downloadButton_v1": "Download Your Loan Report"
+    "generateTitle": "Generate Comprehensive Loan Report",
+    "description_v2": "Generate a PDF report including summaries from the dashboard, applications, and your latest EMI calculation.",
+    "downloadButton_v1": "Download Comprehensive Report",
+    "loading": "Preparing Your Report...",
+    "infoText": "The report will be generated using the latest data from your simple & detailed applications, and last EMI calculation."
   },
   "footer": {
     "copyRight": "© {{year}} LoanView. All rights reserved."
@@ -285,39 +287,17 @@
     "months": "Months",
     "years": "Years",
     "report": {
-      "mainTitle": "Bank Loan Application Report",
-      "bankName": "LoanView Financial Services",
-      "bankNameLabel": "Bank Name",
-      "applicantName": "Applicant Name",
-      "applicantId": "Applicant ID",
-      "date": "Date",
-      "sampleData": "Sample Data (No application submitted)",
-      "infoText": "The report will be generated based on the latest 'Detailed Application' submitted. If no application is found, sample data will be used.",
+      "mainTitle": "Comprehensive Loan Analysis Report",
+      "reportFor": "Report For",
+      "date": "Report Date",
+      "sampleData": "No Applicant Data Found",
       "sectionTitles": {
-        "coverPage": "1. Cover Page",
-        "applicantInfo": "2. Applicant Information",
-        "loanRequest": "3. Loan Request Summary",
-        "financialProfile": "4. Applicant Financial Profile",
-        "creditAssessment": "5. Credit Assessment",
-        "loanEligibility": "6. Loan Eligibility",
-        "emiPlan": "7. EMI & Repayment Plan",
-        "riskAssessment": "8. Risk Assessment",
-        "recommendation": "9. Recommendation & Approval",
-        "appendix": "10. Appendix"
-      },
-      "interestRateOffered": "Interest Rate Offered",
-      "dtiRatio": "Debt-to-Income Ratio",
-      "loanHistory": "Loan History",
-      "repaymentTrack": "Repayment Track Record",
-      "eligibleAmount": "Eligible Loan Amount",
-      "approvedTenure": "Approved Tenure",
-      "maxEMICapacity": "Max EMI Capacity",
-      "emiChartPlaceholder": "[Chart showing EMI vs Tenure Comparison will be rendered here]",
-      "riskLevel": "Risk Level",
-      "keyFactors": "Key Factors Considered",
-      "loanStatus": "Loan Status",
-      "officerComments": "Officer's Comments",
-      "nextSteps": "Next Steps"
+        "dashboardSummary": "1. Dashboard Market Summary",
+        "emiComparison": "2. EMI Calculation Summary",
+        "applicationSummary": "3. Application Data Summary",
+        "standardRates": "4. Standard Loan Interest Rates",
+        "bankOfferings": "5. Live Bank Loan Offerings"
+      }
     },
     "loanSummary": {
       "title": "Loan Calculation Summary",
@@ -325,8 +305,8 @@
       "loanAmount": "Loan Amount",
       "interestRate": "Interest Rate",
       "tenure": "Tenure",
-      "monthlyEMI": "EMI Amount",
-      "totalInterest": "Total Repayable Amount",
+      "monthlyEMI": "Calculated Monthly EMI",
+      "totalInterest": "Total Interest Payable",
       "totalPayment": "Total Repayable Amount",
       "principalAmount": "Principal Amount"
     },

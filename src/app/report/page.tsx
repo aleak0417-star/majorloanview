@@ -5,34 +5,54 @@ import { useState, useEffect } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { generateLoanReportPdf } from '@/lib/pdfUtils';
-import type { DetailedApplicationData } from '@/types';
-import { FileDown, DownloadCloud } from 'lucide-react';
+import { generateLoanReportPdf, type LoanReportData } from '@/lib/pdfUtils';
+import type { DetailedApplicationData, SimpleApplicationData, Bank, LoanType } from '@/types';
+import { FileDown, DownloadCloud, Loader2 } from 'lucide-react';
+import { db } from '@/lib/firebase';
+import { collection, getDocs } from 'firebase/firestore';
+import { LOAN_TYPES } from '@/constants/appConstants';
 
 export default function ReportPage() {
   const i18n = useI18n();
   const { t } = i18n;
-  const [detailedApplication, setDetailedApplication] = useState<DetailedApplicationData | null>(null);
-  const [isDataLoaded, setIsDataLoaded] = useState(false);
+  const [reportData, setReportData] = useState<LoanReportData | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    try {
-      const savedDetailed: DetailedApplicationData[] = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
-      // Get the most recent application
-      if (savedDetailed.length > 0) {
-        setDetailedApplication(savedDetailed[savedDetailed.length - 1]);
+    const loadAllDataForReport = async () => {
+      setIsLoading(true);
+      try {
+        // 1. Fetch data from localStorage
+        const detailedApps: DetailedApplicationData[] = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
+        const simpleApps: SimpleApplicationData[] = JSON.parse(localStorage.getItem('simpleApplications') || '[]');
+        const loanComparisonData = JSON.parse(localStorage.getItem('loanReportData') || 'null');
+
+        // 2. Fetch live bank data from Firestore
+        const banksCollectionRef = collection(db, 'banks');
+        const snapshot = await getDocs(banksCollectionRef);
+        const banksData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Bank));
+
+        setReportData({
+          detailedApplication: detailedApps.length > 0 ? detailedApps[detailedApps.length - 1] : null,
+          simpleApplication: simpleApps.length > 0 ? simpleApps[simpleApps.length - 1] : null,
+          loanComparisonData: loanComparisonData,
+          banksData: banksData,
+          loanTypes: LOAN_TYPES,
+        });
+      } catch (error) {
+        console.error("Failed to load data for report:", error);
+        setReportData(null);
+      } finally {
+        setIsLoading(false);
       }
-    } catch (error) {
-      console.error("Failed to load data from local storage:", error);
-      setDetailedApplication(null);
-    } finally {
-      setIsDataLoaded(true);
-    }
+    };
+
+    loadAllDataForReport();
   }, []);
 
   const handleDownloadPdf = () => {
-    if (!isDataLoaded) return;
-    generateLoanReportPdf(i18n, detailedApplication);
+    if (isLoading || !reportData) return;
+    generateLoanReportPdf(i18n, reportData);
   };
 
   return (
@@ -58,9 +78,23 @@ export default function ReportPage() {
               <p className="text-sm text-secondary-foreground">{t('pdf.report.infoText')}</p>
            </div>
           
-          <Button onClick={handleDownloadPdf} size="lg" className="shadow-md hover:shadow-lg transition-shadow" disabled={!isDataLoaded}>
-            <DownloadCloud className="mr-2 h-5 w-5" />
-            {t('reportPage.downloadButton_v1')}
+          <Button 
+            onClick={handleDownloadPdf} 
+            size="lg" 
+            className="shadow-md hover:shadow-lg transition-shadow" 
+            disabled={isLoading}
+          >
+            {isLoading ? (
+              <>
+                <Loader2 className="mr-2 h-5 w-5 animate-spin" />
+                {t('reportPage.loading')}
+              </>
+            ) : (
+               <>
+                <DownloadCloud className="mr-2 h-5 w-5" />
+                {t('reportPage.downloadButton_v1')}
+               </>
+            )}
           </Button>
         </CardContent>
       </Card>
