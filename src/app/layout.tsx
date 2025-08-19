@@ -5,7 +5,6 @@ import './globals.css';
 import { I18nProvider } from '@/contexts/I18nContext';
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
-import ClientOnly from '@/components/shared/ClientOnly';
 import { ClientLayout } from '@/components/layout/ClientLayout';
 
 const geistSans = Geist({
@@ -36,14 +35,11 @@ export default function RootLayout({
           geistSans.variable,
           geistMono.variable
         )}
-        suppressHydrationWarning={true}
       >
         <I18nProvider>
-          <ClientOnly>
             <ClientLayout>
               {children}
             </ClientLayout>
-          </ClientOnly>
           <Toaster />
         </I18nProvider>
       </body>
