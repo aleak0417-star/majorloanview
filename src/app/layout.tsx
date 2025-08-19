@@ -9,6 +9,7 @@ import { AppSidebar } from '@/components/layout/AppSidebar';
 import { SidebarProvider, SidebarInset } from '@/components/ui/sidebar';
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
+import ClientOnly from '@/components/shared/ClientOnly';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -34,23 +35,25 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body
         className={cn(
-          "min-h-screen bg-background font-sans antialiased", // Removed flex flex-col here, SidebarProvider will handle layout
+          "min-h-screen bg-background font-sans antialiased",
           geistSans.variable,
           geistMono.variable
         )}
         suppressHydrationWarning={true}
       >
         <I18nProvider>
-          <SidebarProvider defaultOpen={true}>
-            <AppSidebar />
-            <SidebarInset className="flex flex-col min-h-screen"> {/* Ensure SidebarInset takes full height and manages its children flex */}
-              <Header />
-              <main className="flex-grow container py-8">
-                {children}
-              </main>
-              <Footer />
-            </SidebarInset>
-          </SidebarProvider>
+            <ClientOnly>
+              <SidebarProvider defaultOpen={true}>
+                <AppSidebar />
+                <SidebarInset className="flex flex-col min-h-screen">
+                  <Header />
+                  <main className="flex-grow container py-8">
+                    {children}
+                  </main>
+                  <Footer />
+                </SidebarInset>
+              </SidebarProvider>
+            </ClientOnly>
           <Toaster />
         </I18nProvider>
       </body>
