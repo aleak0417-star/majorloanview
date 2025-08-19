@@ -45,7 +45,7 @@ export default function ApplicationFormPage() {
   const { toast } = useToast();
   const [isSubmitted, setIsSubmitted] = useState(false);
 
-  const initialFormState: DetailedApplicationData = {
+  const initialFormState: Omit<DetailedApplicationData, 'submissionDate'> = {
     personalDetails: {
       fullName: '', fatherHusbandName: '', dob: '', gender: '', maritalStatus: '', currentAddress: '', permanentAddress: '', phone: '', email: '', photo: '', idNumber: ''
     },
@@ -70,12 +70,11 @@ export default function ApplicationFormPage() {
     verification: {
       borrowerSignature: '', communityVerification: '', bankOfficerVerification: ''
     },
-    submissionDate: new Date().toISOString(),
   };
 
-  const [formData, setFormData] = useState<DetailedApplicationData>(initialFormState);
+  const [formData, setFormData] = useState<Omit<DetailedApplicationData, 'submissionDate'>>(initialFormState);
 
-  const handleChange = (section: keyof DetailedApplicationData, field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (section: keyof Omit<DetailedApplicationData, 'submissionDate'>, field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const value = e.target.value;
     setFormData(prev => ({
       ...prev,

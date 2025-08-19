@@ -1,6 +1,7 @@
 // src/app/rates/page.tsx
 "use client";
 
+import { useState, useEffect } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
 import { Table, TableBody, TableCell, TableCaption, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -9,7 +10,13 @@ import { HandCoins } from 'lucide-react';
 
 export default function InterestRatesPage() {
   const { t, formatNumber, formatDate } = useI18n();
-  const currentDate = new Date();
+  const [currentDate, setCurrentDate] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setCurrentDate(new Date());
+  }, []);
+
+  const formattedDate = currentDate ? formatDate(currentDate, { year: 'numeric', month: 'long', day: 'numeric' }) : '...';
 
   return (
     <div className="space-y-8">
@@ -24,7 +31,7 @@ export default function InterestRatesPage() {
         <CardHeader>
           <CardTitle>{t('interestRatesPage.loanCategory')}</CardTitle>
           <CardDescription>
-            {t('interestRatesPage.updatedOn', { date: formatDate(currentDate, { year: 'numeric', month: 'long', day: 'numeric' }) })}
+            {t('interestRatesPage.updatedOn', { date: formattedDate })}
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -46,7 +53,7 @@ export default function InterestRatesPage() {
                 </TableRow>
               ))}
             </TableBody>
-            <TableCaption>{t('interestRatesPage.updatedOn', { date: formatDate(currentDate) })}</TableCaption>
+            <TableCaption>{t('interestRatesPage.updatedOn', { date: currentDate ? formatDate(currentDate) : '...' })}</TableCaption>
           </Table>
         </CardContent>
       </Card>
