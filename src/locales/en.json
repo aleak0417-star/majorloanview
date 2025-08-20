@@ -5,12 +5,10 @@
     "dashboard": "Dashboard",
     "aiAdvisor": "AI Advisor",
     "applyLoan": "Apply for Loan",
-    "compareLoans": "Compare Loans",
-    "interestRates": "Interest Rates",
+    "compareLoans": "Compare & Calculate",
     "downloadReport": "Download Report",
     "applicationForm": "Detailed Application",
-    "viewApplications": "View Applications",
-    "emiCalculator": "EMI Calculator"
+    "viewApplications": "View Applications"
   },
   "dashboard": {
     "title": "Loan Dashboard",
@@ -246,14 +244,15 @@
     }
   },
   "compareLoans": {
-    "title": "Compare Loan Options",
-    "loanTypeComparison": "Loan Type Comparison",
+    "title": "Compare & Calculate Loans",
+    "loanTypeComparison": "Standard Loan Rate Comparison",
     "loanType": "Loan Type",
     "interestRate": "Interest Rate",
     "maxTenure": "Max Tenure (Months)",
     "maxAmount": "Max Amount (INR)",
-    "calculateEMI": "Calculate EMI",
-    "selectForEMI": "Select for EMI Calc",
+    "action": "Action",
+    "calculateEMI": "EMI Calculator & Amortization",
+    "selectForEMI": "Select Rate",
     "loanAmount": "Loan Amount",
     "loanTenure": "Loan Tenure (Months)",
     "monthlyEMI": "Monthly EMI",

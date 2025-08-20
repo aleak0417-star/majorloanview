@@ -39,9 +39,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: '/application-form', labelKey: 'nav.applicationForm', icon: FileEdit },
   { href: '/view-applications', labelKey: 'nav.viewApplications', icon: Archive },
   { href: '/compare', labelKey: 'nav.compareLoans', icon: GitCompareArrows },
-  { href: '/rates', labelKey: 'nav.interestRates', icon: HandCoins },
   { href: '/report', labelKey: 'nav.downloadReport', icon: FileDown },
-  { href: '/emi-calculator', labelKey: 'nav.emiCalculator', icon: Calculator },
 ];
 
 export const DASHBOARD_METRICS: LoanMetric[] = [

@@ -15,12 +15,21 @@ import { Separator } from '@/components/ui/separator';
 import { Slider } from '@/components/ui/slider';
 import { Calculator, Landmark, BarChart, TrendingUp } from 'lucide-react';
 
+interface AmortizationData {
+  month: number;
+  principal: number;
+  interest: number;
+  totalPayment: number;
+  remainingBalance: number;
+}
+
 export default function CompareLoansPage() {
   const { t, formatNumber } = useI18n();
   const [loanAmount, setLoanAmount] = useState<number>(500000); // Default to 5 Lakh INR
-  const [loanTenure, setLoanTenure] = useState<number>(60); // in months, e.g., 5 years
+  const [loanTenure, setLoanTenure] = useState<number>(60); // in months
   const [selectedLoanTypeRate, setSelectedLoanTypeRate] = useState<number | null>(LOAN_TYPES[0]?.interestRate || null);
   const [loanDetails, setLoanDetails] = useState<LoanDetails | null>(null);
+  const [amortizationSchedule, setAmortizationSchedule] = useState<AmortizationData[]>([]);
 
   useEffect(() => {
     // On initial load, try to get data from localStorage
@@ -33,10 +42,11 @@ export default function CompareLoansPage() {
     }
   }, []);
 
-  const handleCalculateEMI = () => {
+  const handleCalculate = () => {
     if (loanAmount > 0 && loanTenure > 0 && selectedLoanTypeRate !== null) {
       const details = calculateLoanDetails(loanAmount, selectedLoanTypeRate, loanTenure);
       setLoanDetails(details);
+
       if (details) {
         // Save to localStorage for the report page
         localStorage.setItem('loanReportData', JSON.stringify({
@@ -45,31 +55,45 @@ export default function CompareLoansPage() {
           loanTenureMonths: loanTenure,
           ...details
         }));
+        
+        // Generate Amortization Schedule
+        let balance = loanAmount;
+        const schedule: AmortizationData[] = [];
+        const monthlyRate = selectedLoanTypeRate / 12 / 100;
+        for (let i = 1; i <= loanTenure; i++) {
+          const interestPayment = balance * monthlyRate;
+          const principalPayment = details.emi - interestPayment;
+          balance -= principalPayment;
+          schedule.push({
+            month: i,
+            principal: principalPayment,
+            interest: interestPayment,
+            totalPayment: details.emi,
+            remainingBalance: Math.max(0, balance),
+          });
+        }
+        setAmortizationSchedule(schedule);
       }
     } else {
       setLoanDetails(null);
+      setAmortizationSchedule([]);
       localStorage.removeItem('loanReportData');
     }
   };
   
   const handleLoanTypeChangeForEMI = (rate: number) => {
     setSelectedLoanTypeRate(rate);
-    const details = calculateLoanDetails(loanAmount, rate, loanTenure);
-    setLoanDetails(details);
-     if (details) {
-        localStorage.setItem('loanReportData', JSON.stringify({
-          loanAmount: loanAmount,
-          interestRate: rate,
-          loanTenureMonths: loanTenure,
-          ...details
-        }));
-      }
+    // Reset details when a new loan type is selected, encouraging recalculation
+    setLoanDetails(null);
+    setAmortizationSchedule([]);
+    localStorage.removeItem('loanReportData');
   };
   
   const handleAmountChange = (value: number | string) => {
     const numValue = Number(value);
     setLoanAmount(numValue);
     setLoanDetails(null); 
+    setAmortizationSchedule([]);
     localStorage.removeItem('loanReportData');
   }
 
@@ -77,6 +101,7 @@ export default function CompareLoansPage() {
     const numValue = Number(value);
     setLoanTenure(numValue);
     setLoanDetails(null);
+    setAmortizationSchedule([]);
     localStorage.removeItem('loanReportData');
   }
 
@@ -84,6 +109,7 @@ export default function CompareLoansPage() {
     const numValue = Number(value);
     setSelectedLoanTypeRate(numValue);
     setLoanDetails(null);
+    setAmortizationSchedule([]);
     localStorage.removeItem('loanReportData');
   }
 
@@ -99,6 +125,7 @@ export default function CompareLoansPage() {
       <Card className="shadow-lg">
         <CardHeader>
           <CardTitle>{t('compareLoans.loanTypeComparison')}</CardTitle>
+          <CardDescription>{t('interestRatesPage.updatedOn', { date: new Date().toLocaleDateString() })}</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>
@@ -200,7 +227,7 @@ export default function CompareLoansPage() {
                 />
               </div>
             </div>
-            <Button onClick={handleCalculateEMI} className="w-full sm:w-auto">
+            <Button onClick={handleCalculate} className="w-full sm:w-auto">
                 <BarChart className="mr-2 h-4 w-4" />
                 {t('compareLoans.calculateEMIButton')}
             </Button>
@@ -248,6 +275,37 @@ export default function CompareLoansPage() {
             </Card>
         )}
       </div>
+
+       {amortizationSchedule.length > 0 && (
+          <Card className="shadow-xl">
+              <CardHeader>
+                  <CardTitle>{t('pdf.paymentPlan.title')}</CardTitle>
+                  <CardDescription>{t('emiCalculator.amortizationDescription')}</CardDescription>
+              </CardHeader>
+              <CardContent className="max-h-[500px] overflow-y-auto">
+                   <Table>
+                      <TableHeader className="sticky top-0 bg-card">
+                          <TableRow>
+                              <TableHead>#</TableHead>
+                              <TableHead className="text-right">{t('pdf.paymentPlan.principal')}</TableHead>
+                              <TableHead className="text-right">{t('pdf.paymentPlan.interest')}</TableHead>
+                              <TableHead className="text-right">{t('pdf.paymentPlan.balance')}</TableHead>
+                          </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                          {amortizationSchedule.map(row => (
+                              <TableRow key={row.month}>
+                                  <TableCell>{row.month}</TableCell>
+                                  <TableCell className="text-right">{formatNumber(row.principal, { style: 'currency', currency: 'INR' })}</TableCell>
+                                  <TableCell className="text-right">{formatNumber(row.interest, { style: 'currency', currency: 'INR' })}</TableCell>
+                                  <TableCell className="text-right">{formatNumber(row.remainingBalance, { style: 'currency', currency: 'INR' })}</TableCell>
+                              </TableRow>
+                          ))}
+                      </TableBody>
+                  </Table>
+              </CardContent>
+          </Card>
+       )}
     </div>
   );
 }
