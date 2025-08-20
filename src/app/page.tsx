@@ -3,14 +3,12 @@
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useI18n } from '@/hooks/useI18n';
-import { DASHBOARD_METRICS, LOAN_TYPES } from '@/constants/appConstants';
+import { LOAN_TYPES } from '@/constants/appConstants';
 import type { FilteredBankLoanProduct, Bank } from '@/types';
-import { MetricCard } from '@/components/dashboard/MetricCard';
 import { DashboardControls } from '@/components/dashboard/DashboardControls';
 import { KeyRateStats } from '@/components/dashboard/KeyRateStats';
 import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Activity, Building, Loader2, Sparkles } from 'lucide-react';
+import { Building, Loader2 } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
@@ -108,37 +106,31 @@ export default function DashboardPage() {
         </div>
       </div>
 
-      <section className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {DASHBOARD_METRICS.map((metric) => (
-          <MetricCard key={metric.labelKey} metric={metric} />
-        ))}
-      </section>
-
-      <section>
-        <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
-      </section>
+       <DashboardControls
+          banks={banksData}
+          loanTypes={LOAN_TYPES}
+          searchTerm={searchTerm}
+          onSearchTermChange={setSearchTerm}
+          selectedBank={selectedBank}
+          onSelectedBankChange={setSelectedBank}
+          selectedLoanType={selectedLoanType}
+          onSelectedLoanTypeChange={setSelectedLoanType}
+          selectedBankCategory={selectedBankCategory}
+          onSelectedBankCategoryChange={setSelectedBankCategory}
+          minRate={minRate}
+          onMinRateChange={setMinRate}
+          maxRate={maxRate}
+          onMaxRateChange={setMaxRate}
+          onDownloadCsv={handleDownloadCsv}
+      />
       
-      <section>
-           <DashboardControls
-              banks={banksData}
-              loanTypes={LOAN_TYPES}
-              searchTerm={searchTerm}
-              onSearchTermChange={setSearchTerm}
-              selectedBank={selectedBank}
-              onSelectedBankChange={setSelectedBank}
-              selectedLoanType={selectedLoanType}
-              onSelectedLoanTypeChange={setSelectedLoanType}
-              selectedBankCategory={selectedBankCategory}
-              onSelectedBankCategoryChange={setSelectedBankCategory}
-              minRate={minRate}
-              onMinRateChange={setMinRate}
-              maxRate={maxRate}
-              onMaxRateChange={setMaxRate}
-              onDownloadCsv={handleDownloadCsv}
-          />
+      <main className="grid flex-1 items-start gap-4 sm:gap-6">
+        <div className="grid auto-rows-max items-start gap-4 lg:col-span-2 lg:gap-6">
+          <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
           <BankLoanRatesTable banksLoanProducts={filteredLoanProducts} />
-      </section>
-
+        </div>
+      </main>
+      
       <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
          <LoanInterestRatesChart />
          <BankRatesComparisonChart filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
