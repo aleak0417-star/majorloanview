@@ -124,12 +124,9 @@ export default function DashboardPage() {
           onDownloadCsv={handleDownloadCsv}
       />
       
-      <main className="grid flex-1 items-start gap-4 sm:gap-6">
-        <div className="grid auto-rows-max items-start gap-4 lg:col-span-2 lg:gap-6">
-          <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
-          <BankLoanRatesTable banksLoanProducts={filteredLoanProducts} />
-        </div>
-      </main>
+      <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
+      
+      <BankLoanRatesTable banksLoanProducts={filteredLoanProducts} />
       
       <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
          <LoanInterestRatesChart />
