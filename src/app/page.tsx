@@ -106,22 +106,22 @@ export default function DashboardPage() {
         </div>
       </div>
 
-       <DashboardControls
-          banks={banksData}
-          loanTypes={LOAN_TYPES}
-          searchTerm={searchTerm}
-          onSearchTermChange={setSearchTerm}
-          selectedBank={selectedBank}
-          onSelectedBankChange={setSelectedBank}
-          selectedLoanType={selectedLoanType}
-          onSelectedLoanTypeChange={setSelectedLoanType}
-          selectedBankCategory={selectedBankCategory}
-          onSelectedBankCategoryChange={setSelectedBankCategory}
-          minRate={minRate}
-          onMinRateChange={setMinRate}
-          maxRate={maxRate}
-          onMaxRateChange={setMaxRate}
-          onDownloadCsv={handleDownloadCsv}
+      <DashboardControls
+        banks={banksData}
+        loanTypes={LOAN_TYPES}
+        searchTerm={searchTerm}
+        onSearchTermChange={setSearchTerm}
+        selectedBank={selectedBank}
+        onSelectedBankChange={setSelectedBank}
+        selectedLoanType={selectedLoanType}
+        onSelectedLoanTypeChange={setSelectedLoanType}
+        selectedBankCategory={selectedBankCategory}
+        onSelectedBankCategoryChange={setSelectedBankCategory}
+        minRate={minRate}
+        onMinRateChange={setMinRate}
+        maxRate={maxRate}
+        onMaxRateChange={setMaxRate}
+        onDownloadCsv={handleDownloadCsv}
       />
       
       <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
