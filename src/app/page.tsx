@@ -5,15 +5,16 @@ import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
 import type { FilteredBankLoanProduct, Bank } from '@/types';
-import { DashboardControls } from '@/components/dashboard/DashboardControls';
+import { CollapsibleControls } from '@/components/dashboard/CollapsibleControls';
 import { KeyRateStats } from '@/components/dashboard/KeyRateStats';
 import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
-import { Building, Loader2 } from 'lucide-react';
+import { Building, Loader2, Download } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
 import { db } from '@/lib/firebase';
 import { collection, onSnapshot } from 'firebase/firestore';
+import { Button } from '@/components/ui/button';
 
 export default function DashboardPage() {
   const i18n = useI18n();
@@ -104,9 +105,13 @@ export default function DashboardPage() {
             {t('dashboard.title')}
           </h1>
         </div>
+         <Button onClick={handleDownloadCsv} variant="outline">
+            <Download className="mr-2 h-4 w-4" />
+            {t('dashboard.bankLoanRates.downloadCsv')}
+          </Button>
       </div>
 
-      <DashboardControls
+      <CollapsibleControls
         banks={banksData}
         loanTypes={LOAN_TYPES}
         searchTerm={searchTerm}
@@ -121,7 +126,6 @@ export default function DashboardPage() {
         onMinRateChange={setMinRate}
         maxRate={maxRate}
         onMaxRateChange={setMaxRate}
-        onDownloadCsv={handleDownloadCsv}
       />
       
       <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />

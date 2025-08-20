@@ -22,6 +22,9 @@
         "loanOfferings": "Loan Offerings",
         "aiLoanAdvisor": "AI Loan Advisor"
     },
+     "collapsibleControls": {
+        "title": "Filter & Refine Market Data"
+    },
     "aiAdvisor": {
         "title": "AI Loan Advisor",
         "description": "Describe your situation to get personalized loan advice from our AI assistant.",
