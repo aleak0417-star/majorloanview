@@ -6,6 +6,7 @@ import { I18nProvider } from '@/contexts/I18nContext';
 import { Toaster } from "@/components/ui/toaster";
 import { cn } from '@/lib/utils';
 import { ClientLayout } from '@/components/layout/ClientLayout';
+import { AuthProvider } from '@/contexts/AuthContext';
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -37,12 +38,14 @@ export default function RootLayout({
           geistMono.variable
         )}
       >
-        <I18nProvider>
-            <ClientLayout>
-              {children}
-            </ClientLayout>
-          <Toaster />
-        </I18nProvider>
+        <AuthProvider>
+          <I18nProvider>
+              <ClientLayout>
+                {children}
+              </ClientLayout>
+            <Toaster />
+          </I18nProvider>
+        </AuthProvider>
       </body>
     </html>
   );

@@ -40,6 +40,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: '/view-applications', labelKey: 'nav.viewApplications', icon: Archive },
   { href: '/compare', labelKey: 'nav.compareLoans', icon: GitCompareArrows },
   { href: '/report', labelKey: 'nav.downloadReport', icon: FileDown },
+  { href: '/profile', labelKey: 'auth.profile.title', icon: User },
 ];
 
 export const DASHBOARD_METRICS: LoanMetric[] = [

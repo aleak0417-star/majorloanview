@@ -1,4 +1,3 @@
-
 // src/components/layout/Header.tsx
 "use client";
 
@@ -11,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Building, Sun, Moon } from 'lucide-react';
 import { useState, useEffect } from 'react';
+import { UserProfile } from './UserProfile';
 
 export function Header() {
   const { t } = useI18n();
@@ -46,6 +46,8 @@ export function Header() {
               {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </Button>
           )}
+
+          <UserProfile />
 
           <SidebarTrigger className="hidden md:flex" />
         </div>

@@ -99,6 +99,36 @@
       "yAxisLabel": "Interest Rate (%)"
     }
   },
+  "auth": {
+    "login": {
+      "title": "Login to your Account",
+      "description": "Enter your credentials to access the dashboard.",
+      "button": "Login",
+      "noAccount": "Don't have an account?",
+      "signUpLink": "Sign Up"
+    },
+    "signup": {
+      "title": "Create an Account",
+      "description": "Fill in the details below to create a new account.",
+      "button": "Sign Up",
+      "confirmPasswordLabel": "Confirm Password",
+      "passwordMismatch": "Passwords do not match.",
+      "haveAccount": "Already have an account?",
+      "loginLink": "Login"
+    },
+    "profile": {
+      "title": "My Profile",
+      "userProfile": "User Profile",
+      "detailsBelow": "Your account details are shown below.",
+      "loggedInAs": "Logged in as",
+      "menuItem": "Profile",
+      "signOut": "Sign Out",
+      "uid": "User ID"
+    },
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "errorTitle": "Authentication Error"
+  },
   "loanTypes": {
     "home": {
       "name": "Home Loan",
