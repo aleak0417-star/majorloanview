@@ -38,14 +38,14 @@ export default function RootLayout({
           geistMono.variable
         )}
       >
-        <AuthProvider>
-          <I18nProvider>
+        <I18nProvider>
+          <AuthProvider>
               <ClientLayout>
                 {children}
               </ClientLayout>
             <Toaster />
-          </I18nProvider>
-        </AuthProvider>
+          </AuthProvider>
+        </I18nProvider>
       </body>
     </html>
   );

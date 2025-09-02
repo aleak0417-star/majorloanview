@@ -12,8 +12,20 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
-import { Loader2, UserPlus } from 'lucide-react';
+import { Loader2, UserPlus, AlertTriangle } from 'lucide-react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { isFirebaseConfigValid, firebaseConfigError } from '@/lib/firebaseConfigCheck';
+
+
+const FirebaseConfigError = () => (
+  <Alert variant="destructive" className="mb-6">
+    <AlertTriangle className="h-4 w-4" />
+    <AlertTitle>Configuration Error</AlertTitle>
+    <AlertDescription>
+      {firebaseConfigError} Please update it with your project's credentials.
+    </AlertDescription>
+  </Alert>
+);
 
 export default function SignupPage() {
   const { t } = useI18n();
@@ -25,8 +37,12 @@ export default function SignupPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const isConfigValid = isFirebaseConfigValid();
+
   const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!isConfigValid) return;
+    
     if (password !== confirmPassword) {
       setError(t('auth.signup.passwordMismatch'));
       return;
@@ -55,13 +71,14 @@ export default function SignupPage() {
           <CardDescription>{t('auth.signup.description')}</CardDescription>
         </CardHeader>
         <CardContent>
-          <form onSubmit={handleSignup} className="space-y-6">
-            {error && (
-              <Alert variant="destructive">
-                <AlertTitle>{t('auth.errorTitle')}</AlertTitle>
-                <AlertDescription>{error}</AlertDescription>
-              </Alert>
-            )}
+          {!isConfigValid && <FirebaseConfigError />}
+          {error && (
+            <Alert variant="destructive">
+              <AlertTitle>{t('auth.errorTitle')}</AlertTitle>
+              <AlertDescription>{error}</AlertDescription>
+            </Alert>
+          )}
+          <form onSubmit={handleSignup} className="space-y-6 mt-4">
             <div className="space-y-2">
               <Label htmlFor="email">{t('auth.emailLabel')}</Label>
               <Input
@@ -71,7 +88,7 @@ export default function SignupPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                disabled={isLoading}
+                disabled={isLoading || !isConfigValid}
               />
             </div>
             <div className="space-y-2">
@@ -82,7 +99,7 @@ export default function SignupPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                disabled={isLoading}
+                disabled={isLoading || !isConfigValid}
               />
             </div>
             <div className="space-y-2">
@@ -93,10 +110,10 @@ export default function SignupPage() {
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
-                disabled={isLoading}
+                disabled={isLoading || !isConfigValid}
               />
             </div>
-            <Button type="submit" className="w-full" disabled={isLoading}>
+            <Button type="submit" className="w-full" disabled={isLoading || !isConfigValid}>
               {isLoading ? (
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
               ) : (

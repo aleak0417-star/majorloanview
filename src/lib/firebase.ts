@@ -2,6 +2,7 @@
 import { initializeApp, getApps, getApp, type FirebaseOptions } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
+import { isFirebaseConfigValid } from './firebaseConfigCheck';
 
 // Your web app's Firebase configuration
 const firebaseConfig: FirebaseOptions = {
@@ -13,20 +14,14 @@ const firebaseConfig: FirebaseOptions = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Check if the essential environment variables are loaded, especially on the server side during the build.
-if (!firebaseConfig.apiKey) {
-  throw new Error(
-    'Firebase API Key is missing. Make sure NEXT_PUBLIC_FIREBASE_API_KEY is set in your .env.local file and that the development server has been restarted.'
-  );
+// Check if the essential environment variables are loaded.
+if (!isFirebaseConfigValid()) {
+  console.warn("Firebase configuration is not valid. Please check your .env.local file. App functionality will be limited.");
 }
 
 // Initialize Firebase
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-
-// Initialize Cloud Firestore and get a reference to the service
 const db = getFirestore(app);
-
-// Initialize Firebase Authentication and get a reference to the service
 const auth = getAuth(app);
 
 export { db, auth };
