@@ -69,10 +69,6 @@ export interface LoanApplicationFormState {
     monthlyIncome: number;
     employmentStatus: string;
   };
-  documents: {
-    idProof: File | null;
-    addressProof: File | null;
-  };
 }
 
 export interface SimpleApplicationData {
@@ -85,10 +81,6 @@ export interface SimpleApplicationData {
   incomeDetails: {
     monthlyIncome: number;
     employmentStatus: string;
-  };
-  documents: {
-    idProof: string | null;
-    addressProof: string | null;
   };
   submissionDate: string;
 }

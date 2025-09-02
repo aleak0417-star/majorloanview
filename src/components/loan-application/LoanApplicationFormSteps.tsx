@@ -130,54 +130,10 @@ export function IncomeDetailsStep({ control, t }: StepProps) {
   );
 }
 
-export function DocumentUploadStep({ control, t }: StepProps) {
-
-  const FileUploadArea = ({ field, labelKey }: { field: any, labelKey: string }) => (
-    <FormItem>
-      <FormLabel>{t(labelKey)}</FormLabel>
-      <FormControl>
-        <div className="flex items-center justify-center w-full">
-            <label htmlFor={field.name} className="flex flex-col items-center justify-center w-full h-32 border-2 border-border border-dashed rounded-lg cursor-pointer bg-card hover:bg-secondary/80 transition-colors">
-                <div className="flex flex-col items-center justify-center pt-5 pb-6">
-                    <UploadCloud className="w-8 h-8 mb-2 text-muted-foreground" />
-                    <p className="mb-1 text-sm text-muted-foreground">
-                      {field.value ? (field.value as File).name : t('loanApplication.documentUploadForm.uploadHint')}
-                    </p>
-                </div>
-                <Input 
-                  id={field.name} 
-                  type="file" 
-                  className="hidden" 
-                  onChange={(e) => field.onChange(e.target.files ? e.target.files[0] : null)}
-                  accept="image/*,.pdf"
-                />
-            </label>
-        </div> 
-      </FormControl>
-      <FormMessage />
-    </FormItem>
-  );
-  
-  return (
-    <div className="space-y-4">
-      <FormField
-        control={control}
-        name="documents.idProof"
-        render={({ field }) => <FileUploadArea field={field} labelKey="loanApplication.documentUploadForm.idProof" />}
-      />
-      <FormField
-        control={control}
-        name="documents.addressProof"
-        render={({ field }) => <FileUploadArea field={field} labelKey="loanApplication.documentUploadForm.addressProof" />}
-      />
-    </div>
-  );
-}
-
 export function ReviewSubmitStep({ t, formatNumber, formData }: StepProps) {
   if (!formData) return <div>{t('loanApplication.reviewSubmitForm.loading')}</div>;
 
-  const { loanType, personalDetails, incomeDetails, documents } = formData;
+  const { loanType, personalDetails, incomeDetails } = formData;
   const selectedLoan = LOAN_TYPES.find(lt => lt.id === loanType);
 
   return (
@@ -190,8 +146,6 @@ export function ReviewSubmitStep({ t, formatNumber, formData }: StepProps) {
         <p><strong>{t('loanApplication.personalDetailsForm.phone')}:</strong> {personalDetails.phone}</p>
         <p><strong>{t('loanApplication.incomeDetailsForm.monthlyIncome')}:</strong> {formatNumber(incomeDetails.monthlyIncome, { style: 'currency', currency: 'INR' })}</p>
         <p><strong>{t('loanApplication.incomeDetailsForm.employmentStatus')}:</strong> {t(`loanApplication.incomeDetailsForm.${incomeDetails.employmentStatus.toLowerCase().replace('-', '')}`)}</p>
-        <p><strong>{t('loanApplication.documentUploadForm.idProof')}:</strong> {documents.idProof?.name || t('loanApplication.documentUploadForm.notUploaded')}</p>
-        <p><strong>{t('loanApplication.documentUploadForm.addressProof')}:</strong> {documents.addressProof?.name || t('loanApplication.documentUploadForm.notUploaded')}</p>
       </div>
     </div>
   );

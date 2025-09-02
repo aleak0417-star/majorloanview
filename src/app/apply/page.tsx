@@ -9,7 +9,7 @@ import { useI18n } from '@/hooks/useI18n';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
-import { PersonalDetailsStep, IncomeDetailsStep, DocumentUploadStep, ReviewSubmitStep, LoanTypeStep } from '@/components/loan-application/LoanApplicationFormSteps';
+import { PersonalDetailsStep, IncomeDetailsStep, ReviewSubmitStep, LoanTypeStep } from '@/components/loan-application/LoanApplicationFormSteps';
 import type { LoanApplicationFormState } from '@/types';
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, FileText, Loader2 } from 'lucide-react';
@@ -18,7 +18,6 @@ const stepsConfig = [
   { id: 'loanType', labelKey: 'loanApplication.selectLoanType', component: LoanTypeStep },
   { id: 'personalDetails', labelKey: 'loanApplication.steps.personalDetails', component: PersonalDetailsStep },
   { id: 'incomeDetails', labelKey: 'loanApplication.steps.incomeDetails', component: IncomeDetailsStep },
-  { id: 'documentUpload', labelKey: 'loanApplication.steps.documentUpload', component: DocumentUploadStep },
   { id: 'reviewSubmit', labelKey: 'loanApplication.steps.reviewSubmit', component: ReviewSubmitStep },
 ];
 
@@ -42,19 +41,12 @@ const getValidationSchema = (stepIndex: number, t: Function) => {
       employmentStatus: z.string().min(1, requiredMsg),
     }),
   });
-  const documentUploadSchema = z.object({
-    documents: z.object({
-      idProof: z.any().refine(file => file instanceof File, requiredMsg).optional().nullable(), 
-      addressProof: z.any().refine(file => file instanceof File, requiredMsg).optional().nullable(),
-    }),
-  });
 
   switch (stepIndex) {
     case 0: return loanTypeSchema;
     case 1: return loanTypeSchema.merge(personalDetailsSchema);
     case 2: return loanTypeSchema.merge(personalDetailsSchema).merge(incomeDetailsSchema);
-    case 3: return loanTypeSchema.merge(personalDetailsSchema).merge(incomeDetailsSchema).merge(documentUploadSchema);
-    default: return loanTypeSchema.merge(personalDetailsSchema).merge(incomeDetailsSchema).merge(documentUploadSchema);
+    default: return loanTypeSchema.merge(personalDetailsSchema).merge(incomeDetailsSchema);
   }
 };
 
@@ -77,7 +69,6 @@ export default function ApplyLoanPage() {
       loanType: '',
       personalDetails: { fullName: '', email: '', phone: '' },
       incomeDetails: { monthlyIncome: 50000, employmentStatus: '' }, // Default income in INR
-      documents: { idProof: null, addressProof: null },
     },
   });
 
@@ -88,7 +79,6 @@ export default function ApplyLoanPage() {
       0: "loanType",
       1: ["personalDetails.fullName", "personalDetails.email", "personalDetails.phone"],
       2: ["incomeDetails.monthlyIncome", "incomeDetails.employmentStatus"],
-      3: [], // Document upload, currently not strictly validated before next
     };
     
     const fieldsToValidate = fieldsToValidateMapping[currentStep];
@@ -104,7 +94,7 @@ export default function ApplyLoanPage() {
 
   const handlePrevious = () => {
     if (currentStep > 0) {
-      setCurrentStep((prev) => prev + 1);
+      setCurrentStep((prev) => prev - 1);
     }
   };
 
@@ -117,10 +107,6 @@ export default function ApplyLoanPage() {
     try {
       const simplifiedData = {
         ...data,
-        documents: {
-          idProof: data.documents.idProof?.name || null,
-          addressProof: data.documents.addressProof?.name || null,
-        },
         submissionDate: new Date().toISOString(),
       };
       

@@ -66,7 +66,7 @@ const DetailedApplicationCard = ({ application, index, onDelete }: { application
 
 const SimpleApplicationCard = ({ application, index, onDelete }: { application: SimpleApplicationData; index: number; onDelete: (index: number) => void; }) => {
   const { t, formatDate, formatNumber } = useI18n();
-  const { personalDetails, incomeDetails, documents, submissionDate, loanType } = application;
+  const { personalDetails, incomeDetails, submissionDate, loanType } = application;
 
   return (
     <Card className="shadow-lg">
@@ -82,8 +82,6 @@ const SimpleApplicationCard = ({ application, index, onDelete }: { application: 
           <DetailRow label={t('loanApplication.personalDetailsForm.phone')} value={personalDetails.phone} />
           <DetailRow label={t('loanApplication.incomeDetailsForm.monthlyIncome')} value={formatNumber(incomeDetails.monthlyIncome, { style: 'currency', currency: 'INR' })} />
           <DetailRow label={t('loanApplication.incomeDetailsForm.employmentStatus')} value={incomeDetails.employmentStatus} />
-          <DetailRow label={t('loanApplication.documentUploadForm.idProof')} value={documents.idProof} />
-          <DetailRow label={t('loanApplication.documentUploadForm.addressProof')} value={documents.addressProof} />
       </CardContent>
        <CardFooter className="flex justify-end border-t pt-4">
           <Button variant="destructive" size="sm" onClick={() => onDelete(index)}>
