@@ -1,2 +1,2 @@
-import { config } from 'dotenv';
-config();
+// This file is used to configure the Genkit development server.
+// Environment variables are now loaded via next.config.ts.
