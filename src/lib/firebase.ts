@@ -1,21 +1,21 @@
 // src/lib/firebase.ts
-import { initializeApp } from 'firebase/app';
+import { initializeApp, getApps, getApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 import { getAuth } from 'firebase/auth';
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  projectId: "loanview-8n3ln",
-  appId: "1:775219495700:web:edd4ff248e0420a303f801",
-  storageBucket: "loanview-8n3ln.firebasestorage.app",
-  apiKey: "AIzaSyDZbu7qGnxdekVwDTcrh0e_ueFzxPB7TxM",
-  authDomain: "loanview-8n3ln.firebaseapp.com",
-  measurementId: "",
-  messagingSenderId: "775219495700"
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
 };
 
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+
 
 // Initialize Cloud Firestore and get a reference to the service
 const db = getFirestore(app);
