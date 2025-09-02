@@ -28,9 +28,15 @@ export function UserProfile() {
   const handleSignOut = async () => {
     try {
       await signOut(auth);
+      
+      // Clear user-specific data from localStorage
+      localStorage.removeItem('detailedApplications');
+      localStorage.removeItem('simpleApplications');
+      localStorage.removeItem('loanReportData');
+
       toast({
         title: "Signed Out",
-        description: "You have been successfully signed out.",
+        description: "You have been successfully signed out and your data has been cleared.",
       });
       router.push('/login');
     } catch (error) {
