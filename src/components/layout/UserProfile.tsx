@@ -29,10 +29,8 @@ export function UserProfile() {
     try {
       await signOut(auth);
       
-      // Clear user-specific data from localStorage
-      localStorage.removeItem('detailedApplications');
-      localStorage.removeItem('simpleApplications');
-      localStorage.removeItem('loanReportData');
+      // Clear all user-specific data from localStorage for security
+      localStorage.clear();
 
       toast({
         title: "Signed Out",

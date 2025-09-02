@@ -1,7 +1,9 @@
 // src/app/application-form/page.tsx
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/contexts/AuthContext';
 import { useI18n } from '@/hooks/useI18n';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -9,7 +11,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from "@/hooks/use-toast";
-import { FileEdit, CheckCircle } from 'lucide-react';
+import { FileEdit, CheckCircle, Loader2 } from 'lucide-react';
 import type { DetailedApplicationData } from '@/types';
 
 const FormSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -43,7 +45,15 @@ const FormField = ({ label, id, placeholder, component = "input", value, onChang
 export default function ApplicationFormPage() {
   const { t } = useI18n();
   const { toast } = useToast();
+  const { user, loading } = useAuth();
+  const router = useRouter();
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+    }
+  }, [user, loading, router]);
 
   const initialFormState: Omit<DetailedApplicationData, 'submissionDate'> = {
     personalDetails: {
@@ -108,6 +118,14 @@ export default function ApplicationFormPage() {
       });
     }
   };
+
+  if (loading || !user) {
+    return (
+      <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   if (isSubmitted) {
     return (

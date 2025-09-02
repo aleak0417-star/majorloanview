@@ -1,10 +1,12 @@
 // src/app/apply/page.tsx
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
+import { useRouter } from 'next/navigation';
+import { useAuth } from '@/contexts/AuthContext';
 import { useI18n } from '@/hooks/useI18n';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -53,9 +55,17 @@ const getValidationSchema = (stepIndex: number, t: Function) => {
 export default function ApplyLoanPage() {
   const { t, formatNumber } = useI18n();
   const { toast } = useToast();
+  const { user, loading } = useAuth();
+  const router = useRouter();
   const [currentStep, setCurrentStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+    }
+  }, [user, loading, router]);
 
   const totalSteps = stepsConfig.length;
   const progress = ((currentStep + 1) / totalSteps) * 100;
@@ -131,6 +141,14 @@ export default function ApplyLoanPage() {
       });
     }
   };
+
+  if (loading || !user) {
+    return (
+      <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
+    );
+  }
   
   if (isSubmitted) {
     return (
