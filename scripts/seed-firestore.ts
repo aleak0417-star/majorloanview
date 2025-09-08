@@ -1,7 +1,35 @@
 // scripts/seed-firestore.ts
-import { collection, writeBatch, getDocs } from 'firebase/firestore';
-import { db } from '../src/lib/firebase';
+// This script now requires environment variables to be loaded to connect to Firebase.
+// You must run it with a tool that loads .env files, e.g., using `dotenv` package.
+// Example command: `npm install -g dotenv-cli` then `dotenv tsx scripts/seed-firestore.ts`
+
+import { initializeApp, getApps, getApp, type FirebaseOptions } from 'firebase/app';
+import { getFirestore, collection, writeBatch, getDocs } from 'firebase/firestore';
 import { BANKS_DATA } from '../src/constants/appConstants';
+
+// Manually load environment variables for the script
+import dotenv from 'dotenv';
+import path from 'path';
+dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
+
+
+const firebaseConfig: FirebaseOptions = {
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+};
+
+if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
+    console.error("Firebase configuration is missing in .env.local. Seeding cannot proceed.");
+    process.exit(1);
+}
+
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+const db = getFirestore(app);
+
 
 async function seedFirestore() {
   console.log('Starting to seed Firestore...');

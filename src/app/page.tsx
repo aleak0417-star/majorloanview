@@ -12,13 +12,14 @@ import { Building, Loader2, Download } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
-import { db } from '@/lib/firebase';
 import { collection, onSnapshot } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function DashboardPage() {
   const i18n = useI18n();
   const { t } = i18n;
+  const { services } = useAuth();
 
   const [banksData, setBanksData] = useState<Bank[]>([]);
   const [loading, setLoading] = useState(true);
@@ -30,6 +31,11 @@ export default function DashboardPage() {
   const [maxRate, setMaxRate] = useState('');
 
   useEffect(() => {
+    if (!services) {
+      setLoading(false);
+      return;
+    }
+    const { db } = services;
     const banksCollectionRef = collection(db, 'banks');
     const unsubscribe = onSnapshot(banksCollectionRef, (snapshot) => {
       const newBanksData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Bank));
@@ -41,7 +47,7 @@ export default function DashboardPage() {
     });
 
     return () => unsubscribe();
-  }, []);
+  }, [services]);
 
   const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
     return banksData.flatMap(bank => 
@@ -105,7 +111,7 @@ export default function DashboardPage() {
             {t('dashboard.title')}
           </h1>
         </div>
-         <Button onClick={handleDownloadCsv} variant="outline">
+         <Button onClick={handleDownloadCsv} variant="outline" disabled={filteredLoanProducts.length === 0}>
             <Download className="mr-2 h-4 w-4" />
             {t('dashboard.bankLoanRates.downloadCsv')}
           </Button>

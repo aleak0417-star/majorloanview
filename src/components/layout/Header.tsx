@@ -8,17 +8,16 @@ import { useTheme } from '@/hooks/useTheme';
 import { LanguageSelector } from '@/components/shared/LanguageSelector';
 import { Button } from '@/components/ui/button';
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { Building, Sun, Moon, LogOut, User } from 'lucide-react';
+import { Building, Sun, Moon, LogOut, User, LogIn } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
-import { auth } from '@/lib/firebase';
 import { signOut } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 
 export function Header() {
   const { t } = useI18n();
   const { theme, toggleTheme } = useTheme();
-  const { user } = useAuth();
+  const { user, services } = useAuth();
   const { toast } = useToast();
   const [mounted, setMounted] = useState(false);
 
@@ -27,8 +26,12 @@ export function Header() {
   }, []);
 
   const handleLogout = async () => {
+    if (!services) {
+      toast({ title: "Error", description: "Authentication service not available.", variant: "destructive" });
+      return;
+    }
     try {
-      await signOut(auth);
+      await signOut(services.auth);
       toast({ title: "Logged out successfully!" });
     } catch (error: any) {
       toast({ title: "Logout Error", description: error.message, variant: "destructive" });
@@ -71,11 +74,15 @@ export function Header() {
               </Button>
             </>
           ) : (
-            <Button asChild variant="outline">
-              <Link href="/login">Login</Link>
-            </Button>
+             services && ( // Only show login button if firebase is configured
+              <Button asChild variant="outline">
+                <Link href="/login" className="flex items-center gap-2">
+                  <LogIn className="h-4 w-4" />
+                  Login
+                </Link>
+              </Button>
+            )
           )}
-
 
           <SidebarTrigger className="hidden md:flex" />
         </div>

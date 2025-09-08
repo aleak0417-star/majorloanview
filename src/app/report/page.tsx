@@ -6,15 +6,16 @@ import { useI18n } from '@/hooks/useI18n';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { generateLoanReportPdf, type LoanReportData } from '@/lib/pdfUtils';
-import type { DetailedApplicationData, SimpleApplicationData, Bank, LoanType } from '@/types';
+import type { DetailedApplicationData, SimpleApplicationData, Bank } from '@/types';
 import { FileDown, DownloadCloud, Loader2 } from 'lucide-react';
-import { db } from '@/lib/firebase';
 import { collection, getDocs } from 'firebase/firestore';
 import { LOAN_TYPES } from '@/constants/appConstants';
+import { useAuth } from '@/contexts/AuthContext';
 
 export default function ReportPage() {
   const i18n = useI18n();
   const { t } = i18n;
+  const { services } = useAuth();
   const [reportData, setReportData] = useState<LoanReportData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -28,9 +29,12 @@ export default function ReportPage() {
         const loanComparisonData = JSON.parse(localStorage.getItem('loanReportData') || 'null');
 
         // 2. Fetch live bank data from Firestore
-        const banksCollectionRef = collection(db, 'banks');
-        const snapshot = await getDocs(banksCollectionRef);
-        const banksData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Bank));
+        let banksData: Bank[] = [];
+        if (services?.db) {
+          const banksCollectionRef = collection(services.db, 'banks');
+          const snapshot = await getDocs(banksCollectionRef);
+          banksData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Bank));
+        }
 
         setReportData({
           detailedApplication: detailedApps.length > 0 ? detailedApps[detailedApps.length - 1] : null,
@@ -48,7 +52,7 @@ export default function ReportPage() {
     };
 
     loadAllDataForReport();
-  }, []);
+  }, [services]);
 
   const handleDownloadPdf = () => {
     if (isLoading || !reportData) return;
