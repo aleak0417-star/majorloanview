@@ -2,13 +2,11 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { useRouter } from 'next/navigation';
-import { useAuth } from '@/contexts/AuthContext';
 import { useI18n } from '@/hooks/useI18n';
 import type { DetailedApplicationData, SimpleApplicationData } from '@/types';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { FileSearch, Loader2 } from 'lucide-react';
+import { FileSearch } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -97,32 +95,21 @@ const SimpleApplicationCard = ({ application, index, onDelete }: { application: 
 
 export default function ViewApplicationsPage() {
   const { t } = useI18n();
-  const { user, loading } = useAuth();
-  const router = useRouter();
   const [detailedApplications, setDetailedApplications] = useState<DetailedApplicationData[]>([]);
   const [simpleApplications, setSimpleApplications] = useState<SimpleApplicationData[]>([]);
 
   useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login');
+    try {
+      const savedDetailed = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
+      setDetailedApplications(savedDetailed);
+      const savedSimple = JSON.parse(localStorage.getItem('simpleApplications') || '[]');
+      setSimpleApplications(savedSimple);
+    } catch (error) {
+      console.error("Failed to load applications from local storage:", error);
+      setDetailedApplications([]);
+      setSimpleApplications([]);
     }
-  }, [user, loading, router]);
-
-  useEffect(() => {
-    // Only run this effect if the user is logged in
-    if (user) {
-        try {
-        const savedDetailed = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
-        setDetailedApplications(savedDetailed);
-        const savedSimple = JSON.parse(localStorage.getItem('simpleApplications') || '[]');
-        setSimpleApplications(savedSimple);
-        } catch (error) {
-        console.error("Failed to load applications from local storage:", error);
-        setDetailedApplications([]);
-        setSimpleApplications([]);
-        }
-    }
-  }, [user]); // Rerun when user state changes
+  }, []);
 
   const handleDeleteDetailed = (indexToDelete: number) => {
     const updated = detailedApplications.filter((_, index) => index !== indexToDelete);
@@ -147,14 +134,6 @@ export default function ViewApplicationsPage() {
         }
       }
   };
-
-  if (loading || !user) {
-    return (
-      <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
-        <Loader2 className="h-12 w-12 animate-spin text-primary" />
-      </div>
-    );
-  }
 
   return (
     <div className="space-y-8">
