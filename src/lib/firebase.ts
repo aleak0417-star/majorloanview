@@ -1,10 +1,9 @@
 // src/lib/firebase.ts
-import { initializeApp, getApps, getApp, type FirebaseOptions } from 'firebase/app';
-import { getFirestore } from 'firebase/firestore';
+import { initializeApp, getApp, getApps, type FirebaseOptions } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
+import { getFirestore } from 'firebase/firestore';
 import { isFirebaseConfigValid } from './firebaseConfigCheck';
 
-// Your web app's Firebase configuration
 const firebaseConfig: FirebaseOptions = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -14,14 +13,16 @@ const firebaseConfig: FirebaseOptions = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Check if the essential environment variables are loaded.
-if (!isFirebaseConfigValid()) {
-  console.warn("Firebase configuration is not valid. Please check your .env.local file. App functionality will be limited.");
-}
-
 // Initialize Firebase
-const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
-const db = getFirestore(app);
-const auth = getAuth(app);
+// We add a check to see if the config is valid before initializing
+const app =
+  isFirebaseConfigValid() && !getApps().length
+    ? initializeApp(firebaseConfig)
+    : getApps().length
+    ? getApp()
+    : null;
 
-export { db, auth };
+const auth = app ? getAuth(app) : null;
+const db = app ? getFirestore(app) : null;
+
+export { app, db, auth };

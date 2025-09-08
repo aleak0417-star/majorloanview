@@ -40,7 +40,7 @@ export default function LoginPage() {
 
   const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!isConfigValid) return;
+    if (!isConfigValid || !auth) return;
 
     setIsLoading(true);
     setError(null);

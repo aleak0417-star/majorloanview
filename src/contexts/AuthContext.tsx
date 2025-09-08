@@ -19,8 +19,8 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Only subscribe to auth state changes if the config is valid.
-    if (isFirebaseConfigValid()) {
+    // Only subscribe to auth state changes if the config is valid and auth is initialized.
+    if (isFirebaseConfigValid() && auth) {
       const unsubscribe = onAuthStateChanged(auth, (user) => {
         setUser(user);
         setLoading(false);

@@ -41,7 +41,7 @@ export default function SignupPage() {
 
   const handleSignup = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!isConfigValid) return;
+    if (!isConfigValid || !auth) return;
     
     if (password !== confirmPassword) {
       setError(t('auth.signup.passwordMismatch'));
