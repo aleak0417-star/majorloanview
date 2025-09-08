@@ -2,8 +2,9 @@
 import { initializeApp, getApp, getApps, type FirebaseOptions } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
-import { isFirebaseConfigValid } from './firebaseConfigCheck';
 
+// This is the configuration for your Firebase project.
+// It is crucial that the values in your .env.local file are correct.
 const firebaseConfig: FirebaseOptions = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -14,15 +15,10 @@ const firebaseConfig: FirebaseOptions = {
 };
 
 // Initialize Firebase
-// We add a check to see if the config is valid before initializing
-const app =
-  isFirebaseConfigValid() && !getApps().length
-    ? initializeApp(firebaseConfig)
-    : getApps().length
-    ? getApp()
-    : null;
+// A check is performed to prevent re-initialization in Next.js's hot-reload environment.
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
-const auth = app ? getAuth(app) : null;
-const db = app ? getFirestore(app) : null;
+const auth = getAuth(app);
+const db = getFirestore(app);
 
 export { app, db, auth };
