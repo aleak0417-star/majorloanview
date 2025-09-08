@@ -9,7 +9,7 @@ export const isFirebaseConfigValid = () => {
     process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
     process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
   ];
-  return requiredKeys.every(key => key && !key.startsWith('your-'));
+  return requiredKeys.every(key => key && !key.includes('your-'));
 };
 
 export const firebaseConfig: FirebaseOptions = {

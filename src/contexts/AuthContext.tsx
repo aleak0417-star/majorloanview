@@ -5,8 +5,8 @@ import React, { createContext, useContext, useState, useEffect, type ReactNode }
 import { initializeApp, getApps, getApp, type FirebaseApp } from 'firebase/app';
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, type Auth, type User } from 'firebase/auth';
 import { getFirestore, type Firestore } from 'firebase/firestore';
+import { firebaseConfig, isFirebaseConfigValid } from '@/lib/firebase';
 import { Loader2 } from 'lucide-react';
-import { isFirebaseConfigValid, firebaseConfig } from '@/lib/firebase';
 
 interface FirebaseServices {
   app: FirebaseApp;
