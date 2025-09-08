@@ -12,7 +12,15 @@ const firebaseConfig: FirebaseOptions = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-// Initialize Firebase
+// For debugging: Log the config to verify environment variables are loaded.
+// As per your instructions, this will help confirm the keys are being read.
+if (typeof window !== 'undefined') {
+  console.log("Firebase config (debug) -> apiKey:", firebaseConfig.apiKey);
+  console.log("authDomain:", firebaseConfig.authDomain);
+  console.log("projectId:", firebaseConfig.projectId);
+}
+
+// Initialize Firebase (avoid re-initializing in Next.js hot reload)
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 const auth = getAuth(app);
 const db = getFirestore(app);
