@@ -8,7 +8,7 @@ import { useTheme } from '@/hooks/useTheme';
 import { LanguageSelector } from '@/components/shared/LanguageSelector';
 import { Button } from '@/components/ui/button';
 import { SidebarTrigger } from '@/components/ui/sidebar';
-import { Building, Sun, Moon, LogOut, User, LogIn } from 'lucide-react';
+import { Building, Sun, Moon, LogOut, User, LogIn, Loader2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { signOut } from 'firebase/auth';
@@ -17,7 +17,7 @@ import { useToast } from '@/hooks/use-toast';
 export function Header() {
   const { t } = useI18n();
   const { theme, toggleTheme } = useTheme();
-  const { user, services } = useAuth();
+  const { user, services, loading, configValid } = useAuth();
   const { toast } = useToast();
   const [mounted, setMounted] = useState(false);
 
@@ -26,7 +26,7 @@ export function Header() {
   }, []);
 
   const handleLogout = async () => {
-    if (!services) {
+    if (!services?.auth) {
       toast({ title: "Error", description: "Authentication service not available.", variant: "destructive" });
       return;
     }
@@ -63,7 +63,9 @@ export function Header() {
             </Button>
           )}
 
-          {user ? (
+          {loading ? (
+            <Loader2 className="h-5 w-5 animate-spin" />
+          ) : user ? (
             <>
               <div className="hidden sm:flex items-center gap-2 text-sm text-muted-foreground">
                 <User className="h-4 w-4" />
@@ -74,7 +76,7 @@ export function Header() {
               </Button>
             </>
           ) : (
-             services && ( // Only show login button if firebase is configured
+             configValid && ( // Only show login button if firebase is configured
               <Button asChild variant="outline">
                 <Link href="/login" className="flex items-center gap-2">
                   <LogIn className="h-4 w-4" />

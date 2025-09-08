@@ -1,10 +1,10 @@
 // scripts/seed-firestore.ts
 // This script now requires environment variables to be loaded to connect to Firebase.
 // You must run it with a tool that loads .env files, e.g., using `dotenv` package.
-// Example command: `npm install -g dotenv-cli` then `dotenv tsx scripts/seed-firestore.ts`
+// Example command: `npm install -g dotenv-cli` then `dotenv -e .env.local tsx scripts/seed-firestore.ts`
 
 import { initializeApp, getApps, getApp, type FirebaseOptions } from 'firebase/app';
-import { getFirestore, collection, writeBatch, getDocs } from 'firebase/firestore';
+import { getFirestore, collection, writeBatch, getDocs, terminate } from 'firebase/firestore';
 import { BANKS_DATA } from '../src/constants/appConstants';
 
 // Manually load environment variables for the script
@@ -22,8 +22,8 @@ const firebaseConfig: FirebaseOptions = {
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
 
-if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
-    console.error("Firebase configuration is missing in .env.local. Seeding cannot proceed.");
+if (!firebaseConfig.apiKey || !firebaseConfig.projectId || firebaseConfig.apiKey.includes('your-')) {
+    console.error("Firebase configuration is missing or invalid in .env.local. Seeding cannot proceed.");
     process.exit(1);
 }
 
@@ -70,9 +70,9 @@ async function seedFirestore() {
   }
 }
 
-seedFirestore().then(() => {
+seedFirestore().then(async () => {
   console.log('Seeding process finished.');
-  // The script will hang if the connection is kept open. We don't have a simple way
-  // to close the Firestore connection, so we just exit the process.
+  // Terminate Firestore to allow the script to exit gracefully.
+  await terminate(db);
   process.exit(0);
 });

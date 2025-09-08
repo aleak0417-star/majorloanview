@@ -27,8 +27,8 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const { user, loading, services } = useAuth();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { user, loading, services, configValid } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
 
@@ -40,11 +40,11 @@ export default function LoginPage() {
 
   const handleAuthAction = async (action: 'signup' | 'login' | 'google') => {
     if (!services) {
-        toast({ title: "Authentication Error", description: "Firebase is not configured correctly. Please check your .env.local file.", variant: "destructive" });
+        toast({ title: "Authentication Error", description: "Authentication services are not available.", variant: "destructive" });
         return;
     }
     const { auth, googleProvider } = services;
-    setIsLoading(true);
+    setIsSubmitting(true);
     try {
       if (action === 'signup') {
         await createUserWithEmailAndPassword(auth, email, password);
@@ -60,11 +60,11 @@ export default function LoginPage() {
     } catch (error: any) {
       toast({ title: "Authentication Error", description: error.message, variant: "destructive" });
     } finally {
-      setIsLoading(false);
+      setIsSubmitting(false);
     }
   };
 
-  if (loading || user) { // Show loader while checking auth state or if user is already logged in (and redirecting)
+  if (loading) {
     return (
        <div className="flex items-center justify-center min-h-screen">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -72,7 +72,7 @@ export default function LoginPage() {
     );
   }
   
-  if (!services) {
+  if (!configValid) {
       return (
           <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
               <Card className="w-full max-w-lg shadow-xl">
@@ -132,7 +132,7 @@ export default function LoginPage() {
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              disabled={isLoading}
+              disabled={isSubmitting}
             />
           </div>
           <div className="space-y-2">
@@ -143,16 +143,16 @@ export default function LoginPage() {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              disabled={isLoading}
+              disabled={isSubmitting}
             />
           </div>
            <div className="flex justify-between">
-              <Button variant="outline" onClick={() => handleAuthAction('signup')} disabled={isLoading}>
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button variant="outline" onClick={() => handleAuthAction('signup')} disabled={isSubmitting}>
+                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Sign Up
               </Button>
-              <Button onClick={() => handleAuthAction('login')} disabled={isLoading}>
-                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+              <Button onClick={() => handleAuthAction('login')} disabled={isSubmitting}>
+                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Login
               </Button>
             </div>
@@ -168,8 +168,8 @@ export default function LoginPage() {
                 </div>
             </div>
 
-            <Button variant="outline" className="w-full" onClick={() => handleAuthAction('google')} disabled={isLoading}>
-                {isLoading ? (
+            <Button variant="outline" className="w-full" onClick={() => handleAuthAction('google')} disabled={isSubmitting}>
+                {isSubmitting ? (
                   <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 ) : (
                   <GoogleIcon className="mr-2 h-4 w-4" />

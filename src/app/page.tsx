@@ -8,18 +8,20 @@ import type { FilteredBankLoanProduct, Bank } from '@/types';
 import { CollapsibleControls } from '@/components/dashboard/CollapsibleControls';
 import { KeyRateStats } from '@/components/dashboard/KeyRateStats';
 import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
-import { Building, Loader2, Download } from 'lucide-react';
+import { Building, Loader2, Download, AlertTriangle } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
 import { collection, onSnapshot } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/contexts/AuthContext';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function DashboardPage() {
   const i18n = useI18n();
   const { t } = i18n;
-  const { services } = useAuth();
+  const { services, configValid, loading: authLoading } = useAuth();
 
   const [banksData, setBanksData] = useState<Bank[]>([]);
   const [loading, setLoading] = useState(true);
@@ -31,7 +33,9 @@ export default function DashboardPage() {
   const [maxRate, setMaxRate] = useState('');
 
   useEffect(() => {
-    if (!services) {
+    if (authLoading) return; // Wait for auth to resolve
+
+    if (!configValid || !services?.db) {
       setLoading(false);
       return;
     }
@@ -47,7 +51,7 @@ export default function DashboardPage() {
     });
 
     return () => unsubscribe();
-  }, [services]);
+  }, [services, configValid, authLoading]);
 
   const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
     return banksData.flatMap(bank => 
@@ -93,13 +97,38 @@ export default function DashboardPage() {
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
 
-  if (loading) {
+  if (loading || authLoading) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
         <p className="ml-4 text-lg text-muted-foreground">{t('dashboard.loadingData')}</p>
       </div>
     );
+  }
+
+  if (!configValid) {
+    return (
+       <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
+              <Card className="w-full max-w-lg shadow-xl">
+                  <CardHeader>
+                      <CardTitle className="flex items-center gap-2">
+                          <AlertTriangle className="h-6 w-6 text-destructive" />
+                          Firebase Configuration Error
+                      </CardTitle>
+                      <CardDescription>Live data feed is unavailable.</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                      <Alert variant="destructive">
+                          <AlertTriangle className="h-4 w-4" />
+                          <AlertTitle>Action Required</AlertTitle>
+                          <AlertDescription>
+                              Your Firebase environment variables are missing. Please add them to the <strong>.env.local</strong> file to connect to the live database.
+                          </AlertDescription>
+                      </Alert>
+                  </CardContent>
+              </Card>
+          </div>
+    )
   }
 
   return (

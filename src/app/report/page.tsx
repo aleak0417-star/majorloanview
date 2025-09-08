@@ -7,30 +7,33 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { generateLoanReportPdf, type LoanReportData } from '@/lib/pdfUtils';
 import type { DetailedApplicationData, SimpleApplicationData, Bank } from '@/types';
-import { FileDown, DownloadCloud, Loader2 } from 'lucide-react';
+import { FileDown, DownloadCloud, Loader2, AlertTriangle } from 'lucide-react';
 import { collection, getDocs } from 'firebase/firestore';
 import { LOAN_TYPES } from '@/constants/appConstants';
 import { useAuth } from '@/contexts/AuthContext';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function ReportPage() {
   const i18n = useI18n();
   const { t } = i18n;
-  const { services } = useAuth();
+  const { services, configValid, loading: authLoading } = useAuth();
   const [reportData, setReportData] = useState<LoanReportData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const loadAllDataForReport = async () => {
+      if (authLoading) return; // Wait for auth to resolve
       setIsLoading(true);
+
       try {
         // 1. Fetch data from localStorage
         const detailedApps: DetailedApplicationData[] = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
         const simpleApps: SimpleApplicationData[] = JSON.parse(localStorage.getItem('simpleApplications') || '[]');
         const loanComparisonData = JSON.parse(localStorage.getItem('loanReportData') || 'null');
 
-        // 2. Fetch live bank data from Firestore
+        // 2. Fetch live bank data from Firestore if available
         let banksData: Bank[] = [];
-        if (services?.db) {
+        if (configValid && services?.db) {
           const banksCollectionRef = collection(services.db, 'banks');
           const snapshot = await getDocs(banksCollectionRef);
           banksData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Bank));
@@ -52,12 +55,14 @@ export default function ReportPage() {
     };
 
     loadAllDataForReport();
-  }, [services]);
+  }, [services, configValid, authLoading]);
 
   const handleDownloadPdf = () => {
-    if (isLoading || !reportData) return;
+    if (isLoading || authLoading || !reportData) return;
     generateLoanReportPdf(i18n, reportData);
   };
+
+  const pageLoading = isLoading || authLoading;
 
   return (
     <div className="space-y-8">
@@ -76,6 +81,16 @@ export default function ReportPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center justify-center space-y-6 py-12">
+          {!configValid && !pageLoading && (
+            <Alert variant="destructive" className="max-w-md">
+              <AlertTriangle className="h-4 w-4" />
+              <AlertTitle>Live Data Disabled</AlertTitle>
+              <AlertDescription>
+                Firebase is not configured. The report will be generated using only locally saved application and calculation data.
+              </AlertDescription>
+            </Alert>
+          )}
+
           <DownloadCloud className="h-24 w-24 text-primary opacity-75" />
           
            <div className="text-center p-4 rounded-lg bg-secondary/70 max-w-md space-y-2">
@@ -86,9 +101,9 @@ export default function ReportPage() {
             onClick={handleDownloadPdf} 
             size="lg" 
             className="shadow-md hover:shadow-lg transition-shadow" 
-            disabled={isLoading}
+            disabled={pageLoading}
           >
-            {isLoading ? (
+            {pageLoading ? (
               <>
                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                 {t('reportPage.loading')}
