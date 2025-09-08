@@ -22,6 +22,7 @@ export function isFirebaseConfigValid(): boolean {
   // Check for placeholder values
   if (
     apiKey.startsWith("YOUR_") ||
+    apiKey === "AIzaSy..." || // Common placeholder
     authDomain.startsWith("YOUR_") ||
     projectId.startsWith("YOUR_")
   ) {
