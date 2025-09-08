@@ -1,3 +1,4 @@
+
 // src/app/login/page.tsx
 "use client";
 
@@ -16,7 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
-import { LogIn } from "lucide-react";
+import { LogIn, Loader2 } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -29,7 +30,8 @@ const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const { user } = useAuth();
+  const [isLoading, setIsLoading] = useState(false);
+  const { user, loading } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
 
@@ -39,35 +41,33 @@ export default function LoginPage() {
     }
   }, [user, router]);
 
-  const handleSignup = async () => {
+  const handleAuthAction = async (action: 'signup' | 'login' | 'google') => {
+    setIsLoading(true);
     try {
-      await createUserWithEmailAndPassword(auth, email, password);
-      toast({ title: "Signup successful!", description: "You have been logged in." });
+      if (action === 'signup') {
+        await createUserWithEmailAndPassword(auth, email, password);
+        toast({ title: "Signup successful!", description: "You have been logged in." });
+      } else if (action === 'login') {
+        await signInWithEmailAndPassword(auth, email, password);
+        toast({ title: "Login successful!" });
+      } else if (action === 'google') {
+        await signInWithPopup(auth, googleProvider);
+        toast({ title: "Google Login successful!" });
+      }
+      router.push('/');
     } catch (error: any) {
-      toast({ title: "Signup Error", description: error.message, variant: "destructive" });
+      toast({ title: "Authentication Error", description: error.message, variant: "destructive" });
+    } finally {
+      setIsLoading(false);
     }
   };
 
-  const handleLogin = async () => {
-    try {
-      await signInWithEmailAndPassword(auth, email, password);
-      toast({ title: "Login successful!" });
-    } catch (error: any) {
-      toast({ title: "Login Error", description: error.message, variant: "destructive" });
-    }
-  };
-  
-  const handleGoogleLogin = async () => {
-    try {
-      await signInWithPopup(auth, googleProvider);
-      toast({ title: "Google Login successful!" });
-    } catch (error: any) {
-      toast({ title: "Google Login Error", description: error.message, variant: "destructive" });
-    }
-  };
-
-  if (user) {
-    return null; // Don't render anything if the user is logged in (will be redirected)
+  if (loading || user) {
+    return (
+       <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
+    );
   }
 
   return (
@@ -89,6 +89,7 @@ export default function LoginPage() {
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              disabled={isLoading}
             />
           </div>
           <div className="space-y-2">
@@ -99,11 +100,18 @@ export default function LoginPage() {
               placeholder="Password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
+              disabled={isLoading}
             />
           </div>
            <div className="flex justify-between">
-              <Button variant="outline" onClick={handleSignup}>Sign Up</Button>
-              <Button onClick={handleLogin}>Login</Button>
+              <Button variant="outline" onClick={() => handleAuthAction('signup')} disabled={isLoading}>
+                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Sign Up
+              </Button>
+              <Button onClick={() => handleAuthAction('login')} disabled={isLoading}>
+                {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                Login
+              </Button>
             </div>
             
             <div className="relative">
@@ -117,8 +125,12 @@ export default function LoginPage() {
                 </div>
             </div>
 
-            <Button variant="outline" className="w-full" onClick={handleGoogleLogin}>
-                <GoogleIcon className="mr-2 h-4 w-4" />
+            <Button variant="outline" className="w-full" onClick={() => handleAuthAction('google')} disabled={isLoading}>
+                {isLoading ? (
+                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                ) : (
+                  <GoogleIcon className="mr-2 h-4 w-4" />
+                )}
                 Sign in with Google
             </Button>
 
