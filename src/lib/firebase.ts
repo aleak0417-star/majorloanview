@@ -1,16 +1,5 @@
 // src/lib/firebase.ts
-
 import type { FirebaseOptions } from 'firebase/app';
-
-// Helper to check if Firebase config keys are present and not placeholders
-export const isFirebaseConfigValid = () => {
-  const requiredKeys = [
-    process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-    process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-    process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  ];
-  return requiredKeys.every(key => key && !key.includes('your-'));
-};
 
 export const firebaseConfig: FirebaseOptions = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,

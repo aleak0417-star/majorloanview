@@ -15,7 +15,6 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter }
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import { LogIn, Loader2, AlertTriangle } from "lucide-react";
-import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
@@ -63,7 +62,7 @@ export default function LoginPage() {
       setIsSubmitting(false);
     }
   };
-
+  
   if (loading) {
     return (
        <div className="flex items-center justify-center min-h-screen">
@@ -71,28 +70,29 @@ export default function LoginPage() {
       </div>
     );
   }
-  
+
   if (!configValid) {
       return (
-          <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
-              <Card className="w-full max-w-lg shadow-xl">
+          <div className="flex items-center justify-center min-h-[calc(100vh-200px)] p-4">
+              <Card className="w-full max-w-2xl shadow-xl">
                   <CardHeader>
                       <CardTitle className="flex items-center gap-2">
                           <AlertTriangle className="h-6 w-6 text-destructive" />
                           Firebase Configuration Error
                       </CardTitle>
-                      <CardDescription>Authentication is currently unavailable.</CardDescription>
+                      <CardDescription>Authentication is unavailable until your app is configured.</CardDescription>
                   </CardHeader>
                   <CardContent>
                       <Alert variant="destructive">
                           <AlertTriangle className="h-4 w-4" />
                           <AlertTitle>Action Required</AlertTitle>
                           <AlertDescription>
-                              Your Firebase environment variables are missing or incorrect. Please copy your web app's Firebase configuration into the <strong>.env.local</strong> file at the root of your project.
+                              Your Firebase environment variables are missing or incorrect. Please create a <strong>.env.local</strong> file in the root of your project and add your web app's Firebase configuration.
                           </AlertDescription>
                       </Alert>
                       <div className="mt-4 p-4 bg-muted rounded-md text-sm text-muted-foreground overflow-auto">
-                          <pre>
+                          <p className="font-semibold mb-2">Your `.env.local` file should look like this:</p>
+                          <pre className="text-xs">
                               <code>
                                   {`NEXT_PUBLIC_FIREBASE_API_KEY=your-api-key\n`}
                                   {`NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your-auth-domain\n`}
@@ -105,7 +105,7 @@ export default function LoginPage() {
                       </div>
                   </CardContent>
                    <CardFooter>
-                       <p className="text-xs text-muted-foreground">After updating the .env.local file, you must restart the development server.</p>
+                       <p className="text-xs text-muted-foreground">After creating or updating the .env.local file, you must restart the development server for the changes to take effect.</p>
                    </CardFooter>
               </Card>
           </div>

@@ -55,8 +55,7 @@ async function seedFirestore() {
 
     // Add each bank from the constant to the batch
     BANKS_DATA.forEach(bank => {
-      // Firestore will auto-generate an ID if we don't specify one
-      // but using the bank's id from our constant is better for consistency
+      // Using the bank's id from our constant is better for consistency
       const docRef = doc(db, 'banks', bank.id);
       batch.set(docRef, bank);
     });
