@@ -1,5 +1,5 @@
 // src/lib/firebase.ts
-import type { FirebaseOptions } from 'firebase/app';
+import { initializeApp, getApps, getApp, type FirebaseOptions } from 'firebase/app';
 
 export const firebaseConfig: FirebaseOptions = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
@@ -9,3 +9,18 @@ export const firebaseConfig: FirebaseOptions = {
   messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
   appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
 };
+
+// Helper to check if Firebase config keys are present and not placeholders
+export const isFirebaseConfigValid = () => {
+  return (
+    !!firebaseConfig.apiKey &&
+    !firebaseConfig.apiKey.includes('your-') &&
+    !!firebaseConfig.projectId &&
+    !firebaseConfig.projectId.includes('your-')
+  );
+};
+
+// Initialize Firebase
+const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
+
+export default app;

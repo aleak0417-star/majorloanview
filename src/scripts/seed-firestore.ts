@@ -57,7 +57,8 @@ async function seedFirestore() {
     BANKS_DATA.forEach(bank => {
       // Using the bank's id from our constant is better for consistency
       const docRef = doc(db, 'banks', bank.id);
-      batch.set(docRef, bank);
+      const { id, ...bankData } = bank; // Exclude id from the data being set
+      batch.set(docRef, bankData);
     });
 
     // Commit the batch
