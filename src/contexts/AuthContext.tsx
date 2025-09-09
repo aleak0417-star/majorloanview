@@ -2,15 +2,15 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
-import app, { isFirebaseConfigValid } from '@/lib/firebase';
-import { getAuth, onAuthStateChanged, GoogleAuthProvider, type Auth, type User } from 'firebase/auth';
-import { getFirestore, type Firestore } from 'firebase/firestore';
+import type { Auth, User } from 'firebase/auth';
+import type { Firestore } from 'firebase/firestore';
+import { useFirebase } from '@/hooks/useFirebase';
+import { onAuthStateChanged } from 'firebase/auth';
 import { Loader2 } from 'lucide-react';
 
 interface FirebaseServices {
   auth: Auth;
   db: Firestore;
-  googleProvider: GoogleAuthProvider;
 }
 
 interface AuthContextType {
@@ -25,17 +25,11 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const [services, setServices] = useState<FirebaseServices | null>(null);
-  const configValid = isFirebaseConfigValid();
+  const firebaseServices = useFirebase();
 
   useEffect(() => {
-    if (configValid) {
-      const auth = getAuth(app);
-      const db = getFirestore(app);
-      const googleProvider = new GoogleAuthProvider();
-      
-      setServices({ auth, db, googleProvider });
-
+    if (firebaseServices) {
+      const { auth } = firebaseServices;
       const unsubscribe = onAuthStateChanged(auth, (user) => {
         setUser(user);
         setLoading(false);
@@ -43,10 +37,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       
       return () => unsubscribe();
     } else {
-      console.warn("Firebase configuration is missing or invalid. Auth features will be disabled.");
+      // If firebaseServices are null (e.g., invalid config), stop loading
       setLoading(false);
     }
-  }, [configValid]);
+  }, [firebaseServices]);
+
+  const value: AuthContextType = {
+    user,
+    loading,
+    services: firebaseServices,
+    configValid: !!firebaseServices,
+  };
 
   if (loading) {
     return (
@@ -57,7 +58,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, services, configValid }}>
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );

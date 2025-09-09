@@ -21,7 +21,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 export default function DashboardPage() {
   const i18n = useI18n();
   const { t } = i18n;
-  const { services, configValid, loading: authLoading } = useAuth();
+  const { services, configValid } = useAuth();
 
   const [banksData, setBanksData] = useState<Bank[]>([]);
   const [loading, setLoading] = useState(true);
@@ -33,8 +33,6 @@ export default function DashboardPage() {
   const [maxRate, setMaxRate] = useState('');
 
   useEffect(() => {
-    if (authLoading) return; // Wait for auth to resolve
-
     if (!configValid || !services?.db) {
       setLoading(false);
       return;
@@ -51,7 +49,7 @@ export default function DashboardPage() {
     });
 
     return () => unsubscribe();
-  }, [services, configValid, authLoading]);
+  }, [services, configValid]);
 
   const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
     return banksData.flatMap(bank => 
@@ -97,7 +95,7 @@ export default function DashboardPage() {
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
 
-  if (loading || authLoading) {
+  if (loading) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />

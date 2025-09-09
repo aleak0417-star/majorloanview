@@ -16,13 +16,12 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 export default function ReportPage() {
   const i18n = useI18n();
   const { t } = i18n;
-  const { services, configValid, loading: authLoading } = useAuth();
+  const { services, configValid } = useAuth();
   const [reportData, setReportData] = useState<LoanReportData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const loadAllDataForReport = async () => {
-      if (authLoading) return; // Wait for auth to resolve
       setIsLoading(true);
 
       try {
@@ -55,14 +54,12 @@ export default function ReportPage() {
     };
 
     loadAllDataForReport();
-  }, [services, configValid, authLoading]);
+  }, [services, configValid]);
 
   const handleDownloadPdf = () => {
-    if (isLoading || authLoading || !reportData) return;
+    if (isLoading || !reportData) return;
     generateLoanReportPdf(i18n, reportData);
   };
-
-  const pageLoading = isLoading || authLoading;
 
   return (
     <div className="space-y-8">
@@ -81,7 +78,7 @@ export default function ReportPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center justify-center space-y-6 py-12">
-          {!configValid && !pageLoading && (
+          {!configValid && !isLoading && (
             <Alert variant="destructive" className="max-w-md">
               <AlertTriangle className="h-4 w-4" />
               <AlertTitle>Live Data Disabled</AlertTitle>
@@ -101,9 +98,9 @@ export default function ReportPage() {
             onClick={handleDownloadPdf} 
             size="lg" 
             className="shadow-md hover:shadow-lg transition-shadow" 
-            disabled={pageLoading}
+            disabled={isLoading}
           >
-            {pageLoading ? (
+            {isLoading ? (
               <>
                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                 {t('reportPage.loading')}

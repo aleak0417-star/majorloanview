@@ -7,6 +7,7 @@ import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
   signInWithPopup,
+  GoogleAuthProvider
 } from "firebase/auth";
 import { useAuth } from "@/contexts/AuthContext";
 import { Button } from "@/components/ui/button";
@@ -42,7 +43,7 @@ export default function LoginPage() {
         toast({ title: "Authentication Error", description: "Authentication services are not available.", variant: "destructive" });
         return;
     }
-    const { auth, googleProvider } = services;
+    const { auth } = services;
     setIsSubmitting(true);
     try {
       if (action === 'signup') {
@@ -52,6 +53,7 @@ export default function LoginPage() {
         await signInWithEmailAndPassword(auth, email, password);
         toast({ title: "Login successful!" });
       } else if (action === 'google') {
+        const googleProvider = new GoogleAuthProvider();
         await signInWithPopup(auth, googleProvider);
         toast({ title: "Google Login successful!" });
       }
@@ -63,7 +65,8 @@ export default function LoginPage() {
     }
   };
   
-  if (loading) {
+  // This page should not be visible to logged-in users, but this is a fallback while redirecting.
+  if (user) {
     return (
        <div className="flex items-center justify-center min-h-screen">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -87,7 +90,7 @@ export default function LoginPage() {
                           <AlertTriangle className="h-4 w-4" />
                           <AlertTitle>Action Required</AlertTitle>
                           <AlertDescription>
-                              Your Firebase environment variables are missing or incorrect. Please create a <strong>.env.local</strong> file in the root of your project and add your web app's Firebase configuration.
+                              Your Firebase environment variables are missing or incorrect. Please create a <strong>.env.local</strong> file in the root of your project and add your web app's Firebase configuration from the Firebase Console.
                           </AlertDescription>
                       </Alert>
                       <div className="mt-4 p-4 bg-muted rounded-md text-sm text-muted-foreground overflow-auto">
