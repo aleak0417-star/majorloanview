@@ -27,6 +27,7 @@ const RecentApplications = () => {
 
     const recentApplicationsQuery = useMemoFirebase(() => {
         if (!db || !user) return null;
+        // Correctly query the subcollection for the logged-in user
         return query(
             collection(db, 'users', user.uid, 'loanApplications'),
             orderBy('submissionDate', 'desc'),
@@ -48,7 +49,7 @@ const RecentApplications = () => {
             <CardContent>
                 {isLoading && <Loader2 className="h-6 w-6 animate-spin text-primary" />}
                 {error && <p className="text-sm text-destructive">{t('dashboard.recentActivityError')}</p>}
-                {!isLoading && !error && (!recentApplications || recentApplications.length === 0) && (
+                {!isLoading && (!recentApplications || recentApplications.length === 0) && (
                     <p className="text-sm text-muted-foreground">{t('dashboard.noRecentActivity')}</p>
                 )}
                 {recentApplications && recentApplications.length > 0 && (
@@ -58,10 +59,10 @@ const RecentApplications = () => {
                                 <div className="space-y-1">
                                     <p className="font-medium text-foreground">{app.personalDetails?.fullName || 'Unnamed Application'}</p>
                                     <p className="text-xs text-muted-foreground">
-                                        {t('loanTypes.'+app.loanType.toLowerCase()+'.name')} - {formatDate(new Date(app.submissionDate), {day: '2-digit', month: 'short', year: 'numeric'})}
+                                        {app.loanType ? t('loanTypes.'+app.loanType.toLowerCase()+'.name') : 'Unknown Loan'} - {app.submissionDate ? formatDate(new Date(app.submissionDate), {day: '2-digit', month: 'short', year: 'numeric'}) : ''}
                                     </p>
                                 </div>
-                                <Badge variant={app.status === 'approved' ? 'default': 'secondary' } className="capitalize">{t('applicationStatus.'+app.status, {defaultValue: app.status})}</Badge>
+                                {app.status && <Badge variant={app.status === 'approved' ? 'default': 'secondary' } className="capitalize">{t('applicationStatus.'+app.status, {defaultValue: app.status})}</Badge>}
                             </li>
                         ))}
                     </ul>

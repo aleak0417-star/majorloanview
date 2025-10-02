@@ -14,8 +14,8 @@ import { PersonalDetailsStep, IncomeDetailsStep, ReviewSubmitStep, LoanTypeStep 
 import type { LoanApplicationFormState } from '@/types';
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, FileText, Loader2 } from 'lucide-react';
-import { useAuth, useFirestore } from '@/firebase';
-import { collection, addDoc } from 'firebase/firestore';
+import { useAuth, useFirestore, addDocumentNonBlocking } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
 const stepsConfig = [
   { id: 'loanType', labelKey: 'loanApplication.selectLoanType', component: LoanTypeStep },
@@ -89,7 +89,7 @@ export default function ApplyLoanPage() {
     
     const fieldsToValidate = fieldsToValidateMapping[currentStep];
     let isValid = true;
-    if (fieldsToValidate && fieldsToValidate.length > 0) {
+    if (fieldsToValidate) {
         isValid = await trigger(fieldsToValidate);
     }
     
@@ -117,14 +117,16 @@ export default function ApplyLoanPage() {
     
     try {
       const applicationData = {
-        ...data,
+        loanType: data.loanType,
+        personalDetails: data.personalDetails,
+        incomeDetails: data.incomeDetails,
         status: 'pending',
         userId: auth.currentUser.uid,
         submissionDate: new Date().toISOString(),
       };
       
       const loanApplicationsRef = collection(db, 'users', auth.currentUser.uid, 'loanApplications');
-      await addDoc(loanApplicationsRef, applicationData);
+      addDocumentNonBlocking(loanApplicationsRef, applicationData);
 
       setIsSubmitting(false);
       setIsSubmitted(true);
