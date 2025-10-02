@@ -119,12 +119,22 @@ export default function DashboardPage() {
             <CardContent>
                 <Alert variant="destructive">
                     <AlertTriangle className="h-4 w-4" />
-                    <AlertTitle>Action Required</AlertTitle>
+                    <AlertTitle>Action Required: Permissions Error</AlertTitle>
                     <AlertDescription>
-                        <p>There was an issue connecting to the database. This is likely due to Firestore Security Rules.</p>
+                        <p>There was an issue connecting to the database. This is likely due to Firestore Security Rules denying access.</p>
                         <p className="mt-2 text-xs"><strong>Error:</strong> {banksError.message}</p>
                     </AlertDescription>
                 </Alert>
+                 <div className="mt-4 p-4 bg-muted rounded-md text-xs">
+                    <h4 className="font-semibold mb-2">How to Fix</h4>
+                    <p>
+                        1. Go to the Firestore Rules tab in your Firebase Console.
+                        <br />
+                        2. Ensure your rules allow authenticated users to `read` the `banks` collection.
+                        <br />
+                        3. A sample rule could be: `match /banks/{bankId} {'{ allow read: if request.auth != null; }'}`
+                    </p>
+                </div>
             </CardContent>
         </Card>
       </div>
