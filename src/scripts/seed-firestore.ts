@@ -5,7 +5,8 @@ import { BANKS_DATA } from '../src/constants/appConstants';
 
 // We must use `require` here for dotenv to work in a simple tsx script
 // that is not part of the main Next.js bundle.
-require('dotenv').config({ path: require('path').resolve(process.cwd(), '.env.local') });
+const path = require('path');
+require('dotenv').config({ path: path.resolve(process.cwd(), '.env.local') });
 
 const firebaseConfig: FirebaseOptions = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,

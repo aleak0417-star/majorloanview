@@ -10,13 +10,14 @@ import type { DetailedApplicationData, SimpleApplicationData, Bank } from '@/typ
 import { FileDown, DownloadCloud, Loader2, AlertTriangle } from 'lucide-react';
 import { collection, getDocs } from 'firebase/firestore';
 import { LOAN_TYPES } from '@/constants/appConstants';
-import { useAuth } from '@/contexts/AuthContext';
+import { useFirestore, useUser } from '@/firebase';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function ReportPage() {
   const i18n = useI18n();
   const { t } = i18n;
-  const { db, configValid, loading: authLoading } = useAuth();
+  const db = useFirestore();
+  const { isUserLoading: authLoading } = useUser();
   const [reportData, setReportData] = useState<LoanReportData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -33,7 +34,7 @@ export default function ReportPage() {
 
         // 2. Fetch live bank data from Firestore if available
         let banksData: Bank[] = [];
-        if (configValid && db) {
+        if (db) {
           const banksCollectionRef = collection(db, 'banks');
           const snapshot = await getDocs(banksCollectionRef);
           banksData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Bank));
@@ -55,7 +56,7 @@ export default function ReportPage() {
     };
 
     loadAllDataForReport();
-  }, [db, configValid, authLoading]);
+  }, [db, authLoading]);
 
   const handleDownloadPdf = () => {
     if (isLoading || !reportData) return;
@@ -64,7 +65,7 @@ export default function ReportPage() {
 
   if (authLoading) {
     return (
-       <div className="flex items-center justify-center min-h-screen">
+       <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
       </div>
     );
@@ -87,7 +88,7 @@ export default function ReportPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center justify-center space-y-6 py-12">
-          {!configValid && !isLoading && (
+          {!db && !isLoading && (
             <Alert variant="destructive" className="max-w-md">
               <AlertTriangle className="h-4 w-4" />
               <AlertTitle>Live Data Disabled</AlertTitle>

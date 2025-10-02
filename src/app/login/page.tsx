@@ -1,185 +1,221 @@
 // src/app/login/page.tsx
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useState, SVGProps, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
+import { useForm, SubmitHandler } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import * as z from 'zod';
 import {
-  createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  GoogleAuthProvider,
   signInWithPopup,
-  GoogleAuthProvider
-} from "firebase/auth";
-import { useAuth } from "@/contexts/AuthContext";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
-import { Label } from "@/components/ui/label";
-import { useToast } from "@/hooks/use-toast";
-import { LogIn, Loader2, AlertTriangle } from "lucide-react";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+} from 'firebase/auth';
+import { useAuth, useUser } from '@/firebase';
+import { useI18n } from '@/hooks/useI18n';
+import { useToast } from '@/hooks/use-toast';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Loader2, AlertTriangle } from 'lucide-react';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
-const GoogleIcon = (props: React.SVGProps<SVGSVGElement>) => (
-    <svg role="img" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" {...props}>
-        <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.85 3.18-1.73 4.1-1.02 1.02-2.6 1.84-4.84 1.84-5.84 0-10.62-4.78-10.62-10.62s4.78-10.62 10.62-10.62c3.32 0 5.62 1.36 6.94 2.62l2.5-2.5C20.46 1.25 17.02 0 12.48 0 5.6 0 0 5.6 0 12.5S5.6 25 12.48 25c7.02 0 11.92-4.81 11.92-12.02 0-.8-.08-1.56-.2-2.32H12.48z" />
-    </svg>
-);
+const loginSchema = z.object({
+  email: z.string().email({ message: "Invalid email address" }),
+  password: z.string().min(6, { message: "Password must be at least 6 characters" }),
+});
+
+const signupSchema = z.object({
+  email: z.string().email({ message: "Invalid email address" }),
+  password: z.string().min(6, { message: "Password must be at least 6 characters" }),
+  confirmPassword: z.string(),
+}).refine(data => data.password === data.confirmPassword, {
+  message: "Passwords do not match",
+  path: ["confirmPassword"],
+});
+
+
+type LoginFormInputs = z.infer<typeof loginSchema>;
+type SignupFormInputs = z.infer<typeof signupSchema>;
+
+function GoogleIcon(props: SVGProps<SVGSVGElement>) {
+    return (
+      <svg
+        {...props}
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 48 48"
+        width="24px"
+        height="24px"
+      >
+        <path
+          fill="#EA4335"
+          d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"
+        />
+        <path
+          fill="#4285F4"
+          d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"
+        />
+        <path
+          fill="#FBBC05"
+          d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.97-6.19z"
+        />
+        <path
+          fill="#34A853"
+          d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"
+        />
+        <path fill="none" d="M0 0h48v48H0z" />
+      </svg>
+    );
+}
 
 export default function LoginPage() {
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const { user, auth, configValid, loading: authLoading } = useAuth();
-  const router = useRouter();
+  const auth = useAuth();
+  const { user, isUserLoading } = useUser();
+  const { t } = useI18n();
   const { toast } = useToast();
+  const router = useRouter();
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const { register: registerLogin, handleSubmit: handleLoginSubmit, formState: { errors: loginErrors } } = useForm<LoginFormInputs>({ resolver: zodResolver(loginSchema) });
+  const { register: registerSignup, handleSubmit: handleSignupSubmit, formState: { errors: signupErrors } } = useForm<SignupFormInputs>({ resolver: zodResolver(signupSchema) });
 
   useEffect(() => {
-    if (!authLoading && user) {
+    if (!isUserLoading && user) {
       router.push('/');
     }
-  }, [user, authLoading, router]);
+  }, [user, isUserLoading, router]);
 
-  const handleAuthAction = async (action: 'signup' | 'login' | 'google') => {
-    if (!auth) {
-        toast({ title: "Authentication Error", description: "Authentication services are not available.", variant: "destructive" });
-        return;
-    }
-    setIsSubmitting(true);
-    try {
-      if (action === 'signup') {
-        await createUserWithEmailAndPassword(auth, email, password);
-        toast({ title: "Signup successful!", description: "You have been logged in." });
-      } else if (action === 'login') {
-        await signInWithEmailAndPassword(auth, email, password);
-        toast({ title: "Login successful!" });
-      } else if (action === 'google') {
-        const googleProvider = new GoogleAuthProvider();
-        await signInWithPopup(auth, googleProvider);
-        toast({ title: "Google Login successful!" });
-      }
-      router.push('/');
-    } catch (error: any) {
-      toast({ title: "Authentication Error", description: error.message, variant: "destructive" });
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-  
-  if (authLoading || user) {
+
+  if (isUserLoading || user) {
     return (
-       <div className="flex items-center justify-center min-h-screen">
+      <div className="flex items-center justify-center min-h-screen">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
       </div>
     );
   }
 
-  if (!configValid) {
-      return (
-          <div className="flex items-center justify-center min-h-[calc(100vh-200px)] p-4">
-              <Card className="w-full max-w-2xl shadow-xl">
-                  <CardHeader>
-                      <CardTitle className="flex items-center gap-2">
-                          <AlertTriangle className="h-6 w-6 text-destructive" />
-                          Firebase Configuration Error
-                      </CardTitle>
-                      <CardDescription>Authentication is unavailable until your app is configured.</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                      <Alert variant="destructive">
-                          <AlertTriangle className="h-4 w-4" />
-                          <AlertTitle>Action Required</AlertTitle>
-                          <AlertDescription>
-                              Your Firebase environment variables are missing or incorrect. Please create a <strong>.env.local</strong> file in the root of your project and add your web app's Firebase configuration from the Firebase Console.
-                          </AlertDescription>
-                      </Alert>
-                      <div className="mt-4 p-4 bg-muted rounded-md text-sm text-muted-foreground overflow-auto">
-                          <p className="font-semibold mb-2">Your `.env.local` file should look like this:</p>
-                          <pre className="text-xs">
-                              <code>
-                                  {`NEXT_PUBLIC_FIREBASE_API_KEY=your-api-key\n`}
-                                  {`NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your-auth-domain\n`}
-                                  {`NEXT_PUBLIC_FIREBASE_PROJECT_ID=your-project-id\n`}
-                                  {`NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your-storage-bucket\n`}
-                                  {`NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your-sender-id\n`}
-                                  {`NEXT_PUBLIC_FIREBASE_APP_ID=your-app-id`}
-                              </code>
-                          </pre>
-                      </div>
-                  </CardContent>
-                   <CardFooter>
-                       <p className="text-xs text-muted-foreground">After creating or updating the .env.local file, you must restart the development server for the changes to take effect.</p>
-                   </CardFooter>
-              </Card>
-          </div>
-      );
-  }
+  const onLogin: SubmitHandler<LoginFormInputs> = async (data) => {
+    if (!auth) return;
+    setIsSubmitting(true);
+    try {
+      await signInWithEmailAndPassword(auth, data.email, data.password);
+      toast({ title: "Login successful!" });
+      router.push('/');
+    } catch (error: any) {
+      toast({ title: t('auth.errorTitle'), description: error.message, variant: "destructive" });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
+  const onSignup: SubmitHandler<SignupFormInputs> = async (data) => {
+    if (!auth) return;
+    setIsSubmitting(true);
+    try {
+      await createUserWithEmailAndPassword(auth, data.email, data.password);
+      toast({ title: "Signup successful! Please log in." });
+    } catch (error: any) {
+      toast({ title: t('auth.errorTitle'), description: error.message, variant: "destructive" });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    if (!auth) return;
+    setIsSubmitting(true);
+    const provider = new GoogleAuthProvider();
+    try {
+      await signInWithPopup(auth, provider);
+      toast({ title: "Google login successful!" });
+      router.push('/');
+    } catch (error: any) {
+      toast({ title: t('auth.errorTitle'), description: error.message, variant: "destructive" });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
-      <Card className="w-full max-w-sm shadow-xl">
-        <CardHeader>
-          <div className="flex items-center gap-2">
-            <LogIn className="h-6 w-6 text-primary"/>
-            <CardTitle>Authentication</CardTitle>
-          </div>
-          <CardDescription>Enter your credentials to login or sign up.</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
-            <Input
-              id="email"
-              type="email"
-              placeholder="Email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              disabled={isSubmitting}
-            />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              placeholder="Password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              disabled={isSubmitting}
-            />
-          </div>
-           <div className="flex justify-between">
-              <Button variant="outline" onClick={() => handleAuthAction('signup')} disabled={isSubmitting}>
-                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Sign Up
-              </Button>
-              <Button onClick={() => handleAuthAction('login')} disabled={isSubmitting}>
-                {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                Login
-              </Button>
-            </div>
-            
-            <div className="relative">
+      <Tabs defaultValue="login" className="w-full max-w-md">
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="login">{t('auth.login.title')}</TabsTrigger>
+          <TabsTrigger value="signup">{t('auth.signup.title')}</TabsTrigger>
+        </TabsList>
+        <TabsContent value="login">
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('auth.login.title')}</CardTitle>
+              <CardDescription>{t('auth.login.description')}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <form onSubmit={handleLoginSubmit(onLogin)} className="space-y-4">
+                <div className="space-y-1">
+                  <Label htmlFor="login-email">{t('auth.emailLabel')}</Label>
+                  <Input id="login-email" type="email" {...registerLogin("email")} />
+                  {loginErrors.email && <p className="text-sm text-destructive">{loginErrors.email.message}</p>}
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="login-password">{t('auth.passwordLabel')}</Label>
+                  <Input id="login-password" type="password" {...registerLogin("password")} />
+                  {loginErrors.password && <p className="text-sm text-destructive">{loginErrors.password.message}</p>}
+                </div>
+                <Button type="submit" className="w-full" disabled={isSubmitting}>
+                  {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  {t('auth.login.button')}
+                </Button>
+              </form>
+              <div className="relative">
                 <div className="absolute inset-0 flex items-center">
-                    <span className="w-full border-t" />
+                  <span className="w-full border-t" />
                 </div>
                 <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-background px-2 text-muted-foreground">
-                    Or continue with
-                    </span>
+                  <span className="bg-background px-2 text-muted-foreground">Or continue with</span>
                 </div>
-            </div>
-
-            <Button variant="outline" className="w-full" onClick={() => handleAuthAction('google')} disabled={isSubmitting}>
-                {isSubmitting ? (
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                ) : (
-                  <GoogleIcon className="mr-2 h-4 w-4" />
-                )}
-                Sign in with Google
-            </Button>
-
-        </CardContent>
-      </Card>
+              </div>
+              <Button variant="outline" className="w-full" onClick={handleGoogleLogin} disabled={isSubmitting}>
+                {isSubmitting ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <GoogleIcon className="mr-2" />}
+                 Google
+              </Button>
+            </CardContent>
+          </Card>
+        </TabsContent>
+        <TabsContent value="signup">
+          <Card>
+            <CardHeader>
+              <CardTitle>{t('auth.signup.title')}</CardTitle>
+              <CardDescription>{t('auth.signup.description')}</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <form onSubmit={handleSignupSubmit(onSignup)} className="space-y-4">
+                 <div className="space-y-1">
+                  <Label htmlFor="signup-email">{t('auth.emailLabel')}</Label>
+                  <Input id="signup-email" type="email" {...registerSignup("email")} />
+                  {signupErrors.email && <p className="text-sm text-destructive">{signupErrors.email.message}</p>}
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="signup-password">{t('auth.passwordLabel')}</Label>
+                  <Input id="signup-password" type="password" {...registerSignup("password")} />
+                  {signupErrors.password && <p className="text-sm text-destructive">{signupErrors.password.message}</p>}
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="signup-confirm-password">{t('auth.signup.confirmPasswordLabel')}</Label>
+                  <Input id="signup-confirm-password" type="password" {...registerSignup("confirmPassword")} />
+                  {signupErrors.confirmPassword && <p className="text-sm text-destructive">{signupErrors.confirmPassword.message}</p>}
+                </div>
+                <Button type="submit" className="w-full" disabled={isSubmitting}>
+                  {isSubmitting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  {t('auth.signup.button')}
+                </Button>
+              </form>
+            </CardContent>
+          </Card>
+        </TabsContent>
+      </Tabs>
     </div>
   );
-};
+}

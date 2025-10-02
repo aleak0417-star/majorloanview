@@ -14,14 +14,15 @@ import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
 import { collection, onSnapshot } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
-import { useAuth } from '@/contexts/AuthContext';
+import { useFirestore, useUser } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function DashboardPage() {
   const i18n = useI18n();
   const { t } = i18n;
-  const { db, configValid, loading: authLoading } = useAuth();
+  const { isUserLoading: authLoading } = useUser();
+  const db = useFirestore();
 
   const [banksData, setBanksData] = useState<Bank[]>([]);
   const [loading, setLoading] = useState(true);
@@ -35,7 +36,7 @@ export default function DashboardPage() {
   useEffect(() => {
     if (authLoading) return; // Wait for auth state to be resolved
 
-    if (!configValid || !db) {
+    if (!db) {
       setLoading(false);
       return;
     }
@@ -51,11 +52,11 @@ export default function DashboardPage() {
     });
 
     return () => unsubscribe();
-  }, [db, configValid, authLoading]);
+  }, [db, authLoading]);
 
   const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
     return banksData.flatMap(bank => 
-      bank.loanProducts.map(product => {
+      (bank.loanProducts || []).map(product => {
         const loanTypeDetails = LOAN_TYPES.find(lt => lt.id === product.loanTypeId);
         return {
           ...product,
@@ -106,7 +107,7 @@ export default function DashboardPage() {
     );
   }
 
-  if (!configValid) {
+  if (!db) {
     return (
        <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
               <Card className="w-full max-w-lg shadow-xl">

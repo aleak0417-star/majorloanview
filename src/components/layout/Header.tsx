@@ -10,14 +10,15 @@ import { Button } from '@/components/ui/button';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Building, Sun, Moon, LogOut, User, LogIn, Loader2 } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth, useUser } from '@/firebase';
 import { signOut } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 
 export function Header() {
   const { t } = useI18n();
   const { theme, toggleTheme } = useTheme();
-  const { user, auth, loading, configValid } = useAuth();
+  const { user, isUserLoading: loading } = useUser();
+  const auth = useAuth();
   const { toast } = useToast();
   const [mounted, setMounted] = useState(false);
 
@@ -76,14 +77,12 @@ export function Header() {
               </Button>
             </>
           ) : (
-             configValid && ( // Only show login button if firebase is configured
-              <Button asChild variant="outline">
-                <Link href="/login" className="flex items-center gap-2">
-                  <LogIn className="h-4 w-4" />
-                  Login
-                </Link>
-              </Button>
-            )
+            <Button asChild variant="outline">
+              <Link href="/login" className="flex items-center gap-2">
+                <LogIn className="h-4 w-4" />
+                {t('auth.login.title')}
+              </Link>
+            </Button>
           )}
 
           <SidebarTrigger className="hidden md:flex" />
