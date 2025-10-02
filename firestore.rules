@@ -1,15 +1,32 @@
+/**
+ * @fileoverview Firestore Security Rules for the Loan Application.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for user profiles and loan applications,
+ * allowing users to only access their own data. Loan categories and dashboards are globally readable.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores user profile information. Only the user can read/write their own profile.
+ * - /users/{userId}/loanApplications/{loanApplicationId}: Stores loan applications for a specific user.
+ *   Only the user can read/write their own loan applications.
+ * - /loanCategories/{loanCategoryId}: Stores loan categories. Globally readable, but no writes allowed.
+ * - /dashboards/{dashboardId}: Stores dashboard configurations. Globally readable, but no writes allowed.
+ *
+ * Key Security Decisions:
+ * - User listing is disallowed.
+ * - Loan categories and dashboards are read-only for all users.
+ * - Strict ownership is enforced for user profiles and loan applications.
+ * - No validation implemented on schema data type.
+ */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Controls access to user profile data.
+     * @description Allows a user to read and write their own profile data.
      * @path /users/{userId}
-     * @allow (create) - If the user is creating their own profile.
-     * @allow (get, list) - If the user is requesting their own profile.
-     * @allow (update, delete) - If the user is updating or deleting their own profile.
-     * @deny (create) - If the user ID in the path doesn't match the authenticated user ID.
-     * @deny (get, list, update, delete) - If any other user tries to access this profile.
+     * @allow (get, create, update, delete) if the user is signed in and the requested userId matches their auth UID.
+     * @deny (get, create, update, delete) if the user is not signed in or the userId does not match their auth UID.
      * @principle Enforces document ownership for all operations.
      */
     match /users/{userId} {
@@ -18,28 +35,26 @@ service cloud.firestore {
       }
 
       function isOwner(userId) {
-        return request.auth.uid == userId;
+        return isSignedIn() && request.auth.uid == userId;
       }
 
       function isExistingOwner(userId) {
-        return isOwner(userId) && exists(resource);
+        return isOwner(userId) && resource != null;
       }
 
-      allow get: if isSignedIn() && isOwner(userId);
-      allow list: if isSignedIn() && isOwner(userId);
-      allow create: if isSignedIn() && request.auth.uid == userId;
-      allow update: if isSignedIn() && isExistingOwner(userId);
-      allow delete: if isSignedIn() && isExistingOwner(userId);
+      allow get: if isOwner(userId);
+      allow list: if false;
+
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Controls access to loan applications for a specific user.
+     * @description Allows a user to read and write their own loan applications.
      * @path /users/{userId}/loanApplications/{loanApplicationId}
-     * @allow (create) - If the user is creating a loan application for themselves.
-     * @allow (get, list) - If the user is requesting their own loan applications.
-     * @allow (update, delete) - If the user is updating or deleting their own loan applications.
-     * @deny (create) - If the user ID in the path doesn't match the authenticated user ID.
-     * @deny (get, list, update, delete) - If any other user tries to access these loan applications.
+     * @allow (get, create, update, delete) if the user is signed in and the requested userId matches their auth UID.
+     * @deny (get, create, update, delete) if the user is not signed in or the userId does not match their auth UID.
      * @principle Enforces document ownership for all operations.
      */
     match /users/{userId}/loanApplications/{loanApplicationId} {
@@ -48,42 +63,51 @@ service cloud.firestore {
       }
 
       function isOwner(userId) {
-        return request.auth.uid == userId;
+        return isSignedIn() && request.auth.uid == userId;
       }
 
       function isExistingOwner(userId) {
-        return isOwner(userId) && exists(resource);
+        return isOwner(userId) && resource != null;
       }
+      
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
 
-      allow get: if isSignedIn() && isOwner(userId);
-      allow list: if isSignedIn() && isOwner(userId);
-      allow create: if isSignedIn() && request.auth.uid == userId;
-      allow update: if isSignedIn() && isExistingOwner(userId);
-      allow delete: if isSignedIn() && isExistingOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description Controls access to loan categories.
+     * @description Allows anyone to read loan categories, but no one to modify them.
      * @path /loanCategories/{loanCategoryId}
-     * @allow (get, list) - Publicly readable.
-     * @deny (create, update, delete) - No write access.
-     * @principle Public read access with no write access.
+     * @allow (get, list) to anyone.
+     * @deny (create, update, delete) to everyone.
+     * @principle Provides public read access with restricted writes.
      */
     match /loanCategories/{loanCategoryId} {
       allow get: if true;
       allow list: if true;
+
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Controls access to dashboards.
+     * @description Allows anyone to read dashboard configurations, but no one to modify them.
      * @path /dashboards/{dashboardId}
-     * @allow (get, list) - Publicly readable.
-     * @deny (create, update, delete) - No write access.
-     * @principle Public read access with no write access.
+     * @allow (get, list) to anyone.
+     * @deny (create, update, delete) to everyone.
+     * @principle Provides public read access with restricted writes.
      */
     match /dashboards/{dashboardId} {
       allow get: if true;
       allow list: if true;
+
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
   }
 }
