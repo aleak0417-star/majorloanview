@@ -1,4 +1,3 @@
-
 // src/app/apply/page.tsx
 "use client";
 
@@ -14,8 +13,8 @@ import { PersonalDetailsStep, IncomeDetailsStep, ReviewSubmitStep, LoanTypeStep 
 import type { LoanApplicationFormState } from '@/types';
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, FileText, Loader2 } from 'lucide-react';
-import { useAuth, useFirestore, addDocumentNonBlocking } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { useAuth, useFirestore, useUser } from '@/firebase';
+import { collection, addDoc } from 'firebase/firestore';
 
 const stepsConfig = [
   { id: 'loanType', labelKey: 'loanApplication.selectLoanType', component: LoanTypeStep },
@@ -60,7 +59,7 @@ export default function ApplyLoanPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   
-  const auth = useAuth();
+  const { user } = useUser();
   const db = useFirestore();
 
   const totalSteps = stepsConfig.length;
@@ -100,12 +99,12 @@ export default function ApplyLoanPage() {
 
   const handlePrevious = () => {
     if (currentStep > 0) {
-      setCurrentStep((prev) => prev - 1);
+      setCurrentStep((prev) => prev + 1);
     }
   };
 
   const onSubmit = async (data: LoanApplicationFormState & { loanType: string }) => {
-    if (!auth.currentUser || !db) {
+    if (!user || !db) {
       toast({
         title: "Error",
         description: "You must be logged in to submit an application.",
@@ -117,16 +116,17 @@ export default function ApplyLoanPage() {
     
     try {
       const applicationData = {
+        applicationType: 'simple',
         loanType: data.loanType,
         personalDetails: data.personalDetails,
         incomeDetails: data.incomeDetails,
         status: 'pending',
-        userId: auth.currentUser.uid,
+        userId: user.uid,
         submissionDate: new Date().toISOString(),
       };
       
-      const loanApplicationsRef = collection(db, 'users', auth.currentUser.uid, 'loanApplications');
-      addDocumentNonBlocking(loanApplicationsRef, applicationData);
+      const loanApplicationsRef = collection(db, 'users', user.uid, 'loanApplications');
+      await addDoc(loanApplicationsRef, applicationData);
 
       setIsSubmitting(false);
       setIsSubmitted(true);
@@ -193,7 +193,7 @@ export default function ApplyLoanPage() {
                   {t('loanApplication.next')}
                 </Button>
               ) : (
-                <Button type="submit" disabled={isSubmitting || !auth.currentUser}>
+                <Button type="submit" disabled={isSubmitting || !user}>
                   {isSubmitting ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />

@@ -72,6 +72,7 @@ export interface LoanApplicationFormState {
 }
 
 export interface SimpleApplicationData {
+  applicationType: 'simple';
   loanType: string;
   personalDetails: {
     fullName: string;
@@ -88,6 +89,7 @@ export interface SimpleApplicationData {
 }
 
 export interface DetailedApplicationData {
+  applicationType: 'detailed';
   personalDetails: {
     fullName: string;
     fatherHusbandName: string;
@@ -140,6 +142,8 @@ export interface DetailedApplicationData {
     bankOfficerVerification: string;
   };
   submissionDate: string;
+  status: 'pending' | 'approved' | 'rejected';
+  userId: string;
 }
 
 

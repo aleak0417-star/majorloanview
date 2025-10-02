@@ -1,14 +1,17 @@
 // src/app/view-applications/page.tsx
 "use client";
 
-import { useState, useEffect } from 'react';
 import { useI18n } from '@/hooks/useI18n';
-import type { DetailedApplicationData, SimpleApplicationData } from '@/types';
+import type { DetailedApplicationData, SimpleApplicationData, WithId } from '@/types';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { FileSearch } from 'lucide-react';
+import { FileSearch, Loader2, AlertTriangle, Trash2 } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { collection, writeBatch, doc } from 'firebase/firestore';
+import { useToast } from '@/hooks/use-toast';
+
 
 const DetailRow = ({ label, value }: { label: string; value: string | undefined | null }) => (
   <div className="grid grid-cols-2 gap-2 text-sm">
@@ -17,15 +20,16 @@ const DetailRow = ({ label, value }: { label: string; value: string | undefined 
   </div>
 );
 
-const DetailedApplicationCard = ({ application, index, onDelete }: { application: DetailedApplicationData; index: number; onDelete: (index: number) => void; }) => {
+const DetailedApplicationCard = ({ application }: { application: WithId<DetailedApplicationData>}) => {
   const { t, formatDate } = useI18n();
   const { personalDetails, loanRequirement, submissionDate } = application;
-  const allSections = Object.entries(application).filter(([key]) => key !== 'submissionDate');
+  // Filter out metadata fields
+  const allSections = Object.entries(application).filter(([key]) => !['id', 'submissionDate', 'userId', 'status', 'applicationType'].includes(key));
 
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle>{personalDetails.fullName || `Application ${index + 1}`}</CardTitle>
+        <CardTitle>{personalDetails.fullName || `Application ${application.id}`}</CardTitle>
         <CardDescription>
           {t('viewApplications.purpose')}: {loanRequirement.purpose || 'N/A'} | {t('viewApplications.submittedOn')}: {formatDate(new Date(submissionDate))}
         </CardDescription>
@@ -33,6 +37,7 @@ const DetailedApplicationCard = ({ application, index, onDelete }: { application
       <CardContent>
         <Accordion type="single" collapsible className="w-full">
           {allSections.map(([sectionKey, sectionValue]) => {
+            if (typeof sectionValue !== 'object' || sectionValue === null) return null;
             const fields = Object.entries(sectionValue);
             if (fields.length === 0) return null;
 
@@ -55,23 +60,18 @@ const DetailedApplicationCard = ({ application, index, onDelete }: { application
           })}
         </Accordion>
       </CardContent>
-       <CardFooter className="flex justify-end border-t pt-4">
-          <Button variant="destructive" size="sm" onClick={() => onDelete(index)}>
-            {t('viewApplications.delete')}
-          </Button>
-        </CardFooter>
     </Card>
   );
 };
 
-const SimpleApplicationCard = ({ application, index, onDelete }: { application: SimpleApplicationData; index: number; onDelete: (index: number) => void; }) => {
+const SimpleApplicationCard = ({ application }: { application: WithId<SimpleApplicationData> }) => {
   const { t, formatDate, formatNumber } = useI18n();
   const { personalDetails, incomeDetails, submissionDate, loanType } = application;
 
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle>{personalDetails.fullName || `Application ${index + 1}`}</CardTitle>
+        <CardTitle>{personalDetails.fullName || `Application ${application.id}`}</CardTitle>
         <CardDescription>
            {t('compareLoans.loanType')}: {loanType} | {t('viewApplications.submittedOn')}: {formatDate(new Date(submissionDate))}
         </CardDescription>
@@ -83,11 +83,6 @@ const SimpleApplicationCard = ({ application, index, onDelete }: { application: 
           <DetailRow label={t('loanApplication.incomeDetailsForm.monthlyIncome')} value={formatNumber(incomeDetails.monthlyIncome, { style: 'currency', currency: 'INR' })} />
           <DetailRow label={t('loanApplication.incomeDetailsForm.employmentStatus')} value={incomeDetails.employmentStatus} />
       </CardContent>
-       <CardFooter className="flex justify-end border-t pt-4">
-          <Button variant="destructive" size="sm" onClick={() => onDelete(index)}>
-            {t('viewApplications.delete')}
-          </Button>
-        </CardFooter>
     </Card>
   );
 };
@@ -95,108 +90,113 @@ const SimpleApplicationCard = ({ application, index, onDelete }: { application: 
 
 export default function ViewApplicationsPage() {
   const { t } = useI18n();
-  const [detailedApplications, setDetailedApplications] = useState<DetailedApplicationData[]>([]);
-  const [simpleApplications, setSimpleApplications] = useState<SimpleApplicationData[]>([]);
+  const { user } = useUser();
+  const db = useFirestore();
+  const { toast } = useToast();
 
-  useEffect(() => {
-    try {
-      const savedDetailed = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
-      setDetailedApplications(savedDetailed);
-      const savedSimple = JSON.parse(localStorage.getItem('simpleApplications') || '[]');
-      setSimpleApplications(savedSimple);
-    } catch (error) {
-      console.error("Failed to load applications from local storage:", error);
-      setDetailedApplications([]);
-      setSimpleApplications([]);
-    }
-  }, []);
+  const applicationsQuery = useMemoFirebase(() => {
+    if (!db || !user) return null;
+    return collection(db, 'users', user.uid, 'loanApplications');
+  }, [db, user]);
 
-  const handleDeleteDetailed = (indexToDelete: number) => {
-    const updated = detailedApplications.filter((_, index) => index !== indexToDelete);
-    setDetailedApplications(updated);
-    localStorage.setItem('detailedApplications', JSON.stringify(updated));
-  };
+  const { data: applications, isLoading, error } = useCollection<SimpleApplicationData | DetailedApplicationData>(applicationsQuery);
+
+  const simpleApplications = applications?.filter(app => app.applicationType === 'simple') as WithId<SimpleApplicationData>[] | undefined;
+  const detailedApplications = applications?.filter(app => app.applicationType === 'detailed') as WithId<DetailedApplicationData>[] | undefined;
   
-  const handleDeleteSimple = (indexToDelete: number) => {
-    const updated = simpleApplications.filter((_, index) => index !== indexToDelete);
-    setSimpleApplications(updated);
-    localStorage.setItem('simpleApplications', JSON.stringify(updated));
-  };
-  
-   const handleClearAll = (type: 'simple' | 'detailed') => {
-      if (window.confirm(t('viewApplications.confirmClearAll'))) {
-        if (type === 'simple') {
-            setSimpleApplications([]);
-            localStorage.removeItem('simpleApplications');
-        } else {
-            setDetailedApplications([]);
-            localStorage.removeItem('detailedApplications');
+  const handleClearAll = async () => {
+    if (!db || !user || !applications || applications.length === 0) return;
+
+    if (window.confirm(t('viewApplications.confirmClearAll'))) {
+        const batch = writeBatch(db);
+        applications.forEach(app => {
+            const docRef = doc(db, 'users', user.uid, 'loanApplications', app.id);
+            batch.delete(docRef);
+        });
+        try {
+            await batch.commit();
+            toast({ title: "Success", description: "All applications have been deleted." });
+        } catch (e) {
+            toast({ title: "Error", description: "Could not delete applications.", variant: 'destructive' });
         }
-      }
+    }
   };
 
   return (
     <div className="space-y-8">
-       <div className="flex items-center gap-2">
-            <FileSearch className="h-8 w-8 text-primary" />
-            <h1 className="text-3xl font-bold tracking-tight text-foreground">
-              {t('nav.viewApplications')}
-            </h1>
+       <div className="flex items-center justify-between gap-2">
+            <div className='flex items-center gap-2'>
+              <FileSearch className="h-8 w-8 text-primary" />
+              <h1 className="text-3xl font-bold tracking-tight text-foreground">
+                {t('nav.viewApplications')}
+              </h1>
+            </div>
+             {applications && applications.length > 0 && (
+                <Button variant="outline" onClick={handleClearAll}>
+                    <Trash2 className="mr-2 h-4 w-4" />
+                    {t('viewApplications.clearAll')}
+                </Button>
+            )}
         </div>
-      <Tabs defaultValue="simple" className="w-full">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="simple">{t('viewApplications.simpleApplications')}</TabsTrigger>
-          <TabsTrigger value="detailed">{t('viewApplications.detailedApplications')}</TabsTrigger>
-        </TabsList>
-        <TabsContent value="simple">
-            <div className="flex justify-end my-4">
-                {simpleApplications.length > 0 && (
-                    <Button variant="outline" onClick={() => handleClearAll('simple')}>
-                        {t('viewApplications.clearAll')}
-                    </Button>
+
+      {isLoading && (
+         <div className="flex items-center justify-center min-h-[300px]">
+            <Loader2 className="h-12 w-12 animate-spin text-primary" />
+         </div>
+      )}
+
+      {error && (
+        <Card className="shadow-lg">
+            <CardContent className="py-12 flex flex-col items-center justify-center text-center">
+                <AlertTriangle className="h-16 w-16 text-destructive mb-4" />
+                <h3 className="text-xl font-semibold">{t('viewApplications.errorTitle')}</h3>
+                <p className="text-muted-foreground mt-2">{error.message}</p>
+            </CardContent>
+        </Card>
+      )}
+
+      {!isLoading && !error && (
+        <Tabs defaultValue="simple" className="w-full">
+            <TabsList className="grid w-full grid-cols-2">
+            <TabsTrigger value="simple">{t('viewApplications.simpleApplications')}</TabsTrigger>
+            <TabsTrigger value="detailed">{t('viewApplications.detailedApplications')}</TabsTrigger>
+            </TabsList>
+            <TabsContent value="simple">
+                {simpleApplications && simpleApplications.length > 0 ? (
+                    <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-1 mt-6">
+                    {simpleApplications.map((app) => (
+                        <SimpleApplicationCard key={app.id} application={app} />
+                    ))}
+                    </div>
+                ) : (
+                    <Card className="shadow-lg mt-6">
+                    <CardContent className="py-12 flex flex-col items-center justify-center text-center">
+                        <FileSearch className="h-16 w-16 text-muted-foreground mb-4" />
+                        <h3 className="text-xl font-semibold">{t('viewApplications.noApplicationsTitle')}</h3>
+                        <p className="text-muted-foreground mt-2">{t('viewApplications.noSimpleApplicationsDesc')}</p>
+                    </CardContent>
+                    </Card>
                 )}
-            </div>
-            {simpleApplications.length > 0 ? (
-                <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-1">
-                {simpleApplications.map((app, index) => (
-                    <SimpleApplicationCard key={index} application={app} index={index} onDelete={handleDeleteSimple} />
-                ))}
-                </div>
-            ) : (
-                <Card className="shadow-lg">
-                <CardContent className="py-12 flex flex-col items-center justify-center text-center">
-                    <FileSearch className="h-16 w-16 text-muted-foreground mb-4" />
-                    <h3 className="text-xl font-semibold">{t('viewApplications.noApplicationsTitle')}</h3>
-                    <p className="text-muted-foreground mt-2">{t('viewApplications.noSimpleApplicationsDesc')}</p>
-                </CardContent>
-                </Card>
-            )}
-        </TabsContent>
-        <TabsContent value="detailed">
-             <div className="flex justify-end my-4">
-                {detailedApplications.length > 0 && (
-                    <Button variant="outline" onClick={() => handleClearAll('detailed')}>
-                        {t('viewApplications.clearAll')}
-                    </Button>
+            </TabsContent>
+            <TabsContent value="detailed">
+                {detailedApplications && detailedApplications.length > 0 ? (
+                    <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-1 mt-6">
+                    {detailedApplications.map((app) => (
+                        <DetailedApplicationCard key={app.id} application={app} />
+                    ))}
+                    </div>
+                ) : (
+                    <Card className="shadow-lg mt-6">
+                    <CardContent className="py-12 flex flex-col items-center justify-center text-center">
+                        <FileSearch className="h-16 w-16 text-muted-foreground mb-4" />
+                        <h3 className="text-xl font-semibold">{t('viewApplications.noApplicationsTitle')}</h3>
+                        <p className="text-muted-foreground mt-2">{t('viewApplications.noApplicationsDesc')}</p>
+                    </CardContent>
+                    </Card>
                 )}
-            </div>
-            {detailedApplications.length > 0 ? (
-                <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-1">
-                {detailedApplications.map((app, index) => (
-                    <DetailedApplicationCard key={index} application={app} index={index} onDelete={handleDeleteDetailed} />
-                ))}
-                </div>
-            ) : (
-                <Card className="shadow-lg">
-                <CardContent className="py-12 flex flex-col items-center justify-center text-center">
-                    <FileSearch className="h-16 w-16 text-muted-foreground mb-4" />
-                    <h3 className="text-xl font-semibold">{t('viewApplications.noApplicationsTitle')}</h3>
-                    <p className="text-muted-foreground mt-2">{t('viewApplications.noApplicationsDesc')}</p>
-                </CardContent>
-                </Card>
-            )}
-        </TabsContent>
-      </Tabs>
+            </TabsContent>
+        </Tabs>
+      )}
     </div>
   );
 }

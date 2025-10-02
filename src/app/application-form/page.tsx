@@ -9,8 +9,10 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from "@/hooks/use-toast";
-import { FileEdit, CheckCircle } from 'lucide-react';
+import { FileEdit, CheckCircle, Loader2 } from 'lucide-react';
 import type { DetailedApplicationData } from '@/types';
+import { useUser, useFirestore } from '@/firebase';
+import { collection, addDoc } from 'firebase/firestore';
 
 const FormSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="space-y-4">
@@ -44,8 +46,11 @@ export default function ApplicationFormPage() {
   const { t } = useI18n();
   const { toast } = useToast();
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { user } = useUser();
+  const db = useFirestore();
 
-  const initialFormState: Omit<DetailedApplicationData, 'submissionDate'> = {
+  const initialFormState: Omit<DetailedApplicationData, 'submissionDate' | 'userId' | 'status' | 'applicationType'> = {
     personalDetails: {
       fullName: '', fatherHusbandName: '', dob: '', gender: '', maritalStatus: '', currentAddress: '', permanentAddress: '', phone: '', email: '', photo: '', idNumber: ''
     },
@@ -72,9 +77,9 @@ export default function ApplicationFormPage() {
     },
   };
 
-  const [formData, setFormData] = useState<Omit<DetailedApplicationData, 'submissionDate'>>(initialFormState);
+  const [formData, setFormData] = useState<Omit<DetailedApplicationData, 'submissionDate' | 'userId' | 'status' | 'applicationType'>>(initialFormState);
 
-  const handleChange = (section: keyof Omit<DetailedApplicationData, 'submissionDate'>, field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+  const handleChange = (section: keyof typeof formData, field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const value = e.target.value;
     setFormData(prev => ({
       ...prev,
@@ -85,15 +90,32 @@ export default function ApplicationFormPage() {
     }));
   };
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!user || !db) {
+      toast({
+        title: "Error",
+        description: "You must be logged in to submit an application.",
+        variant: "destructive"
+      });
+      return;
+    }
+    setIsSubmitting(true);
     try {
-      const existingApplications: DetailedApplicationData[] = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
-      const newApplication: DetailedApplicationData = { ...formData, submissionDate: new Date().toISOString() };
-      localStorage.setItem('detailedApplications', JSON.stringify([...existingApplications, newApplication]));
+      const newApplication: DetailedApplicationData = { 
+        ...formData, 
+        applicationType: 'detailed',
+        submissionDate: new Date().toISOString(),
+        userId: user.uid,
+        status: 'pending'
+      };
+      
+      const loanApplicationsRef = collection(db, 'users', user.uid, 'loanApplications');
+      await addDoc(loanApplicationsRef, newApplication);
+
       toast({
         title: t('loanApplication.applicationSubmitted'),
-        description: t('viewApplications.saveSuccess'),
+        description: t('viewApplications.saveSuccessFirestore'),
         variant: "default",
         className: "bg-accent text-accent-foreground border-accent-foreground"
       });
@@ -106,6 +128,8 @@ export default function ApplicationFormPage() {
         description: "Failed to save application.",
         variant: "destructive"
       });
+    } finally {
+        setIsSubmitting(false);
     }
   };
 
@@ -114,7 +138,7 @@ export default function ApplicationFormPage() {
       <div className="flex flex-col items-center justify-center min-h-[calc(100vh-200px)] text-center">
         <CheckCircle className="w-24 h-24 text-accent mb-4" />
         <h2 className="text-2xl font-semibold mb-2">{t('loanApplication.applicationSubmitted')}</h2>
-        <p className="text-muted-foreground mb-6">{t('viewApplications.saveSuccess')}</p>
+        <p className="text-muted-foreground mb-6">{t('viewApplications.saveSuccessFirestore')}</p>
         <Button onClick={() => setIsSubmitted(false)}>{t('viewApplications.submitAnother')}</Button>
       </div>
     );
@@ -196,7 +220,16 @@ export default function ApplicationFormPage() {
             </FormSection>
 
             <div className="flex justify-end pt-6 border-t">
-              <Button type="submit" size="lg">{t('applicationForm.submitButton')}</Button>
+               <Button type="submit" size="lg" disabled={isSubmitting || !user}>
+                {isSubmitting ? (
+                  <>
+                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    {t('loanApplication.reviewSubmitForm.submitting')}
+                  </>
+                ) : (
+                  t('applicationForm.submitButton')
+                )}
+              </Button>
             </div>
           </form>
         </CardContent>
