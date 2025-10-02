@@ -1,13 +1,97 @@
+/**
+ * @fileOverview Firestore Security Rules for Loan Application.
+ *
+ * Core Philosophy:
+ * This ruleset enforces a strict user-ownership model for user profiles and loan applications.
+ * Loan categories and dashboards are publicly readable.
+ *
+ * Data Structure:
+ * - /users/{userId}: Stores user profiles, accessible only to the user.
+ * - /users/{userId}/loanApplications/{loanApplicationId}: Stores loan applications for a specific user, accessible only to that user.
+ * - /loanCategories/{loanCategoryId}: Stores loan categories, publicly readable.
+ * - /dashboards/{dashboardId}: Stores dashboard configurations, publicly readable.
+ *
+ * Key Security Decisions:
+ * - User profiles and loan applications are strictly owned by the user, preventing unauthorized access.
+ * - Listing of user profiles is disallowed for security.
+ * - Loan categories and dashboards are publicly readable, assuming they contain non-sensitive, configuration-like data.
+ */
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Allow read access to the banks collection for all users,
-    // but deny all write operations (create, update, delete).
-    // This makes the data public but read-only from the client-side.
-    match /banks/{bankId} {
-      allow read: if true;
-      allow write: if false;
+
+    /**
+     * @description Secure user profiles. Only the authenticated user can read and write their own profile.
+     * @path /users/{userId}
+     * @allow (create, update, get, delete) - User 'test_user' with ID 'test_user' can manage their own profile.
+     * @deny (create, update, get, delete) - User 'other_user' cannot access 'test_user' profile.
+     * @principle Enforces document ownership for writes.
+     */
+    match /users/{userId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Secure loan applications. Only the authenticated user can manage their own loan applications.
+     * @path /users/{userId}/loanApplications/{loanApplicationId}
+     * @allow (create, update, get, delete) - User 'test_user' with ID 'test_user' can manage their own loan applications.
+     * @deny (create, update, get, delete) - User 'other_user' cannot access 'test_user' loan applications.
+     * @principle Enforces document ownership for writes.
+     */
+    match /users/{userId}/loanApplications/{loanApplicationId} {
+      function isOwner(userId) {
+        return request.auth != null && request.auth.uid == userId;
+      }
+
+      function isExistingOwner(userId) {
+        return isOwner(userId) && resource != null;
+      }
+
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId);
+      allow update: if isExistingOwner(userId);
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Allow public read access to loan categories.
+     * @path /loanCategories/{loanCategoryId}
+     * @allow (get, list) - Any user can read loan categories.
+     * @deny (create, update, delete) - No user can create, update, or delete loan categories.
+     */
+    match /loanCategories/{loanCategoryId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
+    }
+
+    /**
+     * @description Allow public read access to dashboards.
+     * @path /dashboards/{dashboardId}
+     * @allow (get, list) - Any user can read dashboard configurations.
+     * @deny (create, update, delete) - No user can create, update, or delete dashboard configurations.
+     */
+    match /dashboards/{dashboardId} {
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
   }
 }

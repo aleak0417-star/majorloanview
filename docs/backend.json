@@ -1,0 +1,247 @@
+{
+  "entities": {
+    "LoanApplication": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LoanApplication",
+      "type": "object",
+      "description": "Represents a loan application submitted by a user.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the loan application."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to the User who submitted the application. (Relationship: User 1:N LoanApplication)"
+        },
+        "loanCategoryId": {
+          "type": "string",
+          "description": "Reference to the LoanCategory for this application. (Relationship: LoanCategory 1:N LoanApplication)"
+        },
+        "amount": {
+          "type": "number",
+          "description": "The requested loan amount."
+        },
+        "duration": {
+          "type": "number",
+          "description": "The loan duration in months."
+        },
+        "personalDetails": {
+          "type": "string",
+          "description": "JSON string holding personal details."
+        },
+        "incomeDetails": {
+          "type": "string",
+          "description": "JSON string holding income details."
+        },
+        "documents": {
+          "type": "string",
+          "description": "JSON string holding document details."
+        },
+        "submissionDate": {
+          "type": "string",
+          "description": "The date the application was submitted.",
+          "format": "date-time"
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the loan application (e.g., pending, approved, rejected)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "loanCategoryId",
+        "amount",
+        "duration",
+        "submissionDate",
+        "status"
+      ]
+    },
+    "LoanCategory": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "LoanCategory",
+      "type": "object",
+      "description": "Represents a category of loans (e.g., Home Loan, Personal Loan).",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the loan category."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the loan category (e.g., Home Loan)."
+        },
+        "description": {
+          "type": "string",
+          "description": "A description of the loan category."
+        },
+        "interestRate": {
+          "type": "number",
+          "description": "The current interest rate for this loan category."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "interestRate"
+      ]
+    },
+    "User": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "User",
+      "type": "object",
+      "description": "Represents a user of the application.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The user's email address.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The user's first name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The user's last name."
+        },
+        "locale": {
+          "type": "string",
+          "description": "The user's preferred locale."
+        }
+      },
+      "required": [
+        "id",
+        "email",
+        "firstName",
+        "lastName",
+        "locale"
+      ]
+    },
+    "Dashboard": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Dashboard",
+      "type": "object",
+      "description": "Represents the dashboard configuration for a specific language.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the dashboard configuration."
+        },
+        "locale": {
+          "type": "string",
+          "description": "The locale this dashboard configuration applies to (e.g., en-US, fr-CA)."
+        },
+        "totalLoans": {
+          "type": "number",
+          "description": "Total number of loans."
+        },
+        "averageLoanSize": {
+          "type": "number",
+          "description": "Average size of loans."
+        },
+        "approvalRate": {
+          "type": "number",
+          "description": "Loan approval rate."
+        },
+        "visualizationSuggestions": {
+          "type": "string",
+          "description": "AI-suggested visualizations as JSON string."
+        }
+      },
+      "required": [
+        "id",
+        "locale",
+        "totalLoans",
+        "averageLoanSize",
+        "approvalRate",
+        "visualizationSuggestions"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "User",
+          "schema": {
+            "$ref": "#/backend/entities/User"
+          },
+          "description": "Stores user profile data.  Path-based ownership enforces that only the user can access their own profile data.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/loanApplications/{loanApplicationId}",
+        "definition": {
+          "entityName": "LoanApplication",
+          "schema": {
+            "$ref": "#/backend/entities/LoanApplication"
+          },
+          "description": "Stores loan applications submitted by a specific user. Path-based ownership ensures only the user can access their own loan applications.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "loanApplicationId",
+              "description": "The unique identifier of the loan application."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/loanCategories/{loanCategoryId}",
+        "definition": {
+          "entityName": "LoanCategory",
+          "schema": {
+            "$ref": "#/backend/entities/LoanCategory"
+          },
+          "description": "Stores loan categories, such as 'Home Loan' or 'Personal Loan'. This collection is globally accessible for reading to allow users to select a loan category during application.",
+          "params": [
+            {
+              "name": "loanCategoryId",
+              "description": "The unique identifier of the loan category."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/dashboards/{dashboardId}",
+        "definition": {
+          "entityName": "Dashboard",
+          "schema": {
+            "$ref": "#/backend/entities/Dashboard"
+          },
+          "description": "Stores dashboard configurations for different locales. This collection is globally accessible for reading to allow users to select preferred locale.",
+          "params": [
+            {
+              "name": "dashboardId",
+              "description": "The unique identifier of the dashboard configuration."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability, aligning with the specified principles.  It leverages path-based ownership for user-specific data and dedicated collections for global configurations.  Authorization independence is achieved by avoiding `get()` calls in security rules. Specifically, any data requiring user-specific authorization is nested under the `/users/{userId}` path, making ownership explicit and enabling atomic operations. Segregation via path-based ownership (/users/{userId}/loanApplications) ensures all documents within a collection share the same security posture. QAPs are supported by structuring data such that `list` operations can be secured effectively. For example, listing loan applications is only possible within a user's dedicated path."
+  }
+}
