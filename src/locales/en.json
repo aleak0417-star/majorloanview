@@ -292,8 +292,6 @@
     "monthlyEMI": "Monthly EMI",
     "enterAllDetails": "Please enter Loan Amount, Tenure, and select/enter an Interest Rate.",
     "clickToCalculateEMI": "Click 'Calculate' to see the monthly payment and save for your report.",
-    "usingSelectedRate": "Using selected loan type rate: {{rate}}%",
-    "selectOrEnterRate": "Select a loan type from the table above or enter an interest rate manually.",
     "calculateEMIButton": "Calculate & Save for Report",
     "emiDetails": "Repayment Summary",
     "loanRepaymentBreakdown": "Loan Repayment Breakdown",
