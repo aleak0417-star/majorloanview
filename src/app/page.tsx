@@ -1,4 +1,3 @@
-
 // src/app/page.tsx
 "use client";
 
@@ -6,97 +5,22 @@ import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
-import type { FilteredBankLoanProduct, Bank, SimpleApplicationData, DetailedApplicationData, WithId } from '@/types';
+import type { FilteredBankLoanProduct, Bank } from '@/types';
 import { CollapsibleControls } from '@/components/dashboard/CollapsibleControls';
 import { KeyRateStats } from '@/components/dashboard/KeyRateStats';
 import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
-import { Building, Loader2, Download, AlertTriangle, List, Badge } from 'lucide-react';
+import { Building, Loader2, Download, AlertTriangle } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
-import { collection, query, orderBy, limit } from 'firebase/firestore';
+import { collection } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { useFirestore, useUser, useCollection, useMemoFirebase } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AiLoanAdvisor } from '@/components/dashboard/AiLoanAdvisor';
 import ClientOnly from '@/components/shared/ClientOnly';
-
-type AnyApplicationData = SimpleApplicationData | DetailedApplicationData;
-
-const RecentApplications = () => {
-    const { t, formatDate } = useI18n();
-    const { user } = useUser();
-    const db = useFirestore();
-
-    const recentApplicationsQuery = useMemoFirebase(() => {
-        if (!db || !user) return null;
-        return query(
-            collection(db, 'users', user.uid, 'loanApplications'),
-            orderBy('submissionDate', 'desc'),
-            limit(3)
-        );
-    }, [db, user]);
-
-    const { data: recentApplications, isLoading, error } = useCollection<AnyApplicationData>(recentApplicationsQuery);
-    
-    const getLoanTypeName = (app: AnyApplicationData) => {
-        let loanTypeId: string;
-        if (app.applicationType === 'simple') {
-            loanTypeId = app.loanType;
-        } else {
-            loanTypeId = app.loanRequirement.loanType;
-        }
-        
-        const loanType = LOAN_TYPES.find(lt => lt.id.toLowerCase() === loanTypeId?.toLowerCase() || t(lt.nameKey).toLowerCase() === loanTypeId?.toLowerCase());
-        
-        return loanType ? t(loanType.nameKey) : loanTypeId || "Unknown Loan";
-    }
-
-    const getApplicantName = (app: AnyApplicationData) => {
-        if (app.applicationType === 'simple' && app.personalDetails) {
-            return app.personalDetails.fullName;
-        }
-        if (app.applicationType === 'detailed' && app.personalDetails) {
-            return app.personalDetails.fullName;
-        }
-        return 'Unnamed Application';
-    };
-
-    return (
-        <Card className="shadow-lg">
-            <CardHeader>
-                <div className="flex items-center gap-2">
-                    <List className="h-6 w-6 text-primary" />
-                    <CardTitle>{t('dashboard.recentActivity')}</CardTitle>
-                </div>
-                <CardDescription>{t('dashboard.recentActivityDesc')}</CardDescription>
-            </CardHeader>
-            <CardContent>
-                {isLoading && <div className="flex justify-center items-center h-24"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>}
-                {error && <p className="text-sm text-destructive">{t('dashboard.recentActivityError')}</p>}
-                {!isLoading && (!recentApplications || recentApplications.length === 0) && (
-                    <p className="text-sm text-muted-foreground">{t('dashboard.noRecentActivity')}</p>
-                )}
-                {recentApplications && recentApplications.length > 0 && (
-                    <ul className="space-y-4">
-                        {recentApplications.map(app => (
-                            <li key={app.id} className="flex items-center justify-between p-2 rounded-md bg-secondary/50">
-                                <div className="space-y-1">
-                                    <p className="font-medium text-foreground">{getApplicantName(app)}</p>
-                                    <p className="text-xs text-muted-foreground">
-                                        {getLoanTypeName(app)} - {app.submissionDate ? formatDate(new Date(app.submissionDate), {day: '2-digit', month: 'short', year: 'numeric'}) : ''}
-                                    </p>
-                                </div>
-                                {app.status && <Badge variant={app.status === 'approved' ? 'default': 'secondary' } className="capitalize">{t('applicationStatus.'+app.status, {defaultValue: app.status})}</Badge>}
-                            </li>
-                        ))}
-                    </ul>
-                )}
-            </CardContent>
-        </Card>
-    )
-}
+import { RecentApplications } from '@/components/dashboard/RecentApplications';
 
 export default function DashboardPage() {
   const i18n = useI18n();

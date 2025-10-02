@@ -19,6 +19,8 @@
     "recentActivityError": "Could not load recent applications.",
     "noRecentActivity": "No recent applications to display. Submit one from the 'Apply for Loan' page!",
     "loadingData": "Connecting to Live Data Feed...",
+    "unknownLoanType": "Unknown Loan Type",
+    "unnamedApplication": "Unnamed Application",
     "tabs": {
         "loanOfferings": "Loan Offerings",
         "aiLoanAdvisor": "AI Loan Advisor"
