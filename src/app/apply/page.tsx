@@ -1,4 +1,3 @@
-
 // src/app/apply/page.tsx
 "use client";
 
@@ -11,11 +10,11 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { PersonalDetailsStep, IncomeDetailsStep, ReviewSubmitStep, LoanTypeStep } from '@/components/loan-application/LoanApplicationFormSteps';
-import type { LoanApplicationFormState } from '@/types';
+import type { LoanApplicationFormState, SimpleApplicationData } from '@/types';
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, FileText, Loader2 } from 'lucide-react';
-import { useFirestore, useUser } from '@/firebase';
-import { collection, addDoc } from 'firebase/firestore';
+import { useFirestore, useUser, addDocumentNonBlocking } from '@/firebase';
+import { collection } from 'firebase/firestore';
 
 const stepsConfig = [
   { id: 'loanType', labelKey: 'loanApplication.selectLoanType', component: LoanTypeStep },
@@ -116,7 +115,7 @@ export default function ApplyLoanPage() {
     setIsSubmitting(true);
     
     try {
-      const applicationData = {
+       const applicationData: SimpleApplicationData = {
         applicationType: 'simple',
         loanType: data.loanType,
         personalDetails: data.personalDetails,
@@ -127,9 +126,9 @@ export default function ApplyLoanPage() {
       };
       
       const loanApplicationsRef = collection(db, 'users', user.uid, 'loanApplications');
-      await addDoc(loanApplicationsRef, applicationData);
+      addDocumentNonBlocking(loanApplicationsRef, applicationData);
 
-      setIsSubmitting(false);
+
       setIsSubmitted(true);
       toast({
         title: t('loanApplication.applicationSubmitted'),
@@ -139,12 +138,13 @@ export default function ApplyLoanPage() {
       });
     } catch (error) {
       console.error("Failed to save application:", error);
-      setIsSubmitting(false);
       toast({
         title: "Error",
         description: "Failed to save application to the database.",
         variant: "destructive"
       });
+    } finally {
+        setIsSubmitting(false);
     }
   };
   

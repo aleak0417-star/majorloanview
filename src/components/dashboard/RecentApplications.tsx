@@ -1,10 +1,9 @@
 // src/components/dashboard/RecentApplications.tsx
 "use client";
 
-import { useMemo } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
-import type { SimpleApplicationData, DetailedApplicationData, WithId } from '@/types';
+import type { SimpleApplicationData, DetailedApplicationData } from '@/types';
 import { collection, query, orderBy, limit } from 'firebase/firestore';
 import { useFirestore, useUser, useCollection, useMemoFirebase } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -29,28 +28,20 @@ export function RecentApplications() {
     const { data: recentApplications, isLoading, error } = useCollection<AnyApplicationData>(recentApplicationsQuery);
 
     const getLoanTypeName = (app: AnyApplicationData): string => {
-        let loanIdentifier: string | undefined;
-
-        if (app.applicationType === 'simple') {
-            loanIdentifier = app.loanType;
-        } else if (app.applicationType === 'detailed') {
-            loanIdentifier = app.loanRequirement?.loanType;
-        }
+        const loanIdentifier = app.applicationType === 'simple' ? app.loanType : app.loanRequirement?.loanType;
 
         if (!loanIdentifier) return t('dashboard.unknownLoanType');
 
-        // Robustly find the loan type by checking ID and translated name
         const loanType = LOAN_TYPES.find(lt => 
-            lt.id.toLowerCase() === loanIdentifier?.toLowerCase() || 
-            t(lt.nameKey).toLowerCase() === loanIdentifier?.toLowerCase()
+            lt.id.toLowerCase() === loanIdentifier.toLowerCase() || 
+            t(lt.nameKey).toLowerCase() === loanIdentifier.toLowerCase()
         );
 
         return loanType ? t(loanType.nameKey) : loanIdentifier;
     };
 
     const getApplicantName = (app: AnyApplicationData): string => {
-        // Safely access fullName with optional chaining and provide a fallback
-        return app?.personalDetails?.fullName || t('dashboard.unnamedApplication');
+        return app.personalDetails?.fullName || t('dashboard.unnamedApplication');
     };
 
     return (
