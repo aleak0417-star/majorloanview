@@ -1,3 +1,4 @@
+
 // src/app/page.tsx
 "use client";
 
@@ -39,6 +40,11 @@ const RecentApplications = () => {
     
     const getLoanTypeNameKey = (loanTypeId: string) => {
         const loanType = LOAN_TYPES.find(lt => lt.id === loanTypeId);
+        // Fallback for simple applications that might store the name directly
+        if (!loanType) {
+            const fallbackType = LOAN_TYPES.find(lt => t(lt.nameKey).toLowerCase() === loanTypeId.toLowerCase());
+            return fallbackType ? t(fallbackType.nameKey) : loanTypeId;
+        }
         return loanType ? t(loanType.nameKey) : loanTypeId;
     }
 
@@ -52,7 +58,7 @@ const RecentApplications = () => {
                 <CardDescription>{t('dashboard.recentActivityDesc')}</CardDescription>
             </CardHeader>
             <CardContent>
-                {isLoading && <Loader2 className="h-6 w-6 animate-spin text-primary" />}
+                {isLoading && <div className="flex justify-center items-center h-24"><Loader2 className="h-6 w-6 animate-spin text-primary" /></div>}
                 {error && <p className="text-sm text-destructive">{t('dashboard.recentActivityError')}</p>}
                 {!isLoading && (!recentApplications || recentApplications.length === 0) && (
                     <p className="text-sm text-muted-foreground">{t('dashboard.noRecentActivity')}</p>
@@ -85,9 +91,9 @@ export default function DashboardPage() {
   const db = useFirestore();
 
   const banksCollectionRef = useMemoFirebase(() => {
-    if (!db || !user) return null;
+    if (!db) return null;
     return collection(db, 'banks');
-  }, [db, user]);
+  }, [db]);
 
   const { data: banksData, isLoading: banksLoading, error: banksError } = useCollection<Bank>(banksCollectionRef);
 
@@ -151,7 +157,7 @@ export default function DashboardPage() {
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
 
-  if (loading || !user) {
+  if (loading || (!user && !isUserLoading)) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -159,7 +165,7 @@ export default function DashboardPage() {
       </div>
     );
   }
-
+  
   if (banksError) {
     return (
        <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
@@ -176,7 +182,7 @@ export default function DashboardPage() {
                           <AlertTriangle className="h-4 w-4" />
                           <AlertTitle>Action Required</AlertTitle>
                           <AlertDescription>
-                              {banksError ? banksError.message : "Could not connect to the database. Please check your configuration and security rules." }
+                              {banksError ? "There was an issue connecting to the database. Please check your Firestore Security Rules to ensure the 'banks' collection is readable." : "Could not connect to the database. Please check your configuration and security rules." }
                           </AlertDescription>
                       </Alert>
                   </CardContent>

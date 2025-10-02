@@ -1,3 +1,4 @@
+
 // src/app/apply/page.tsx
 "use client";
 
@@ -13,7 +14,7 @@ import { PersonalDetailsStep, IncomeDetailsStep, ReviewSubmitStep, LoanTypeStep 
 import type { LoanApplicationFormState } from '@/types';
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, FileText, Loader2 } from 'lucide-react';
-import { useAuth, useFirestore, useUser } from '@/firebase';
+import { useFirestore, useUser } from '@/firebase';
 import { collection, addDoc } from 'firebase/firestore';
 
 const stepsConfig = [
@@ -99,7 +100,7 @@ export default function ApplyLoanPage() {
 
   const handlePrevious = () => {
     if (currentStep > 0) {
-      setCurrentStep((prev) => prev + 1);
+      setCurrentStep((prev) => prev - 1);
     }
   };
 
