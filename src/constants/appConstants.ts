@@ -34,7 +34,6 @@ export const DEFAULT_LANGUAGE: Language = 'en';
 
 export const NAV_ITEMS: NavItem[] = [
   { href: '/', labelKey: 'nav.dashboard', icon: Landmark },
-  { href: '/ai-advisor', labelKey: 'nav.aiAdvisor', icon: Sparkles },
   { href: '/apply', labelKey: 'nav.applyLoan', icon: FileText },
   { href: '/application-form', labelKey: 'nav.applicationForm', icon: FileEdit },
   { href: '/view-applications', labelKey: 'nav.viewApplications', icon: Archive },

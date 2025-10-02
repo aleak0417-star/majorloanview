@@ -19,6 +19,7 @@ import { Button } from '@/components/ui/button';
 import { useFirestore, useUser, useCollection, useMemoFirebase } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { AiLoanAdvisor } from '@/components/dashboard/AiLoanAdvisor';
 
 export default function DashboardPage() {
   const i18n = useI18n();
@@ -28,7 +29,6 @@ export default function DashboardPage() {
   const db = useFirestore();
 
   const banksCollectionRef = useMemoFirebase(() => {
-    // Only create the collection reference if the user is authenticated and db is available.
     if (!db || !user) return null;
     return collection(db, 'banks');
   }, [db, user]);
@@ -45,7 +45,6 @@ export default function DashboardPage() {
   const loading = isUserLoading || (user && banksLoading);
 
   useEffect(() => {
-    // If auth check is done and there's no user, redirect to login.
     if (!isUserLoading && !user) {
       router.push('/login');
     }
@@ -167,8 +166,12 @@ export default function DashboardPage() {
       <BankLoanRatesTable banksLoanProducts={filteredLoanProducts} />
       
       <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
-         <LoanInterestRatesChart />
+         <AiLoanAdvisor />
          <BankRatesComparisonChart filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
+      </section>
+
+      <section>
+        <LoanInterestRatesChart />
       </section>
     </div>
   );
