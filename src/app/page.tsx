@@ -1,7 +1,9 @@
+
 // src/app/page.tsx
 "use client";
 
 import { useState, useMemo, useCallback, useEffect } from 'react';
+import { useRouter } from 'next/navigation';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
 import type { FilteredBankLoanProduct, Bank } from '@/types';
@@ -21,7 +23,8 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 export default function DashboardPage() {
   const i18n = useI18n();
   const { t } = i18n;
-  const { isUserLoading: authLoading } = useUser();
+  const { user, isUserLoading } = useUser();
+  const router = useRouter();
   const db = useFirestore();
 
   const banksCollectionRef = useMemo(() => {
@@ -38,7 +41,14 @@ export default function DashboardPage() {
   const [minRate, setMinRate] = useState('');
   const [maxRate, setMaxRate] = useState('');
   
-  const loading = authLoading || banksLoading;
+  const loading = isUserLoading || banksLoading;
+
+  useEffect(() => {
+    // If auth check is done and there's no user, redirect to login.
+    if (!isUserLoading && !user) {
+      router.push('/login');
+    }
+  }, [isUserLoading, user, router]);
 
   const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
     if (!banksData) return [];
@@ -85,7 +95,7 @@ export default function DashboardPage() {
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
 
-  if (loading) {
+  if (loading || !user) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
