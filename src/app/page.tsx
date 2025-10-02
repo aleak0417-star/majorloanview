@@ -108,25 +108,25 @@ export default function DashboardPage() {
   if (banksError) {
     return (
        <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
-              <Card className="w-full max-w-lg shadow-xl">
-                  <CardHeader>
-                      <CardTitle className="flex items-center gap-2">
-                          <AlertTriangle className="h-6 w-6 text-destructive" />
-                          Firebase Connection Error
-                      </CardTitle>
-                      <CardDescription>Live data feed is unavailable.</CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                      <Alert variant="destructive">
-                          <AlertTriangle className="h-4 w-4" />
-                          <AlertTitle>Action Required</AlertTitle>
-                          <AlertDescription>
-                              {banksError ? "There was an issue connecting to the database. Please check your Firestore Security Rules to ensure the 'banks' collection is readable." : "Could not connect to the database. Please check your configuration and security rules." }
-                          </AlertDescription>
-                      </Alert>
-                  </CardContent>
-              </Card>
-          </div>
+        <Card className="w-full max-w-lg shadow-xl">
+            <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                    <AlertTriangle className="h-6 w-6 text-destructive" />
+                    Firebase Connection Error
+                </CardTitle>
+                <CardDescription>Live data feed is unavailable.</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <Alert variant="destructive">
+                    <AlertTriangle className="h-4 w-4" />
+                    <AlertTitle>Action Required</AlertTitle>
+                    <AlertDescription>
+                        {banksError ? "There was an issue connecting to the database. Please check your Firestore Security Rules to ensure the 'banks' collection is readable by authenticated users." : "Could not connect to the database. Please check your configuration and security rules." }
+                    </AlertDescription>
+                </Alert>
+            </CardContent>
+        </Card>
+      </div>
     )
   }
 

@@ -17,7 +17,8 @@
     "recentActivity": "Recent Applications",
     "recentActivityDesc": "Your most recently submitted applications.",
     "recentActivityError": "Could not load recent applications.",
-    "noRecentActivity": "No recent applications to display. Submit one from the 'Apply for Loan' page!",
+    "noRecentActivityTitle": "No Applications Yet",
+    "noRecentActivity": "Submit your first loan application to see it here.",
     "loadingData": "Connecting to Live Data Feed...",
     "unknownLoanType": "Unknown Loan Type",
     "unnamedApplication": "Unnamed Application",
@@ -315,7 +316,8 @@
     "clearAll": "Clear All Applications",
     "confirmClearAll": "Are you sure you want to delete all saved applications? This action cannot be undone.",
     "simpleApplications": "Simple Applications",
-    "detailedApplications": "Detailed Applications"
+    "detailedApplications": "Detailed Applications",
+    "errorTitle": "Error Loading Applications"
   },
   "interestRatesPage": {
     "title": "Current Interest Rates",

@@ -13,7 +13,7 @@ import { collection, writeBatch, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 
 
-const DetailRow = ({ label, value }: { label: string; value: string | undefined | null }) => (
+const DetailRow = ({ label, value }: { label: string; value: string | number | undefined | null }) => (
   <div className="grid grid-cols-2 gap-2 text-sm">
     <dt className="font-medium text-muted-foreground">{label}:</dt>
     <dd className="text-foreground break-words">{value || 'N/A'}</dd>
@@ -71,17 +71,17 @@ const SimpleApplicationCard = ({ application }: { application: WithId<SimpleAppl
   return (
     <Card className="shadow-lg">
       <CardHeader>
-        <CardTitle>{personalDetails.fullName || `Application ${application.id}`}</CardTitle>
+        <CardTitle>{personalDetails?.fullName || `Application ${application.id}`}</CardTitle>
         <CardDescription>
            {t('compareLoans.loanType')}: {loanType} | {t('viewApplications.submittedOn')}: {formatDate(new Date(submissionDate))}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-2 p-4">
-          <DetailRow label={t('loanApplication.personalDetailsForm.fullName')} value={personalDetails.fullName} />
-          <DetailRow label={t('loanApplication.personalDetailsForm.email')} value={personalDetails.email} />
-          <DetailRow label={t('loanApplication.personalDetailsForm.phone')} value={personalDetails.phone} />
-          <DetailRow label={t('loanApplication.incomeDetailsForm.monthlyIncome')} value={formatNumber(incomeDetails.monthlyIncome, { style: 'currency', currency: 'INR' })} />
-          <DetailRow label={t('loanApplication.incomeDetailsForm.employmentStatus')} value={incomeDetails.employmentStatus} />
+          <DetailRow label={t('loanApplication.personalDetailsForm.fullName')} value={personalDetails?.fullName} />
+          <DetailRow label={t('loanApplication.personalDetailsForm.email')} value={personalDetails?.email} />
+          <DetailRow label={t('loanApplication.personalDetailsForm.phone')} value={personalDetails?.phone} />
+          <DetailRow label={t('loanApplication.incomeDetailsForm.monthlyIncome')} value={incomeDetails?.monthlyIncome ? formatNumber(incomeDetails.monthlyIncome, { style: 'currency', currency: 'INR' }) : 'N/A'} />
+          <DetailRow label={t('loanApplication.incomeDetailsForm.employmentStatus')} value={incomeDetails?.employmentStatus} />
       </CardContent>
     </Card>
   );

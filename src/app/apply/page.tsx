@@ -1,5 +1,5 @@
 // src/app/apply/page.tsx
-"use client";
+"use-client";
 
 import { useState } from 'react';
 import { useForm, FormProvider } from 'react-hook-form';
@@ -14,7 +14,7 @@ import type { LoanApplicationFormState, SimpleApplicationData } from '@/types';
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, FileText, Loader2 } from 'lucide-react';
 import { useFirestore, useUser, addDocumentNonBlocking } from '@/firebase';
-import { collection } from 'firebase/firestore';
+import { collection, addDoc } from 'firebase/firestore';
 
 const stepsConfig = [
   { id: 'loanType', labelKey: 'loanApplication.selectLoanType', component: LoanTypeStep },
@@ -126,7 +126,7 @@ export default function ApplyLoanPage() {
       };
       
       const loanApplicationsRef = collection(db, 'users', user.uid, 'loanApplications');
-      addDocumentNonBlocking(loanApplicationsRef, applicationData);
+      await addDoc(loanApplicationsRef, applicationData);
 
 
       setIsSubmitted(true);
