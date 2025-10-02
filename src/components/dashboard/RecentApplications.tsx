@@ -29,27 +29,28 @@ export function RecentApplications() {
     const { data: recentApplications, isLoading, error } = useCollection<AnyApplicationData>(recentApplicationsQuery);
 
     const getLoanTypeName = (app: AnyApplicationData): string => {
-        let loanTypeId: string | undefined;
+        let loanIdentifier: string | undefined;
 
         if (app.applicationType === 'simple') {
-            loanTypeId = app.loanType;
+            loanIdentifier = app.loanType;
         } else if (app.applicationType === 'detailed') {
-            loanTypeId = app.loanRequirement?.loanType;
+            loanIdentifier = app.loanRequirement?.loanType;
         }
 
-        if (!loanTypeId) return t('dashboard.unknownLoanType');
+        if (!loanIdentifier) return t('dashboard.unknownLoanType');
 
-        const loanType = LOAN_TYPES.find(lt =>
-            lt.id.toLowerCase() === loanTypeId?.toLowerCase() ||
-            t(lt.nameKey).toLowerCase() === loanTypeId?.toLowerCase()
+        // Robustly find the loan type by checking ID and translated name
+        const loanType = LOAN_TYPES.find(lt => 
+            lt.id.toLowerCase() === loanIdentifier?.toLowerCase() || 
+            t(lt.nameKey).toLowerCase() === loanIdentifier?.toLowerCase()
         );
 
-        return loanType ? t(loanType.nameKey) : loanTypeId;
+        return loanType ? t(loanType.nameKey) : loanIdentifier;
     };
 
     const getApplicantName = (app: AnyApplicationData): string => {
-        // Safely access fullName for both simple and detailed applications
-        return app.personalDetails?.fullName || t('dashboard.unnamedApplication');
+        // Safely access fullName with optional chaining and provide a fallback
+        return app?.personalDetails?.fullName || t('dashboard.unnamedApplication');
     };
 
     return (
@@ -84,7 +85,7 @@ export function RecentApplications() {
                                         {getLoanTypeName(app)} - {app.submissionDate ? formatDate(new Date(app.submissionDate), { day: '2-digit', month: 'short', year: 'numeric' }) : ''}
                                     </p>
                                 </div>
-                                {app.status && <Badge variant={app.status === 'approved' ? 'default' : 'secondary'} className="capitalize">{t('applicationStatus.' + app.status, { defaultValue: app.status })}</Badge>}
+                                {app.status && <Badge variant={app.status === 'approved' ? 'default' : 'secondary'} className="capitalize">{t(`applicationStatus.${app.status}`, { defaultValue: app.status })}</Badge>}
                             </li>
                         ))}
                     </ul>
