@@ -3,7 +3,6 @@
   "appName": "LoanView",
   "nav": {
     "dashboard": "Dashboard",
-    "aiAdvisor": "AI Advisor",
     "applyLoan": "Apply for Loan",
     "compareLoans": "Compare & Calculate",
     "downloadReport": "Download Report",
@@ -15,8 +14,10 @@
     "totalLoans": "Total Loans",
     "avgLoanSize": "Average Loan Size (INR)",
     "approvalRate": "Approval Rate",
-    "recentActivity": "Recent Activity",
-    "noRecentActivity": "No recent activity to display.",
+    "recentActivity": "Recent Applications",
+    "recentActivityDesc": "Your most recently submitted applications.",
+    "recentActivityError": "Could not load recent applications.",
+    "noRecentActivity": "No recent applications to display. Submit one from the 'Apply for Loan' page!",
     "loadingData": "Connecting to Live Data Feed...",
     "tabs": {
         "loanOfferings": "Loan Offerings",
@@ -308,6 +309,7 @@
     "purpose": "Purpose",
     "delete": "Delete",
     "saveSuccess": "Your application has been saved and can be viewed in the 'View Applications' tab.",
+    "saveSuccessFirestore": "Your application has been saved to the database. You can see it on the dashboard and in 'View Applications'.",
     "saveSuccessSimple": "Your application has been saved and can be viewed in the 'View Applications' tab under 'Simple Applications'.",
     "submitAnother": "Submit Another Application",
     "clearAll": "Clear All Applications",
@@ -387,6 +389,11 @@
   },
   "currency": {
     "inr": "INR"
+  },
+  "applicationStatus": {
+      "pending": "Pending",
+      "approved": "Approved",
+      "rejected": "Rejected"
   },
   "N/A": "N/A"
 }

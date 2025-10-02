@@ -1,3 +1,4 @@
+
 // src/app/apply/page.tsx
 "use client";
 
@@ -13,6 +14,8 @@ import { PersonalDetailsStep, IncomeDetailsStep, ReviewSubmitStep, LoanTypeStep 
 import type { LoanApplicationFormState } from '@/types';
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, FileText, Loader2 } from 'lucide-react';
+import { useAuth, useFirestore } from '@/firebase';
+import { collection, addDoc } from 'firebase/firestore';
 
 const stepsConfig = [
   { id: 'loanType', labelKey: 'loanApplication.selectLoanType', component: LoanTypeStep },
@@ -56,6 +59,9 @@ export default function ApplyLoanPage() {
   const [currentStep, setCurrentStep] = useState(0);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  
+  const auth = useAuth();
+  const db = useFirestore();
 
   const totalSteps = stepsConfig.length;
   const progress = ((currentStep + 1) / totalSteps) * 100;
@@ -99,25 +105,32 @@ export default function ApplyLoanPage() {
   };
 
   const onSubmit = async (data: LoanApplicationFormState & { loanType: string }) => {
+    if (!auth.currentUser || !db) {
+      toast({
+        title: "Error",
+        description: "You must be logged in to submit an application.",
+        variant: "destructive"
+      });
+      return;
+    }
     setIsSubmitting(true);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
-
     try {
-      const simplifiedData = {
+      const applicationData = {
         ...data,
+        status: 'pending',
+        userId: auth.currentUser.uid,
         submissionDate: new Date().toISOString(),
       };
       
-      const existingApplications = JSON.parse(localStorage.getItem('simpleApplications') || '[]');
-      localStorage.setItem('simpleApplications', JSON.stringify([...existingApplications, simplifiedData]));
+      const loanApplicationsRef = collection(db, 'users', auth.currentUser.uid, 'loanApplications');
+      await addDoc(loanApplicationsRef, applicationData);
 
       setIsSubmitting(false);
       setIsSubmitted(true);
       toast({
         title: t('loanApplication.applicationSubmitted'),
-        description: t('viewApplications.saveSuccessSimple'),
+        description: t('viewApplications.saveSuccessFirestore'),
         variant: "default",
         className: "bg-accent text-accent-foreground border-accent-foreground"
       });
@@ -126,7 +139,7 @@ export default function ApplyLoanPage() {
       setIsSubmitting(false);
       toast({
         title: "Error",
-        description: "Failed to save application.",
+        description: "Failed to save application to the database.",
         variant: "destructive"
       });
     }
@@ -178,7 +191,7 @@ export default function ApplyLoanPage() {
                   {t('loanApplication.next')}
                 </Button>
               ) : (
-                <Button type="submit" disabled={isSubmitting}>
+                <Button type="submit" disabled={isSubmitting || !auth.currentUser}>
                   {isSubmitting ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />

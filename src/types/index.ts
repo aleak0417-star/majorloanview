@@ -83,6 +83,8 @@ export interface SimpleApplicationData {
     employmentStatus: string;
   };
   submissionDate: string;
+  status: 'pending' | 'approved' | 'rejected';
+  userId: string;
 }
 
 export interface DetailedApplicationData {
@@ -182,3 +184,5 @@ export const LoanAdviceSchema = z.object({
   thingsToConsider: z.array(z.string()).describe("A list of important factors or next steps the user should consider."),
 });
 export type LoanAdvice = z.infer<typeof LoanAdviceSchema>;
+
+export type WithId<T> = T & { id: string };

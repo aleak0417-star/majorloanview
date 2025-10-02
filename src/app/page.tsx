@@ -1,4 +1,3 @@
-
 // src/app/page.tsx
 "use client";
 
@@ -6,20 +5,71 @@ import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
-import type { FilteredBankLoanProduct, Bank } from '@/types';
+import type { FilteredBankLoanProduct, Bank, SimpleApplicationData, WithId } from '@/types';
 import { CollapsibleControls } from '@/components/dashboard/CollapsibleControls';
 import { KeyRateStats } from '@/components/dashboard/KeyRateStats';
 import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
-import { Building, Loader2, Download, AlertTriangle } from 'lucide-react';
+import { Building, Loader2, Download, AlertTriangle, List, Badge } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
-import { collection } from 'firebase/firestore';
+import { collection, query, orderBy, limit } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { useFirestore, useUser, useCollection, useMemoFirebase } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AiLoanAdvisor } from '@/components/dashboard/AiLoanAdvisor';
+
+const RecentApplications = () => {
+    const { t, formatDate } = useI18n();
+    const { user } = useUser();
+    const db = useFirestore();
+
+    const recentApplicationsQuery = useMemoFirebase(() => {
+        if (!db || !user) return null;
+        return query(
+            collection(db, 'users', user.uid, 'loanApplications'),
+            orderBy('submissionDate', 'desc'),
+            limit(3)
+        );
+    }, [db, user]);
+
+    const { data: recentApplications, isLoading, error } = useCollection<SimpleApplicationData>(recentApplicationsQuery);
+
+    return (
+        <Card className="shadow-lg">
+            <CardHeader>
+                <div className="flex items-center gap-2">
+                    <List className="h-6 w-6 text-primary" />
+                    <CardTitle>{t('dashboard.recentActivity')}</CardTitle>
+                </div>
+                <CardDescription>{t('dashboard.recentActivityDesc')}</CardDescription>
+            </CardHeader>
+            <CardContent>
+                {isLoading && <Loader2 className="h-6 w-6 animate-spin text-primary" />}
+                {error && <p className="text-sm text-destructive">{t('dashboard.recentActivityError')}</p>}
+                {!isLoading && !error && (!recentApplications || recentApplications.length === 0) && (
+                    <p className="text-sm text-muted-foreground">{t('dashboard.noRecentActivity')}</p>
+                )}
+                {recentApplications && recentApplications.length > 0 && (
+                    <ul className="space-y-4">
+                        {recentApplications.map(app => (
+                            <li key={app.id} className="flex items-center justify-between p-2 rounded-md bg-secondary/50">
+                                <div className="space-y-1">
+                                    <p className="font-medium text-foreground">{app.personalDetails.fullName}</p>
+                                    <p className="text-xs text-muted-foreground">
+                                        {t('loanTypes.'+app.loanType.toLowerCase()+'.name')} - {formatDate(new Date(app.submissionDate), {day: '2-digit', month: 'short', year: 'numeric'})}
+                                    </p>
+                                </div>
+                                <Badge variant={app.status === 'approved' ? 'default': 'secondary' } className="capitalize">{t('applicationStatus.'+app.status, {defaultValue: app.status})}</Badge>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+            </CardContent>
+        </Card>
+    )
+}
 
 export default function DashboardPage() {
   const i18n = useI18n();
@@ -165,9 +215,10 @@ export default function DashboardPage() {
       
       <BankLoanRatesTable banksLoanProducts={filteredLoanProducts} />
       
-      <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
+      <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
          <AiLoanAdvisor />
          <BankRatesComparisonChart filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
+         <RecentApplications />
       </section>
 
       <section>
