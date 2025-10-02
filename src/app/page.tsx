@@ -12,9 +12,9 @@ import { Building, Loader2, Download, AlertTriangle } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
-import { collection, onSnapshot } from 'firebase/firestore';
+import { collection } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
-import { useFirestore, useUser } from '@/firebase';
+import { useFirestore, useUser, useCollection } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
@@ -24,37 +24,24 @@ export default function DashboardPage() {
   const { isUserLoading: authLoading } = useUser();
   const db = useFirestore();
 
-  const [banksData, setBanksData] = useState<Bank[]>([]);
-  const [loading, setLoading] = useState(true);
+  const banksCollectionRef = useMemo(() => {
+    if (!db) return null;
+    return collection(db, 'banks');
+  }, [db]);
+
+  const { data: banksData, isLoading: banksLoading, error: banksError } = useCollection<Bank>(banksCollectionRef as any);
+
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBank, setSelectedBank] = useState('all');
   const [selectedLoanType, setSelectedLoanType] = useState('all');
   const [selectedBankCategory, setSelectedBankCategory] = useState('all');
   const [minRate, setMinRate] = useState('');
   const [maxRate, setMaxRate] = useState('');
-
-  useEffect(() => {
-    if (authLoading) return; // Wait for auth state to be resolved
-
-    if (!db) {
-      setLoading(false);
-      return;
-    }
-
-    const banksCollectionRef = collection(db, 'banks');
-    const unsubscribe = onSnapshot(banksCollectionRef, (snapshot) => {
-      const newBanksData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Bank));
-      setBanksData(newBanksData);
-      setLoading(false);
-    }, (error) => {
-      console.error("Error fetching real-time bank data:", error);
-      setLoading(false);
-    });
-
-    return () => unsubscribe();
-  }, [db, authLoading]);
+  
+  const loading = authLoading || banksLoading;
 
   const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
+    if (!banksData) return [];
     return banksData.flatMap(bank => 
       (bank.loanProducts || []).map(product => {
         const loanTypeDetails = LOAN_TYPES.find(lt => lt.id === product.loanTypeId);
@@ -98,7 +85,7 @@ export default function DashboardPage() {
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
 
-  if (loading || authLoading) {
+  if (loading) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -107,7 +94,7 @@ export default function DashboardPage() {
     );
   }
 
-  if (!db) {
+  if (!db || banksError) {
     return (
        <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
               <Card className="w-full max-w-lg shadow-xl">
@@ -123,7 +110,7 @@ export default function DashboardPage() {
                           <AlertTriangle className="h-4 w-4" />
                           <AlertTitle>Action Required</AlertTitle>
                           <AlertDescription>
-                              Your Firebase environment variables are missing. Please add them to the <strong>.env.local</strong> file to connect to the live database.
+                              {banksError ? banksError.message : "Your Firebase environment variables are missing. Please add them to the .env.local file to connect to the live database." }
                           </AlertDescription>
                       </Alert>
                   </CardContent>
@@ -148,7 +135,7 @@ export default function DashboardPage() {
       </div>
 
       <CollapsibleControls
-        banks={banksData}
+        banks={banksData || []}
         loanTypes={LOAN_TYPES}
         searchTerm={searchTerm}
         onSearchTermChange={setSearchTerm}

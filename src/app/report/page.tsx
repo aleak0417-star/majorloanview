@@ -1,7 +1,7 @@
 // src/app/report/page.tsx
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useI18n } from '@/hooks/useI18n';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -10,7 +10,7 @@ import type { DetailedApplicationData, SimpleApplicationData, Bank } from '@/typ
 import { FileDown, DownloadCloud, Loader2, AlertTriangle } from 'lucide-react';
 import { collection, getDocs } from 'firebase/firestore';
 import { LOAN_TYPES } from '@/constants/appConstants';
-import { useFirestore, useUser } from '@/firebase';
+import { useFirestore, useUser, useCollection } from '@/firebase';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function ReportPage() {
@@ -19,51 +19,56 @@ export default function ReportPage() {
   const db = useFirestore();
   const { isUserLoading: authLoading } = useUser();
   const [reportData, setReportData] = useState<LoanReportData | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isGenerating, setIsGenerating] = useState(false);
+
+  const banksCollectionRef = useMemo(() => {
+    if (!db) return null;
+    return collection(db, 'banks');
+  }, [db]);
+
+  const { data: banksData, isLoading: banksLoading, error: banksError } = useCollection<Bank>(banksCollectionRef as any);
 
   useEffect(() => {
-    const loadAllDataForReport = async () => {
-      if (authLoading) return;
-      setIsLoading(true);
-
+    const loadLocalData = () => {
       try {
-        // 1. Fetch data from localStorage
         const detailedApps: DetailedApplicationData[] = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
         const simpleApps: SimpleApplicationData[] = JSON.parse(localStorage.getItem('simpleApplications') || '[]');
         const loanComparisonData = JSON.parse(localStorage.getItem('loanReportData') || 'null');
-
-        // 2. Fetch live bank data from Firestore if available
-        let banksData: Bank[] = [];
-        if (db) {
-          const banksCollectionRef = collection(db, 'banks');
-          const snapshot = await getDocs(banksCollectionRef);
-          banksData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Bank));
-        }
-
+        
         setReportData({
           detailedApplication: detailedApps.length > 0 ? detailedApps[detailedApps.length - 1] : null,
           simpleApplication: simpleApps.length > 0 ? simpleApps[simpleApps.length - 1] : null,
           loanComparisonData: loanComparisonData,
-          banksData: banksData,
+          banksData: banksData || [],
           loanTypes: LOAN_TYPES,
         });
+
       } catch (error) {
-        console.error("Failed to load data for report:", error);
-        setReportData(null);
-      } finally {
-        setIsLoading(false);
+        console.error("Failed to load local data for report:", error);
       }
     };
+    
+    if (!banksLoading) {
+      loadLocalData();
+    }
 
-    loadAllDataForReport();
-  }, [db, authLoading]);
+  }, [banksData, banksLoading]);
 
   const handleDownloadPdf = () => {
-    if (isLoading || !reportData) return;
-    generateLoanReportPdf(i18n, reportData);
+    if (!reportData) return;
+    setIsGenerating(true);
+    try {
+      generateLoanReportPdf(i18n, reportData);
+    } catch(e) {
+      console.error("Failed to generate PDF", e);
+    } finally {
+      setIsGenerating(false);
+    }
   };
+  
+  const isLoading = authLoading || banksLoading;
 
-  if (authLoading) {
+  if (isLoading) {
     return (
        <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -108,9 +113,9 @@ export default function ReportPage() {
             onClick={handleDownloadPdf} 
             size="lg" 
             className="shadow-md hover:shadow-lg transition-shadow" 
-            disabled={isLoading}
+            disabled={isGenerating || !reportData}
           >
-            {isLoading ? (
+            {isGenerating ? (
               <>
                 <Loader2 className="mr-2 h-5 w-5 animate-spin" />
                 {t('reportPage.loading')}
