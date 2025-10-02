@@ -19,6 +19,7 @@ import { useFirestore, useUser, useCollection, useMemoFirebase } from '@/firebas
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AiLoanAdvisor } from '@/components/dashboard/AiLoanAdvisor';
+import ClientOnly from '@/components/shared/ClientOnly';
 
 const RecentApplications = () => {
     const { t, formatDate } = useI18n();
@@ -27,7 +28,6 @@ const RecentApplications = () => {
 
     const recentApplicationsQuery = useMemoFirebase(() => {
         if (!db || !user) return null;
-        // Correctly query the subcollection for the logged-in user
         return query(
             collection(db, 'users', user.uid, 'loanApplications'),
             orderBy('submissionDate', 'desc'),
@@ -36,6 +36,11 @@ const RecentApplications = () => {
     }, [db, user]);
 
     const { data: recentApplications, isLoading, error } = useCollection<SimpleApplicationData>(recentApplicationsQuery);
+    
+    const getLoanTypeNameKey = (loanTypeId: string) => {
+        const loanType = LOAN_TYPES.find(lt => lt.id === loanTypeId);
+        return loanType ? t(loanType.nameKey) : loanTypeId;
+    }
 
     return (
         <Card className="shadow-lg">
@@ -59,7 +64,7 @@ const RecentApplications = () => {
                                 <div className="space-y-1">
                                     <p className="font-medium text-foreground">{app.personalDetails?.fullName || 'Unnamed Application'}</p>
                                     <p className="text-xs text-muted-foreground">
-                                        {app.loanType ? t('loanTypes.'+app.loanType.toLowerCase()+'.name') : 'Unknown Loan'} - {app.submissionDate ? formatDate(new Date(app.submissionDate), {day: '2-digit', month: 'short', year: 'numeric'}) : ''}
+                                        {app.loanType ? getLoanTypeNameKey(app.loanType) : 'Unknown Loan'} - {app.submissionDate ? formatDate(new Date(app.submissionDate), {day: '2-digit', month: 'short', year: 'numeric'}) : ''}
                                     </p>
                                 </div>
                                 {app.status && <Badge variant={app.status === 'approved' ? 'default': 'secondary' } className="capitalize">{t('applicationStatus.'+app.status, {defaultValue: app.status})}</Badge>}
@@ -219,7 +224,9 @@ export default function DashboardPage() {
       <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
          <AiLoanAdvisor />
          <BankRatesComparisonChart filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
-         <RecentApplications />
+         <ClientOnly>
+            <RecentApplications />
+         </ClientOnly>
       </section>
 
       <section>
