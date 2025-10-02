@@ -56,7 +56,7 @@ const RecentApplications = () => {
                         {recentApplications.map(app => (
                             <li key={app.id} className="flex items-center justify-between p-2 rounded-md bg-secondary/50">
                                 <div className="space-y-1">
-                                    <p className="font-medium text-foreground">{app.personalDetails.fullName}</p>
+                                    <p className="font-medium text-foreground">{app.personalDetails?.fullName || 'Unnamed Application'}</p>
                                     <p className="text-xs text-muted-foreground">
                                         {t('loanTypes.'+app.loanType.toLowerCase()+'.name')} - {formatDate(new Date(app.submissionDate), {day: '2-digit', month: 'short', year: 'numeric'})}
                                     </p>
