@@ -1,110 +1,92 @@
 /**
- * @fileoverview Firestore Security Rules for the Loan Application.
- *
- * Core Philosophy:
- * This ruleset enforces a strict user-ownership model for user profiles and loan applications,
- * allowing users to only access their own data. Loan categories and dashboards are globally readable.
+ * @file Firestore Security Rules
+ * @description This ruleset enforces a strict user-ownership model for user profiles and loan applications,
+ *              while allowing public read access to loan categories and dashboard configurations.
  *
  * Data Structure:
- * - /users/{userId}: Stores user profile information. Only the user can read/write their own profile.
+ * - /users/{userId}: Stores user profile information. Only the authenticated user can access their own profile.
  * - /users/{userId}/loanApplications/{loanApplicationId}: Stores loan applications for a specific user.
- *   Only the user can read/write their own loan applications.
- * - /loanCategories/{loanCategoryId}: Stores loan categories. Globally readable, but no writes allowed.
- * - /dashboards/{dashboardId}: Stores dashboard configurations. Globally readable, but no writes allowed.
+ *   Only the authenticated user can access their own loan applications.
+ * - /loanCategories/{loanCategoryId}: Stores loan categories. This collection is publicly readable.
+ * - /dashboards/{dashboardId}: Stores dashboard configurations for different locales. This collection is publicly readable.
  *
  * Key Security Decisions:
- * - User listing is disallowed.
- * - Loan categories and dashboards are read-only for all users.
- * - Strict ownership is enforced for user profiles and loan applications.
- * - No validation implemented on schema data type.
+ * - User listing is implicitly disallowed by the absence of a top-level /users collection read rule.
+ * - Loan applications are secured via path-based ownership, ensuring that users can only access their own data.
+ * - Loan categories and dashboards are globally readable to allow easy access to application configuration.
+ *
+ * Denormalization for Authorization:
+ * - The `loanApplications` collection is nested under the `/users/{userId}` collection.
+ *   The `userId` is automatically available in the path, removing the need to duplicate the `userId` inside each loan application and mitigating `get()` calls.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Allows a user to read and write their own profile data.
+     * @description Controls access to user profile data.
      * @path /users/{userId}
-     * @allow (get, create, update, delete) if the user is signed in and the requested userId matches their auth UID.
-     * @deny (get, create, update, delete) if the user is not signed in or the userId does not match their auth UID.
-     * @principle Enforces document ownership for all operations.
+     * @allow (create) - User with UID 'user_abc' can create their profile with ID 'user_abc'.
+     * @allow (get, update, delete) - User with UID 'user_abc' can read, update, or delete their profile with ID 'user_abc'.
+     * @deny (create) - User with UID 'user_xyz' cannot create a profile with ID 'user_abc'.
+     * @deny (get, update, delete) - User with UID 'user_xyz' cannot read, update, or delete the profile with ID 'user_abc'.
+     * @principle Enforces document ownership for user profiles, using the path as the owner ID.
      */
     match /users/{userId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
       function isOwner(userId) {
-        return isSignedIn() && request.auth.uid == userId;
-      }
-
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
+        return request.auth != null && request.auth.uid == userId;
       }
 
       allow get: if isOwner(userId);
       allow list: if false;
-
       allow create: if isOwner(userId) && request.resource.data.id == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
-      allow delete: if isExistingOwner(userId);
+      allow update: if isOwner(userId) && resource.data.id == userId;
+      allow delete: if isOwner(userId) && resource.data.id == userId;
     }
 
     /**
-     * @description Allows a user to read and write their own loan applications.
+     * @description Controls access to loan applications for a specific user.
      * @path /users/{userId}/loanApplications/{loanApplicationId}
-     * @allow (get, create, update, delete) if the user is signed in and the requested userId matches their auth UID.
-     * @deny (get, create, update, delete) if the user is not signed in or the userId does not match their auth UID.
-     * @principle Enforces document ownership for all operations.
+     * @allow (create) - User with UID 'user_abc' can create a loan application under /users/user_abc/.
+     * @allow (get, list, update, delete) - User with UID 'user_abc' can read, list, update, or delete loan applications under /users/user_abc/.
+     * @deny (create) - User with UID 'user_xyz' cannot create a loan application under /users/user_abc/.
+     * @deny (get, list, update, delete) - User with UID 'user_xyz' cannot read, list, update, or delete loan applications under /users/user_abc/.
+     * @principle Enforces path-based ownership for loan applications within a user's dedicated path.
      */
     match /users/{userId}/loanApplications/{loanApplicationId} {
-      function isSignedIn() {
-        return request.auth != null;
-      }
-
       function isOwner(userId) {
-        return isSignedIn() && request.auth.uid == userId;
+        return request.auth != null && request.auth.uid == userId;
       }
-
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-      
       allow get: if isOwner(userId);
       allow list: if isOwner(userId);
-
       allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
-      allow delete: if isExistingOwner(userId);
+      allow update: if isOwner(userId) && resource.data.userId == userId;
+      allow delete: if isOwner(userId) && resource.data.userId == userId;
     }
 
     /**
-     * @description Allows anyone to read loan categories, but no one to modify them.
+     * @description Controls access to loan categories. This collection is publicly readable.
      * @path /loanCategories/{loanCategoryId}
-     * @allow (get, list) to anyone.
-     * @deny (create, update, delete) to everyone.
-     * @principle Provides public read access with restricted writes.
+     * @allow (get, list) - Any user (authenticated or not) can read loan categories.
+     * @deny (create, update, delete) - No user can create, update, or delete loan categories via the client.
+     * @principle Provides public read access to loan categories while restricting write access.
      */
     match /loanCategories/{loanCategoryId} {
-      allow get: if true;
-      allow list: if true;
-
+      allow get, list: if true;
       allow create: if false;
       allow update: if false;
       allow delete: if false;
     }
 
     /**
-     * @description Allows anyone to read dashboard configurations, but no one to modify them.
+     * @description Controls access to dashboard configurations. This collection is publicly readable.
      * @path /dashboards/{dashboardId}
-     * @allow (get, list) to anyone.
-     * @deny (create, update, delete) to everyone.
-     * @principle Provides public read access with restricted writes.
+     * @allow (get, list) - Any user (authenticated or not) can read dashboard configurations.
+     * @deny (create, update, delete) - No user can create, update, or delete dashboard configurations via the client.
+     * @principle Provides public read access to dashboard configurations while restricting write access.
      */
     match /dashboards/{dashboardId} {
-      allow get: if true;
-      allow list: if true;
-
+      allow get, list: if true;
       allow create: if false;
       allow update: if false;
       allow delete: if false;
