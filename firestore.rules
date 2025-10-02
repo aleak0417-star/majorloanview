@@ -1,97 +1,101 @@
 /**
- * @fileOverview Firestore Security Rules for Loan Application.
+ * @fileoverview Firestore Security Rules for the Loan Application.
  *
  * Core Philosophy:
  * This ruleset enforces a strict user-ownership model for user profiles and loan applications.
- * Loan categories and dashboards are publicly readable.
+ * Public read access is granted to loan categories and dashboards.
  *
  * Data Structure:
- * - /users/{userId}: Stores user profiles, accessible only to the user.
- * - /users/{userId}/loanApplications/{loanApplicationId}: Stores loan applications for a specific user, accessible only to that user.
- * - /loanCategories/{loanCategoryId}: Stores loan categories, publicly readable.
- * - /dashboards/{dashboardId}: Stores dashboard configurations, publicly readable.
+ * - /users/{userId}: Stores user profiles. Only the user can access their profile.
+ * - /users/{userId}/loanApplications/{loanApplicationId}: Stores loan applications for a user. Only the user can access their loan applications.
+ * - /loanCategories/{loanCategoryId}: Stores loan categories. Publicly readable.
+ * - /dashboards/{dashboardId}: Stores dashboard configurations. Publicly readable.
  *
  * Key Security Decisions:
- * - User profiles and loan applications are strictly owned by the user, preventing unauthorized access.
- * - Listing of user profiles is disallowed for security.
- * - Loan categories and dashboards are publicly readable, assuming they contain non-sensitive, configuration-like data.
+ * - User listing is disallowed.
+ * - Path-based ownership is used to secure user data.
+ * - Loan Categories and Dashboards are globally readable.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Secure user profiles. Only the authenticated user can read and write their own profile.
+     * @description Enforces access control for the /banks collection. Banks documents are publicly readable.
+     * @path /banks
+     * @allow (get, list) Any user can read bank information.
+     * @deny (create, update, delete) No user can modify bank information directly.
+     * @principle Banks data is public read-only.
+     */
+    match /banks/{bankId} {
+        allow get, list: if true;
+        allow create, update, delete: if false;
+    }
+
+    /**
+     * @description Enforces access control for user profiles. Only the user can access their own profile.
      * @path /users/{userId}
-     * @allow (create, update, get, delete) - User 'test_user' with ID 'test_user' can manage their own profile.
-     * @deny (create, update, get, delete) - User 'other_user' cannot access 'test_user' profile.
-     * @principle Enforces document ownership for writes.
+     * @allow (create) The user can create their own profile if the userId matches their auth UID.
+     * @allow (get, list) The user can read their profile.
+     * @allow (update, delete) The user can update or delete their profile.
+     * @deny (create) Another user cannot create a profile with a different userId.
+     * @principle Enforces document ownership for user profiles.
      */
     match /users/{userId} {
       function isOwner(userId) {
         return request.auth != null && request.auth.uid == userId;
       }
 
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
       allow get: if isOwner(userId);
-      allow list: if false;
+      allow list: if false; // User listing is not allowed.
       allow create: if isOwner(userId);
-      allow update: if isExistingOwner(userId);
-      allow delete: if isExistingOwner(userId);
+      allow update: if isOwner(userId) && resource != null;
+      allow delete: if isOwner(userId) && resource != null;
     }
 
     /**
-     * @description Secure loan applications. Only the authenticated user can manage their own loan applications.
+     * @description Enforces access control for loan applications under a user's profile. Only the user can access their own loan applications.
      * @path /users/{userId}/loanApplications/{loanApplicationId}
-     * @allow (create, update, get, delete) - User 'test_user' with ID 'test_user' can manage their own loan applications.
-     * @deny (create, update, get, delete) - User 'other_user' cannot access 'test_user' loan applications.
-     * @principle Enforces document ownership for writes.
+     * @allow (create) The user can create a loan application under their profile.
+     * @allow (get, list) The user can read their own loan applications.
+     * @allow (update, delete) The user can update or delete their own loan applications.
+     * @deny (create) Another user cannot create a loan application under someone else's profile.
+     * @principle Enforces document ownership for loan applications.
      */
     match /users/{userId}/loanApplications/{loanApplicationId} {
       function isOwner(userId) {
         return request.auth != null && request.auth.uid == userId;
       }
 
-      function isExistingOwner(userId) {
-        return isOwner(userId) && resource != null;
-      }
-
       allow get: if isOwner(userId);
       allow list: if isOwner(userId);
       allow create: if isOwner(userId);
-      allow update: if isExistingOwner(userId);
-      allow delete: if isExistingOwner(userId);
+      allow update: if isOwner(userId) && resource != null;
+      allow delete: if isOwner(userId) && resource != null;
     }
 
     /**
-     * @description Allow public read access to loan categories.
+     * @description Allows public read access to loan categories.
      * @path /loanCategories/{loanCategoryId}
-     * @allow (get, list) - Any user can read loan categories.
-     * @deny (create, update, delete) - No user can create, update, or delete loan categories.
+     * @allow (get, list) Any user can read loan categories.
+     * @deny (create, update, delete) No user can modify loan categories directly.
+     * @principle Loan categories are public read-only.
      */
     match /loanCategories/{loanCategoryId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow get, list: if true;
+      allow create, update, delete: if false;
     }
 
     /**
-     * @description Allow public read access to dashboards.
+     * @description Allows public read access to dashboards.
      * @path /dashboards/{dashboardId}
-     * @allow (get, list) - Any user can read dashboard configurations.
-     * @deny (create, update, delete) - No user can create, update, or delete dashboard configurations.
+     * @allow (get, list) Any user can read dashboards.
+     * @deny (create, update, delete) No user can modify dashboards directly.
+     * @principle Dashboards are public read-only.
      */
     match /dashboards/{dashboardId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow get, list: if true;
+      allow create, update, delete: if false;
     }
   }
 }
