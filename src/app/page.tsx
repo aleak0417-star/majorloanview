@@ -16,7 +16,7 @@ import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
 import { collection } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
-import { useFirestore, useUser, useCollection } from '@/firebase';
+import { useFirestore, useUser, useCollection, useMemoFirebase } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
@@ -27,12 +27,13 @@ export default function DashboardPage() {
   const router = useRouter();
   const db = useFirestore();
 
-  const banksCollectionRef = useMemo(() => {
-    if (!db) return null;
+  const banksCollectionRef = useMemoFirebase(() => {
+    // Only create the collection reference if the user is authenticated and db is available.
+    if (!db || !user) return null;
     return collection(db, 'banks');
-  }, [db]);
+  }, [db, user]);
 
-  const { data: banksData, isLoading: banksLoading, error: banksError } = useCollection<Bank>(banksCollectionRef as any);
+  const { data: banksData, isLoading: banksLoading, error: banksError } = useCollection<Bank>(banksCollectionRef);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBank, setSelectedBank] = useState('all');
@@ -41,7 +42,7 @@ export default function DashboardPage() {
   const [minRate, setMinRate] = useState('');
   const [maxRate, setMaxRate] = useState('');
   
-  const loading = isUserLoading || banksLoading;
+  const loading = isUserLoading || (user && banksLoading);
 
   useEffect(() => {
     // If auth check is done and there's no user, redirect to login.
@@ -104,14 +105,14 @@ export default function DashboardPage() {
     );
   }
 
-  if (!db || banksError) {
+  if (banksError) {
     return (
        <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
               <Card className="w-full max-w-lg shadow-xl">
                   <CardHeader>
                       <CardTitle className="flex items-center gap-2">
                           <AlertTriangle className="h-6 w-6 text-destructive" />
-                          Firebase Configuration Error
+                          Firebase Connection Error
                       </CardTitle>
                       <CardDescription>Live data feed is unavailable.</CardDescription>
                   </CardHeader>
@@ -120,7 +121,7 @@ export default function DashboardPage() {
                           <AlertTriangle className="h-4 w-4" />
                           <AlertTitle>Action Required</AlertTitle>
                           <AlertDescription>
-                              {banksError ? banksError.message : "Your Firebase environment variables are missing. Please add them to the .env.local file to connect to the live database." }
+                              {banksError ? banksError.message : "Could not connect to the database. Please check your configuration and security rules." }
                           </AlertDescription>
                       </Alert>
                   </CardContent>
