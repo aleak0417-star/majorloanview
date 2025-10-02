@@ -1,10 +1,9 @@
 rules_version = '2';
-
 service cloud.firestore {
   match /databases/{database}/documents {
-
-    // Banks and Loan Categories are public data, readable by any authenticated user.
-    // The `read` permission includes both `get` (single doc) and `list` (collection query).
+    
+    // Allow authenticated users to read public data like banks and loan categories.
+    // This is required for the dashboard to function correctly.
     match /banks/{bankId} {
       allow read: if request.auth != null;
     }
@@ -12,22 +11,11 @@ service cloud.firestore {
     match /loanCategories/{categoryId} {
       allow read: if request.auth != null;
     }
-
-    // User-specific data.
-    // Users can only access their own documents.
-    match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
-
-      // Loan applications belong to a specific user.
-      // A user can create, read, update, and delete their own applications.
-      match /loanApplications/{applicationId} {
-        allow create, read, update, delete: if request.auth != null && request.auth.uid == userId;
-      }
-    }
     
-    // Dashboards collection - assuming this is public for now based on schema
-    match /dashboards/{dashboardId} {
-        allow read: if request.auth != null;
+    // Secure user-specific data.
+    // Users can only access their own loan applications.
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
     }
   }
 }
