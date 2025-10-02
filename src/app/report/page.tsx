@@ -16,12 +16,13 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 export default function ReportPage() {
   const i18n = useI18n();
   const { t } = i18n;
-  const { services, configValid } = useAuth();
+  const { db, configValid, loading: authLoading } = useAuth();
   const [reportData, setReportData] = useState<LoanReportData | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
     const loadAllDataForReport = async () => {
+      if (authLoading) return;
       setIsLoading(true);
 
       try {
@@ -32,8 +33,8 @@ export default function ReportPage() {
 
         // 2. Fetch live bank data from Firestore if available
         let banksData: Bank[] = [];
-        if (configValid && services?.db) {
-          const banksCollectionRef = collection(services.db, 'banks');
+        if (configValid && db) {
+          const banksCollectionRef = collection(db, 'banks');
           const snapshot = await getDocs(banksCollectionRef);
           banksData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Bank));
         }
@@ -54,12 +55,20 @@ export default function ReportPage() {
     };
 
     loadAllDataForReport();
-  }, [services, configValid]);
+  }, [db, configValid, authLoading]);
 
   const handleDownloadPdf = () => {
     if (isLoading || !reportData) return;
     generateLoanReportPdf(i18n, reportData);
   };
+
+  if (authLoading) {
+    return (
+       <div className="flex items-center justify-center min-h-screen">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-8">

@@ -17,7 +17,7 @@ import { useToast } from '@/hooks/use-toast';
 export function Header() {
   const { t } = useI18n();
   const { theme, toggleTheme } = useTheme();
-  const { user, services, loading, configValid } = useAuth();
+  const { user, auth, loading, configValid } = useAuth();
   const { toast } = useToast();
   const [mounted, setMounted] = useState(false);
 
@@ -26,12 +26,12 @@ export function Header() {
   }, []);
 
   const handleLogout = async () => {
-    if (!services?.auth) {
+    if (!auth) {
       toast({ title: "Error", description: "Authentication service not available.", variant: "destructive" });
       return;
     }
     try {
-      await signOut(services.auth);
+      await signOut(auth);
       toast({ title: "Logged out successfully!" });
     } catch (error: any) {
       toast({ title: "Logout Error", description: error.message, variant: "destructive" });

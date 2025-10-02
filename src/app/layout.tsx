@@ -43,8 +43,8 @@ export default function RootLayout({
             <ClientLayout>
               {children}
             </ClientLayout>
+            <Toaster />
           </AuthProvider>
-          <Toaster />
         </I18nProvider>
       </body>
     </html>

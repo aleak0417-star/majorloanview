@@ -1,17 +1,11 @@
 // scripts/seed-firestore.ts
-// This script now requires environment variables to be loaded to connect to Firebase.
-// You must run it with a tool that loads .env files, e.g., using `dotenv` package.
-// Example command: `npm install -g dotenv-cli` then `dotenv -e .env.local tsx scripts/seed-firestore.ts`
-
 import { initializeApp, getApps, getApp, type FirebaseOptions } from 'firebase/app';
 import { getFirestore, collection, writeBatch, getDocs, terminate, doc } from 'firebase/firestore';
 import { BANKS_DATA } from '../src/constants/appConstants';
 
-// Manually load environment variables for the script
-import dotenv from 'dotenv';
-import path from 'path';
-dotenv.config({ path: path.resolve(process.cwd(), '.env.local') });
-
+// We must use `require` here for dotenv to work in a simple tsx script
+// that is not part of the main Next.js bundle.
+require('dotenv').config({ path: require('path').resolve(process.cwd(), '.env.local') });
 
 const firebaseConfig: FirebaseOptions = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,

@@ -28,22 +28,21 @@ export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { user, loading, services, configValid } = useAuth();
+  const { user, auth, configValid, loading: authLoading } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
 
   useEffect(() => {
-    if (!loading && user) {
+    if (!authLoading && user) {
       router.push('/');
     }
-  }, [user, loading, router]);
+  }, [user, authLoading, router]);
 
   const handleAuthAction = async (action: 'signup' | 'login' | 'google') => {
-    if (!services) {
+    if (!auth) {
         toast({ title: "Authentication Error", description: "Authentication services are not available.", variant: "destructive" });
         return;
     }
-    const { auth } = services;
     setIsSubmitting(true);
     try {
       if (action === 'signup') {
@@ -65,8 +64,7 @@ export default function LoginPage() {
     }
   };
   
-  // This page should not be visible to logged-in users, but this is a fallback while redirecting.
-  if (user) {
+  if (authLoading || user) {
     return (
        <div className="flex items-center justify-center min-h-screen">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />

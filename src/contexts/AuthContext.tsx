@@ -16,7 +16,8 @@ interface FirebaseServices {
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  services: FirebaseServices | null;
+  auth: Auth | null;
+  db: Firestore | null;
   configValid: boolean;
 }
 
@@ -25,11 +26,11 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
-  const firebaseServices = useFirebase();
+  const { services, configValid } = useFirebase();
 
   useEffect(() => {
-    if (firebaseServices) {
-      const { auth } = firebaseServices;
+    if (services) {
+      const { auth } = services;
       const unsubscribe = onAuthStateChanged(auth, (user) => {
         setUser(user);
         setLoading(false);
@@ -37,16 +38,17 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       
       return () => unsubscribe();
     } else {
-      // If firebaseServices are null (e.g., invalid config), stop loading
+      // If firebaseServices are null (e.g., invalid config or still loading), stop loading
       setLoading(false);
     }
-  }, [firebaseServices]);
+  }, [services]);
 
   const value: AuthContextType = {
     user,
     loading,
-    services: firebaseServices,
-    configValid: !!firebaseServices,
+    auth: services?.auth || null,
+    db: services?.db || null,
+    configValid,
   };
 
   if (loading) {

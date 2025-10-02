@@ -17,12 +17,22 @@ const firebaseConfig = {
 
 // Helper to check if Firebase config keys are present and not placeholders
 const isFirebaseConfigValid = () => {
-  return (
+  const valid = (
     !!firebaseConfig.apiKey &&
     !firebaseConfig.apiKey.includes('your-') &&
     !!firebaseConfig.projectId &&
     !firebaseConfig.projectId.includes('your-')
   );
+
+  if (valid) {
+    console.log("Firebase config found and appears valid.");
+    console.log("Firebase config (debug) -> apiKey:", firebaseConfig.apiKey ? 'loaded' : 'missing');
+    console.log("authDomain:", firebaseConfig.authDomain);
+    console.log("projectId:", firebaseConfig.projectId);
+  } else {
+    console.warn("Firebase configuration is missing or contains placeholder values in .env.local. Firebase services will be unavailable.");
+  }
+  return valid;
 };
 
 interface FirebaseServices {
@@ -31,11 +41,21 @@ interface FirebaseServices {
   db: Firestore;
 }
 
-export function useFirebase(): FirebaseServices | null {
+interface UseFirebaseReturn {
+    services: FirebaseServices | null;
+    configValid: boolean;
+}
+
+export function useFirebase(): UseFirebaseReturn {
   const [services, setServices] = useState<FirebaseServices | null>(null);
+  const [configValid, setConfigValid] = useState(false);
 
   useEffect(() => {
-    if (isFirebaseConfigValid()) {
+    // This effect runs only on the client
+    const configIsValid = isFirebaseConfigValid();
+    setConfigValid(configIsValid);
+
+    if (configIsValid) {
       if (getApps().length === 0) {
         try {
           const app = initializeApp(firebaseConfig);
@@ -53,10 +73,9 @@ export function useFirebase(): FirebaseServices | null {
         setServices({ app, auth, db });
       }
     } else {
-        console.warn("Firebase configuration is missing or invalid. Firebase services will be unavailable.");
         setServices(null);
     }
-  }, []);
+  }, []); // Empty dependency array ensures this runs once on mount on the client
 
-  return services;
+  return { services, configValid };
 }

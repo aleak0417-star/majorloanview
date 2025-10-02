@@ -21,7 +21,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 export default function DashboardPage() {
   const i18n = useI18n();
   const { t } = i18n;
-  const { services, configValid } = useAuth();
+  const { db, configValid, loading: authLoading } = useAuth();
 
   const [banksData, setBanksData] = useState<Bank[]>([]);
   const [loading, setLoading] = useState(true);
@@ -33,11 +33,13 @@ export default function DashboardPage() {
   const [maxRate, setMaxRate] = useState('');
 
   useEffect(() => {
-    if (!configValid || !services?.db) {
+    if (authLoading) return; // Wait for auth state to be resolved
+
+    if (!configValid || !db) {
       setLoading(false);
       return;
     }
-    const { db } = services;
+
     const banksCollectionRef = collection(db, 'banks');
     const unsubscribe = onSnapshot(banksCollectionRef, (snapshot) => {
       const newBanksData = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Bank));
@@ -49,7 +51,7 @@ export default function DashboardPage() {
     });
 
     return () => unsubscribe();
-  }, [services, configValid]);
+  }, [db, configValid, authLoading]);
 
   const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
     return banksData.flatMap(bank => 
@@ -95,7 +97,7 @@ export default function DashboardPage() {
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
 
-  if (loading) {
+  if (loading || authLoading) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
