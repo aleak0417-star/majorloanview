@@ -76,15 +76,15 @@ export function useCollection<T = any>(
         let path: string = 'unknown/path';
 
         // This logic extracts the path from either a ref or a query
-        if (memoizedTargetRefOrQuery.type === 'collection') {
-          path = (memoizedTargetRefOrQuery as CollectionReference).path;
-        } else if (memoizedTargetRefOrQuery.type === 'query') {
-          // This is a less-than-ideal way to get the path, but it's often available on internal properties.
-          // This might break in future Firebase versions.
-          const internalQuery = memoizedTargetRefOrQuery as any;
-          if (internalQuery._query?.path?.canonicalString) {
-             path = internalQuery._query.path.canonicalString();
-          }
+        if ('path' in memoizedTargetRefOrQuery) {
+            path = memoizedTargetRefOrQuery.path;
+        } else if ('_query' in memoizedTargetRefOrQuery) {
+             const internalQuery = memoizedTargetRefOrQuery as any;
+             if (internalQuery._query?.path?.canonicalString) {
+                path = internalQuery._query.path.canonicalString();
+             } else if (internalQuery._query?.path) {
+                path = internalQuery._query.path.toString();
+             }
         }
 
 
