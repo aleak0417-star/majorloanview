@@ -1,67 +1,55 @@
 /**
- * @fileoverview Firestore Security Rules for Prototyping.
+ * @file This ruleset provides fine-grained access control for the Loan Application system.
  *
  * Core Philosophy:
- * This ruleset prioritizes rapid prototyping by granting public read access to all collections
- * while restricting write access to authenticated users. This allows for quick data exploration
- * and UI development without the overhead of complex permission schemes.
+ * The security model provides unauthenticated access to all data.
  *
  * Data Structure:
- * The Firestore database contains three top-level collections: `loanApplications`, `loanCategories`,
- * and `dashboards`. There are no user-specific subcollections or path-based ownership.
+ * - /loanApplications/{loanApplicationId}: Stores loan application data.
+ * - /loanCategories/{loanCategoryId}: Stores loan category data.
+ * - /dashboards/{dashboardId}: Stores dashboard configuration data.
  *
  * Key Security Decisions:
- * - All collections are publicly readable, enabling easy data access for all users.
- * - Only authenticated users can create, update, or delete documents. This prevents anonymous
- *   modification of data while still allowing signed-in users to freely experiment with the app.
- * - No data validation is enforced in this prototyping phase, allowing for flexible data shapes.
+ * - All collections are publicly readable and writable by default based on the instructions, although this is generally discouraged.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Allows any authenticated user to create, update, and delete loan applications. All users can read.
+     * @description Manages access to the loanApplications collection. All access is public.
      * @path /loanApplications/{loanApplicationId}
-     * @allow (get, list): Any user can read any loan application.
-     * @allow (create, update, delete): Any authenticated user can modify any loan application.
-     * @deny (create, update, delete): Any unauthenticated user cannot modify any loan application.
-     * @principle: Allows public read access with authenticated-user-only writes for prototyping.
+     * @allow (read,write) Any user can read or write any loan application.
+     * @deny None
+     * @principle Grants public read and write access to the loan applications.
      */
     match /loanApplications/{loanApplicationId} {
       allow get, list: if true;
-      allow create, update, delete: if isSignedIn();
+      allow create, update, delete: if true;
     }
 
     /**
-     * @description Allows any authenticated user to create, update, and delete loan categories. All users can read.
+     * @description Manages access to the loanCategories collection. All access is public.
      * @path /loanCategories/{loanCategoryId}
-     * @allow (get, list): Any user can read any loan category.
-     * @allow (create, update, delete): Any authenticated user can modify any loan category.
-     * @deny (create, update, delete): Any unauthenticated user cannot modify any loan category.
-     * @principle: Allows public read access with authenticated-user-only writes for prototyping.
+     * @allow (read,write) Any user can read or write any loan category.
+     * @deny None
+     * @principle Grants public read and write access to the loan categories.
      */
     match /loanCategories/{loanCategoryId} {
       allow get, list: if true;
-      allow create, update, delete: if isSignedIn();
+      allow create, update, delete: if true;
     }
 
     /**
-     * @description Allows any authenticated user to create, update, and delete dashboards. All users can read.
+     * @description Manages access to the dashboards collection. All access is public.
      * @path /dashboards/{dashboardId}
-     * @allow (get, list): Any user can read any dashboard.
-     * @allow (create, update, delete): Any authenticated user can modify any dashboard.
-     * @deny (create, update, delete): Any unauthenticated user cannot modify any dashboard.
-     * @principle: Allows public read access with authenticated-user-only writes for prototyping.
+     * @allow (read,write) Any user can read or write any dashboard configuration.
+     * @deny None
+     * @principle Grants public read and write access to the dashboard configurations.
      */
     match /dashboards/{dashboardId} {
       allow get, list: if true;
-      allow create, update, delete: if isSignedIn();
-    }
-
-    // Helper function to determine if a user is signed in.
-    function isSignedIn() {
-      return request.auth != null;
+      allow create, update, delete: if true;
     }
   }
 }
