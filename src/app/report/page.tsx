@@ -10,14 +10,13 @@ import type { DetailedApplicationData, SimpleApplicationData, Bank } from '@/typ
 import { FileDown, DownloadCloud, Loader2, AlertTriangle } from 'lucide-react';
 import { collection, getDocs } from 'firebase/firestore';
 import { LOAN_TYPES } from '@/constants/appConstants';
-import { useFirestore, useUser, useCollection } from '@/firebase';
+import { useFirestore, useCollection } from '@/firebase';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 
 export default function ReportPage() {
   const i18n = useI18n();
   const { t } = i18n;
   const db = useFirestore();
-  const { isUserLoading: authLoading } = useUser();
   const [reportData, setReportData] = useState<LoanReportData | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
 
@@ -66,7 +65,7 @@ export default function ReportPage() {
     }
   };
   
-  const isLoading = authLoading || banksLoading;
+  const isLoading = banksLoading;
 
   if (isLoading) {
     return (
