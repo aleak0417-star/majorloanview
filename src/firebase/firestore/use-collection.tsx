@@ -73,20 +73,8 @@ export function useCollection<T = any>(
         setIsLoading(false);
       },
       (error: FirestoreError) => {
-        let path: string = 'unknown/path';
-
         // This logic extracts the path from either a ref or a query
-        if ('path' in memoizedTargetRefOrQuery) {
-            path = memoizedTargetRefOrQuery.path;
-        } else if ('_query' in memoizedTargetRefOrQuery) {
-             const internalQuery = memoizedTargetRefOrQuery as any;
-             if (internalQuery._query?.path?.canonicalString) {
-                path = internalQuery._query.path.canonicalString();
-             } else if (internalQuery._query?.path) {
-                path = internalQuery._query.path.toString();
-             }
-        }
-
+        const path = (memoizedTargetRefOrQuery as any)._query?.path?.canonicalString() || (memoizedTargetRefOrQuery as any).path || 'unknown/path';
 
         const contextualError = new FirestorePermissionError({
           operation: 'list',

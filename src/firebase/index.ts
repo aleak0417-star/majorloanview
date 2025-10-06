@@ -33,12 +33,16 @@ export function initializeFirebase() {
 }
 
 export function getSdks(firebaseApp: FirebaseApp) {
+  const authInstance = getAuth(firebaseApp);
   return {
     firebaseApp,
-    auth: getAuth(firebaseApp),
+    auth: authInstance,
     firestore: getFirestore(firebaseApp)
   };
 }
+
+// Export auth instance for react-firebase-hooks
+export const { auth } = initializeFirebase();
 
 export * from './provider';
 export * from './client-provider';

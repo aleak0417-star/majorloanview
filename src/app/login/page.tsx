@@ -12,7 +12,8 @@ import {
   GoogleAuthProvider,
   signInWithPopup,
 } from 'firebase/auth';
-import { useAuth, useUser } from '@/firebase';
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { auth } from '@/firebase';
 import { useI18n } from '@/hooks/useI18n';
 import { useToast } from '@/hooks/use-toast';
 import { Button } from '@/components/ui/button';
@@ -20,8 +21,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Loader2, AlertTriangle } from 'lucide-react';
-import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { Loader2 } from 'lucide-react';
 
 const loginSchema = z.object({
   email: z.string().email({ message: "Invalid email address" }),
@@ -72,8 +72,7 @@ function GoogleIcon(props: SVGProps<SVGSVGElement>) {
 }
 
 export default function LoginPage() {
-  const auth = useAuth();
-  const { user, isUserLoading } = useUser();
+  const [user, loading] = useAuthState(auth);
   const { t } = useI18n();
   const { toast } = useToast();
   const router = useRouter();
@@ -83,13 +82,13 @@ export default function LoginPage() {
   const { register: registerSignup, handleSubmit: handleSignupSubmit, formState: { errors: signupErrors } } = useForm<SignupFormInputs>({ resolver: zodResolver(signupSchema) });
 
   useEffect(() => {
-    if (!isUserLoading && user) {
+    if (!loading && user) {
       router.push('/');
     }
-  }, [user, isUserLoading, router]);
+  }, [user, loading, router]);
 
 
-  if (isUserLoading || user) {
+  if (loading || user) {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -98,7 +97,6 @@ export default function LoginPage() {
   }
 
   const onLogin: SubmitHandler<LoginFormInputs> = async (data) => {
-    if (!auth) return;
     setIsSubmitting(true);
     try {
       await signInWithEmailAndPassword(auth, data.email, data.password);
@@ -112,7 +110,6 @@ export default function LoginPage() {
   };
 
   const onSignup: SubmitHandler<SignupFormInputs> = async (data) => {
-    if (!auth) return;
     setIsSubmitting(true);
     try {
       await createUserWithEmailAndPassword(auth, data.email, data.password);
@@ -125,7 +122,6 @@ export default function LoginPage() {
   };
 
   const handleGoogleLogin = async () => {
-    if (!auth) return;
     setIsSubmitting(true);
     const provider = new GoogleAuthProvider();
     try {

@@ -1,7 +1,7 @@
 // src/app/page.tsx
 "use client";
 
-import { useState, useMemo, useCallback } from 'react';
+import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
@@ -16,6 +16,8 @@ import { exportDataToCsv } from '@/lib/exportUtils';
 import { collection } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { useAuthState } from 'react-firebase-hooks/auth';
+import { auth } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AiLoanAdvisor } from '@/components/dashboard/AiLoanAdvisor';
@@ -27,11 +29,12 @@ export default function DashboardPage() {
   const { t } = i18n;
   const router = useRouter();
   const db = useFirestore();
+  const [user, userLoading, userError] = useAuthState(auth);
 
   const banksCollectionRef = useMemoFirebase(() => {
-    if (!db) return null;
+    if (!db || !user) return null; // Wait for user
     return collection(db, 'banks');
-  }, [db]);
+  }, [db, user]);
 
   const { data: banksData, isLoading: banksLoading, error: banksError } = useCollection<Bank>(banksCollectionRef);
 
@@ -42,7 +45,13 @@ export default function DashboardPage() {
   const [minRate, setMinRate] = useState('');
   const [maxRate, setMaxRate] = useState('');
   
-  const loading = banksLoading;
+  const loading = userLoading || banksLoading;
+
+  useEffect(() => {
+    if (!userLoading && !user) {
+      router.push('/login');
+    }
+  }, [user, userLoading, router]);
 
   const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
     if (!banksData) return [];
@@ -89,7 +98,7 @@ export default function DashboardPage() {
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
 
-  if (loading) {
+  if (loading || !user) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -98,7 +107,8 @@ export default function DashboardPage() {
     );
   }
   
-  if (banksError) {
+  if (banksError || userError) {
+    const error = banksError || userError;
     return (
        <div className="flex items-center justify-center min-h-[calc(100vh-200px)] p-4">
         <Card className="w-full max-w-lg shadow-xl border-destructive">
@@ -115,7 +125,7 @@ export default function DashboardPage() {
                     <AlertTitle>Action Required: Permissions Error</AlertTitle>
                     <AlertDescription>
                         <p>There was an issue connecting to the database. This is likely due to Firestore Security Rules denying access.</p>
-                        <p className="mt-2 text-xs"><strong>Error:</strong> {banksError.message}</p>
+                        <p className="mt-2 text-xs"><strong>Error:</strong> {error?.message}</p>
                     </AlertDescription>
                 </Alert>
                  <div className="mt-4 p-4 bg-muted rounded-md text-xs">
