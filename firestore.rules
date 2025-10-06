@@ -1,71 +1,56 @@
 /**
- * @fileoverview Firestore Security Rules for Prototyping.
- *
- * Core Philosophy:
- * This ruleset is in prototyping mode, meaning it prioritizes ease of development
- * over strict data validation.  All authenticated users can read and write any data.
+ * @file Firestore Security Rules
+ * @description This ruleset enforces open access to all data. All `loanApplications`, `loanCategories`, and `dashboards` can be read and written by anyone.
  *
  * Data Structure:
- * - /loanApplications/{loanApplicationId}: Stores all loan applications.
- * - /loanCategories/{loanCategoryId}: Stores loan categories. Publicly readable.
- * - /dashboards/{dashboardId}: Stores dashboard configurations. Publicly readable.
+ * - /loanApplications/{loanApplicationId}
+ * - /loanCategories/{loanCategoryId}
+ * - /dashboards/{dashboardId}
  *
  * Key Security Decisions:
- * - Authenticated users can read and write all data.
- * - No data validation is enforced beyond authentication.
+ * - Unauthenticated access is permitted for all read and write operations.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Allows any authenticated user to read or write loan applications.
+     * @description Allows anyone to read or write loan applications.
      * @path /loanApplications/{loanApplicationId}
-     * @allow (create) request.auth != null
-     * @allow (update) request.auth != null
-     * @allow (get) request.auth != null
-     * @deny (create) request.auth == null
-     * @deny (update) request.auth == null
-     * @deny (get) request.auth == null
-     * @principle Allows any authenticated user to read or write loan applications.
+     * @allow (get, list) Any unauthenticated user can read any loan application.
+     * @allow (create, update, delete) Any unauthenticated user can create, update, or delete any loan application.
+     * @deny None, all operations are permitted.
+     * @principle Open access for all data.
      */
     match /loanApplications/{loanApplicationId} {
-      allow read, write: if isSignedIn();
+      allow get, list: if true;
+      allow create, update, delete: if true;
     }
 
     /**
-     * @description Allows any authenticated user to read or write loan categories.
+     * @description Allows anyone to read or write loan categories.
      * @path /loanCategories/{loanCategoryId}
-     * @allow (create) request.auth != null
-     * @allow (update) request.auth != null
-     * @allow (get) request.auth != null
-     * @deny (create) request.auth == null
-     * @deny (update) request.auth == null
-     * @deny (get) request.auth == null
-     * @principle Allows any authenticated user to read or write loan categories.
+     * @allow (get, list) Any unauthenticated user can read any loan category.
+     * @allow (create, update, delete) Any unauthenticated user can create, update, or delete any loan category.
+     * @deny None, all operations are permitted.
+     * @principle Open access for all data.
      */
     match /loanCategories/{loanCategoryId} {
-      allow read, write: if isSignedIn();
+      allow get, list: if true;
+      allow create, update, delete: if true;
     }
 
     /**
-     * @description Allows any authenticated user to read or write dashboard configurations.
+     * @description Allows anyone to read or write dashboard configurations.
      * @path /dashboards/{dashboardId}
-     * @allow (create) request.auth != null
-     * @allow (update) request.auth != null
-     * @allow (get) request.auth != null
-     * @deny (create) request.auth == null
-     * @deny (update) request.auth == null
-     * @deny (get) request.auth == null
-     * @principle Allows any authenticated user to read or write dashboard configurations.
+     * @allow (get, list) Any unauthenticated user can read any dashboard configuration.
+     * @allow (create, update, delete) Any unauthenticated user can create, update, or delete any dashboard configuration.
+     * @deny None, all operations are permitted.
+     * @principle Open access for all data.
      */
     match /dashboards/{dashboardId} {
-      allow read, write: if isSignedIn();
-    }
-
-    // Helper function to check if a user is signed in
-    function isSignedIn() {
-      return request.auth != null;
+      allow get, list: if true;
+      allow create, update, delete: if true;
     }
   }
 }
