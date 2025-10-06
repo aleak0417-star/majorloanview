@@ -11,7 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from "@/hooks/use-toast";
 import { FileEdit, CheckCircle, Loader2 } from 'lucide-react';
 import type { DetailedApplicationData } from '@/types';
-import { useUser, useFirestore } from '@/firebase';
+import { useFirestore } from '@/firebase';
 import { collection, addDoc } from 'firebase/firestore';
 
 const FormSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
@@ -47,10 +47,9 @@ export default function ApplicationFormPage() {
   const { toast } = useToast();
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { user } = useUser();
   const db = useFirestore();
 
-  const initialFormState: Omit<DetailedApplicationData, 'submissionDate' | 'userId' | 'status' | 'applicationType'> = {
+  const initialFormState: Omit<DetailedApplicationData, 'submissionDate' | 'status' | 'applicationType'> = {
     personalDetails: {
       fullName: '', fatherHusbandName: '', dob: '', gender: '', maritalStatus: '', currentAddress: '', permanentAddress: '', phone: '', email: '', photo: '', idNumber: ''
     },
@@ -77,7 +76,7 @@ export default function ApplicationFormPage() {
     },
   };
 
-  const [formData, setFormData] = useState<Omit<DetailedApplicationData, 'submissionDate' | 'userId' | 'status' | 'applicationType'>>(initialFormState);
+  const [formData, setFormData] = useState<Omit<DetailedApplicationData, 'submissionDate' | 'status' | 'applicationType'>>(initialFormState);
 
   const handleChange = (section: keyof typeof formData, field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const value = e.target.value;
@@ -92,10 +91,10 @@ export default function ApplicationFormPage() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!user || !db) {
+    if (!db) {
       toast({
         title: "Error",
-        description: "You must be logged in to submit an application.",
+        description: "Database not available.",
         variant: "destructive"
       });
       return;
@@ -106,11 +105,10 @@ export default function ApplicationFormPage() {
         ...formData, 
         applicationType: 'detailed',
         submissionDate: new Date().toISOString(),
-        userId: user.uid,
         status: 'pending'
       };
       
-      const loanApplicationsRef = collection(db, 'users', user.uid, 'loanApplications');
+      const loanApplicationsRef = collection(db, 'loanApplications');
       await addDoc(loanApplicationsRef, newApplication);
 
       toast({
@@ -220,7 +218,7 @@ export default function ApplicationFormPage() {
             </FormSection>
 
             <div className="flex justify-end pt-6 border-t">
-               <Button type="submit" size="lg" disabled={isSubmitting || !user}>
+               <Button type="submit" size="lg" disabled={isSubmitting}>
                 {isSubmitting ? (
                   <>
                     <Loader2 className="mr-2 h-4 w-4 animate-spin" />

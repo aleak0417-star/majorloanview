@@ -13,7 +13,7 @@ import { PersonalDetailsStep, IncomeDetailsStep, ReviewSubmitStep, LoanTypeStep 
 import type { LoanApplicationFormState, SimpleApplicationData } from '@/types';
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, FileText, Loader2 } from 'lucide-react';
-import { useFirestore, useUser, addDocumentNonBlocking } from '@/firebase';
+import { useFirestore, addDocumentNonBlocking } from '@/firebase';
 import { collection, addDoc } from 'firebase/firestore';
 
 const stepsConfig = [
@@ -59,7 +59,6 @@ export default function ApplyLoanPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   
-  const { user } = useUser();
   const db = useFirestore();
 
   const totalSteps = stepsConfig.length;
@@ -104,10 +103,10 @@ export default function ApplyLoanPage() {
   };
 
   const onSubmit = async (data: LoanApplicationFormState & { loanType: string }) => {
-    if (!user || !db) {
+    if (!db) {
       toast({
         title: "Error",
-        description: "You must be logged in to submit an application.",
+        description: "Database not available.",
         variant: "destructive"
       });
       return;
@@ -121,11 +120,10 @@ export default function ApplyLoanPage() {
         personalDetails: data.personalDetails,
         incomeDetails: data.incomeDetails,
         status: 'pending',
-        userId: user.uid,
         submissionDate: new Date().toISOString(),
       };
       
-      const loanApplicationsRef = collection(db, 'users', user.uid, 'loanApplications');
+      const loanApplicationsRef = collection(db, 'loanApplications');
       await addDoc(loanApplicationsRef, applicationData);
 
 
@@ -194,7 +192,7 @@ export default function ApplyLoanPage() {
                   {t('loanApplication.next')}
                 </Button>
               ) : (
-                <Button type="submit" disabled={isSubmitting || !user}>
+                <Button type="submit" disabled={isSubmitting}>
                   {isSubmitting ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />

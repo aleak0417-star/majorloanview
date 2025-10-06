@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { FileSearch, Loader2, AlertTriangle, Trash2 } from 'lucide-react';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useUser, useFirestore, useCollection, useMemoFirebase } from '@/firebase';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, writeBatch, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
 
@@ -24,7 +24,7 @@ const DetailedApplicationCard = ({ application }: { application: WithId<Detailed
   const { t, formatDate } = useI18n();
   const { personalDetails, loanRequirement, submissionDate } = application;
   // Filter out metadata fields
-  const allSections = Object.entries(application).filter(([key]) => !['id', 'submissionDate', 'userId', 'status', 'applicationType'].includes(key));
+  const allSections = Object.entries(application).filter(([key]) => !['id', 'submissionDate', 'status', 'applicationType'].includes(key));
 
   return (
     <Card className="shadow-lg">
@@ -90,14 +90,13 @@ const SimpleApplicationCard = ({ application }: { application: WithId<SimpleAppl
 
 export default function ViewApplicationsPage() {
   const { t } = useI18n();
-  const { user } = useUser();
   const db = useFirestore();
   const { toast } = useToast();
 
   const applicationsQuery = useMemoFirebase(() => {
-    if (!db || !user) return null;
-    return collection(db, 'users', user.uid, 'loanApplications');
-  }, [db, user]);
+    if (!db) return null;
+    return collection(db, 'loanApplications');
+  }, [db]);
 
   const { data: applications, isLoading, error } = useCollection<SimpleApplicationData | DetailedApplicationData>(applicationsQuery);
 
@@ -105,12 +104,12 @@ export default function ViewApplicationsPage() {
   const detailedApplications = applications?.filter(app => app.applicationType === 'detailed') as WithId<DetailedApplicationData>[] | undefined;
   
   const handleClearAll = async () => {
-    if (!db || !user || !applications || applications.length === 0) return;
+    if (!db || !applications || applications.length === 0) return;
 
     if (window.confirm(t('viewApplications.confirmClearAll'))) {
         const batch = writeBatch(db);
         applications.forEach(app => {
-            const docRef = doc(db, 'users', user.uid, 'loanApplications', app.id);
+            const docRef = doc(db, 'loanApplications', app.id);
             batch.delete(docRef);
         });
         try {

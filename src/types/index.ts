@@ -85,7 +85,6 @@ export interface SimpleApplicationData {
   };
   submissionDate: string;
   status: 'pending' | 'approved' | 'rejected';
-  userId: string;
 }
 
 export interface DetailedApplicationData {
@@ -143,7 +142,6 @@ export interface DetailedApplicationData {
   };
   submissionDate: string;
   status: 'pending' | 'approved' | 'rejected';
-  userId: string;
 }
 
 

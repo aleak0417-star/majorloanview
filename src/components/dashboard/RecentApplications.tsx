@@ -5,7 +5,7 @@ import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
 import type { SimpleApplicationData, DetailedApplicationData, LoanType, WithId } from '@/types';
 import { collection, query, orderBy, limit } from 'firebase/firestore';
-import { useFirestore, useUser, useCollection, useMemoFirebase } from '@/firebase';
+import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Loader2, List, Badge, FileText } from 'lucide-react';
 import Link from 'next/link';
@@ -15,17 +15,16 @@ type AnyApplicationData = SimpleApplicationData | DetailedApplicationData;
 
 export function RecentApplications() {
     const { t, formatDate } = useI18n();
-    const { user } = useUser();
     const db = useFirestore();
 
     const recentApplicationsQuery = useMemoFirebase(() => {
-        if (!db || !user) return null;
+        if (!db) return null;
         return query(
-            collection(db, 'users', user.uid, 'loanApplications'),
+            collection(db, 'loanApplications'),
             orderBy('submissionDate', 'desc'),
             limit(3)
         );
-    }, [db, user]);
+    }, [db]);
 
     const { data: recentApplications, isLoading, error } = useCollection<AnyApplicationData>(recentApplicationsQuery);
 

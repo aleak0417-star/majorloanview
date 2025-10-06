@@ -4,19 +4,15 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "title": "LoanApplication",
       "type": "object",
-      "description": "Represents a loan application submitted by a user.",
+      "description": "Represents a loan application submitted.",
       "properties": {
         "id": {
           "type": "string",
           "description": "Unique identifier for the loan application."
         },
-        "userId": {
-          "type": "string",
-          "description": "Reference to the User who submitted the application. (Relationship: User 1:N LoanApplication)"
-        },
         "loanCategoryId": {
           "type": "string",
-          "description": "Reference to the LoanCategory for this application. (Relationship: LoanCategory 1:N LoanApplication)"
+          "description": "Reference to the LoanCategory for this application."
         },
         "amount": {
           "type": "number",
@@ -50,7 +46,6 @@
       },
       "required": [
         "id",
-        "userId",
         "loanCategoryId",
         "amount",
         "duration",
@@ -86,42 +81,6 @@
         "name",
         "description",
         "interestRate"
-      ]
-    },
-    "User": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "title": "User",
-      "type": "object",
-      "description": "Represents a user of the application.",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Unique identifier for the user."
-        },
-        "email": {
-          "type": "string",
-          "description": "The user's email address.",
-          "format": "email"
-        },
-        "firstName": {
-          "type": "string",
-          "description": "The user's first name."
-        },
-        "lastName": {
-          "type": "string",
-          "description": "The user's last name."
-        },
-        "locale": {
-          "type": "string",
-          "description": "The user's preferred locale."
-        }
-      },
-      "required": [
-        "id",
-        "email",
-        "firstName",
-        "lastName",
-        "locale"
       ]
     },
     "Dashboard": {
@@ -166,42 +125,19 @@
     }
   },
   "auth": {
-    "providers": [
-      "password",
-      "anonymous"
-    ]
+    "providers": []
   },
   "firestore": {
     "structure": [
       {
-        "path": "/users/{userId}",
-        "definition": {
-          "entityName": "User",
-          "schema": {
-            "$ref": "#/backend/entities/User"
-          },
-          "description": "Stores user profile data.  Path-based ownership enforces that only the user can access their own profile data.",
-          "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/users/{userId}/loanApplications/{loanApplicationId}",
+        "path": "/loanApplications/{loanApplicationId}",
         "definition": {
           "entityName": "LoanApplication",
           "schema": {
             "$ref": "#/backend/entities/LoanApplication"
           },
-          "description": "Stores loan applications submitted by a specific user. Path-based ownership ensures only the user can access their own loan applications.",
+          "description": "Stores all loan applications.",
           "params": [
-            {
-              "name": "userId",
-              "description": "The unique identifier of the user."
-            },
             {
               "name": "loanApplicationId",
               "description": "The unique identifier of the loan application."
@@ -216,7 +152,7 @@
           "schema": {
             "$ref": "#/backend/entities/LoanCategory"
           },
-          "description": "Stores loan categories, such as 'Home Loan' or 'Personal Loan'. This collection is globally accessible for reading to allow users to select a loan category during application.",
+          "description": "Stores loan categories, such as 'Home Loan' or 'Personal Loan'. This collection is globally accessible for reading.",
           "params": [
             {
               "name": "loanCategoryId",
@@ -232,7 +168,7 @@
           "schema": {
             "$ref": "#/backend/entities/Dashboard"
           },
-          "description": "Stores dashboard configurations for different locales. This collection is globally accessible for reading to allow users to select preferred locale.",
+          "description": "Stores dashboard configurations for different locales. This collection is globally accessible for reading.",
           "params": [
             {
               "name": "dashboardId",
@@ -242,6 +178,6 @@
         }
       }
     ],
-    "reasoning": "The Firestore structure is designed to ensure authorization independence, clarity, and scalability, aligning with the specified principles.  It leverages path-based ownership for user-specific data and dedicated collections for global configurations.  Authorization independence is achieved by avoiding `get()` calls in security rules. Specifically, any data requiring user-specific authorization is nested under the `/users/{userId}` path, making ownership explicit and enabling atomic operations. Segregation via path-based ownership (/users/{userId}/loanApplications) ensures all documents within a collection share the same security posture. QAPs are supported by structuring data such that `list` operations can be secured effectively. For example, listing loan applications is only possible within a user's dedicated path."
+    "reasoning": "The Firestore structure is designed for public access to all data, removing user-specific collections and path-based ownership. All data is globally accessible for reading and writing."
   }
 }
