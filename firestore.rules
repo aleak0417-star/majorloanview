@@ -1,15 +1,18 @@
 /**
- * @file Firestore Security Rules
- * @description This ruleset allows public read access to the 'loanCategories', 'dashboards', and 'loanApplications' collections. There is no user-based access control; all data is globally accessible.
+ * @fileOverview Firestore Security Rules for the Loan Application System.
+ *
+ * Core Philosophy:
+ * This ruleset provides public read and write access to all data within the Firestore database.
+ * There are no user-specific collections or path-based ownership enforced.
  *
  * Data Structure:
- * - /loanApplications/{loanApplicationId}: Stores loan application data.
+ * The Firestore database consists of three top-level collections:
+ * - /loanApplications/{loanApplicationId}: Stores loan applications.
  * - /loanCategories/{loanCategoryId}: Stores loan categories.
  * - /dashboards/{dashboardId}: Stores dashboard configurations.
  *
  * Key Security Decisions:
- * - Public Read Access: All collections are readable by any client, authenticated or not.
- * - Public Write Access: All collections are writeable by any client, authenticated or not. This is based on the documented reasoning for prototyping purposes.  In production, this would need to be restricted.
+ * - Public Read and Write Access: All users, including unauthenticated users, can read and write all documents.
  */
 rules_version = '2';
 service cloud.firestore {
@@ -18,10 +21,13 @@ service cloud.firestore {
     /**
      * @description Grants public read and write access to loan applications.
      * @path /loanApplications/{loanApplicationId}
-     * @allow (get, list): Any user can read any loan application.
-     * @allow (create, update, delete): Any user can create, update, or delete any loan application.
-     * @deny None. All requests are allowed.
-     * @principle Allows public read and write access to all loan applications.
+     * @allow (create) - Any user can create a loan application.
+     * @allow (update) - Any user can update a loan application.
+     * @allow (delete) - Any user can delete a loan application.
+     * @allow (get) - Any user can read a loan application.
+     * @allow (list) - Any user can list loan applications.
+     * @deny (none) - No requests are denied under these rules.
+     * @principle Public access: All data is globally accessible.
      */
     match /loanApplications/{loanApplicationId} {
       allow get, list: if true;
@@ -31,10 +37,13 @@ service cloud.firestore {
     /**
      * @description Grants public read and write access to loan categories.
      * @path /loanCategories/{loanCategoryId}
-     * @allow (get, list): Any user can read any loan category.
-     * @allow (create, update, delete): Any user can create, update, or delete any loan category.
-     * @deny None. All requests are allowed.
-     * @principle Allows public read and write access to all loan categories.
+     * @allow (create) - Any user can create a loan category.
+     * @allow (update) - Any user can update a loan category.
+     * @allow (delete) - Any user can delete a loan category.
+     * @allow (get) - Any user can read a loan category.
+     * @allow (list) - Any user can list loan categories.
+     * @deny (none) - No requests are denied under these rules.
+     * @principle Public access: All data is globally accessible.
      */
     match /loanCategories/{loanCategoryId} {
       allow get, list: if true;
@@ -44,10 +53,13 @@ service cloud.firestore {
     /**
      * @description Grants public read and write access to dashboards.
      * @path /dashboards/{dashboardId}
-     * @allow (get, list): Any user can read any dashboard configuration.
-     * @allow (create, update, delete): Any user can create, update, or delete any dashboard configuration.
-     * @deny None. All requests are allowed.
-     * @principle Allows public read and write access to all dashboard configurations.
+     * @allow (create) - Any user can create a dashboard configuration.
+     * @allow (update) - Any user can update a dashboard configuration.
+     * @allow (delete) - Any user can delete a dashboard configuration.
+     * @allow (get) - Any user can read a dashboard configuration.
+     * @allow (list) - Any user can list dashboard configurations.
+     * @deny (none) - No requests are denied under these rules.
+     * @principle Public access: All data is globally accessible.
      */
     match /dashboards/{dashboardId} {
       allow get, list: if true;
