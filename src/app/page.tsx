@@ -1,3 +1,4 @@
+
 // src/app/page.tsx
 "use client";
 
@@ -13,7 +14,7 @@ import { Building, Loader2, Download, AlertTriangle } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
-import { collection } from 'firebase/firestore';
+import { collection, Query } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { useAuthState } from 'react-firebase-hooks/auth';
@@ -32,7 +33,8 @@ export default function DashboardPage() {
   const [user, userLoading, userError] = useAuthState(auth);
 
   const banksCollectionRef = useMemoFirebase(() => {
-    if (!db || !user) return null; // Wait for user
+    // Important: Only create the query if both db and user are available.
+    if (!db || !user) return null;
     return collection(db, 'banks');
   }, [db, user]);
 
