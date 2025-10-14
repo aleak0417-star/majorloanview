@@ -27,6 +27,17 @@ service cloud.firestore {
       allow create, update, delete: if true;
     }
 
+--- a/home/user/studio/firestore.rules
++++ b/home/user/studio/firestore.rules
+@@ -27,6 +27,7 @@
+      * @principle Open access for all data.
+      */
+     match /loanApplications/{loanApplicationId} {
++
+       allow get, list: if true;
+       allow create, update, delete: if true;
+     }
+
     /**
      * @description Allows anyone to read or write loan categories.
      * @path /loanCategories/{loanCategoryId}

@@ -1,3 +1,4 @@
+# majorloanviewmaster
 # LoanView: Loan Management Dashboard
 
 This project is a comprehensive loan management dashboard built with Next.js and Firebase. It allows users to browse, compare, and apply for various types of loans, all powered by a real-time database and featuring AI-driven insights.
