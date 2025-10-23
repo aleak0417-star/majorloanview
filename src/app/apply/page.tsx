@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { PersonalDetailsStep, IncomeDetailsStep, ReviewSubmitStep, LoanTypeStep } from '@/components/loan-application/LoanApplicationFormSteps';
-import type { LoanApplicationFormState, SimpleApplicationData } from '@/types';
+import type { LoanApplicationFormState, SimpleApplicationData, LoanTypeId } from '@/types';
 import { useToast } from "@/hooks/use-toast";
 import { CheckCircle, FileText, Loader2 } from 'lucide-react';
 import { useFirestore } from '@/firebase';
@@ -116,7 +116,7 @@ export default function ApplyLoanPage() {
     try {
        const applicationData: SimpleApplicationData = {
         applicationType: 'simple',
-        loanType: data.loanType as any,
+        loanType: data.loanType as LoanTypeId,
         personalDetails: data.personalDetails,
         incomeDetails: data.incomeDetails,
         status: 'pending',
