@@ -182,7 +182,7 @@ export default function DashboardPage() {
       
       <LoanProductsTable loanProducts={filteredLoanProducts} />
       
-      <div className="space-y-6">
+      <div className="space-y-6 pt-8">
         <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
             <BankRatesComparisonChart filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
             <RecentApplications />
@@ -197,5 +197,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
-    
