@@ -6,9 +6,9 @@ import { useI18n } from '@/hooks/useI18n';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { generateLoanReportPdf, type LoanReportData } from '@/lib/pdfUtils';
-import type { ComprehensiveApplicationData, Bank, LoanType, WithId } from '@/types';
+import type { ComprehensiveApplicationData, SimpleApplicationData, Bank, WithId } from '@/types';
 import { FileDown, DownloadCloud, Loader2, AlertTriangle } from 'lucide-react';
-import { collection, query, orderBy, limit, getDocs, where } from 'firebase/firestore';
+import { collection, query, orderBy, limit, getDocs } from 'firebase/firestore';
 import { LOAN_TYPES } from '@/constants/appConstants';
 import { useFirestore } from '@/firebase';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -36,25 +36,19 @@ export default function ReportPage() {
         const banksSnapshot = await getDocs(collection(db, 'banks'));
         const banksData: WithId<Bank>[] = banksSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as WithId<Bank>));
 
-        const comprehensiveQuery = query(
-          collection(db, 'loanApplications'), 
-          where('applicationType', '==', 'comprehensive'),
-          orderBy('submissionDate', 'desc'), 
-          limit(1)
-        );
-        const comprehensiveSnapshot = await getDocs(comprehensiveQuery);
-        let latestApplication: ComprehensiveApplicationData | null = null;
-        if (!comprehensiveSnapshot.empty) {
-          latestApplication = comprehensiveSnapshot.docs[0].data() as ComprehensiveApplicationData;
-        }
+        const simpleAppsSnapshot = await getDocs(query(collection(db, 'loanApplications'), where('applicationType', '==', 'simple'), orderBy('submissionDate', 'desc')));
+        const simpleApplications: WithId<SimpleApplicationData>[] = simpleAppsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as WithId<SimpleApplicationData>));
+        
+        const comprehensiveAppsSnapshot = await getDocs(query(collection(db, 'loanApplications'), where('applicationType', '==', 'comprehensive'), orderBy('submissionDate', 'desc')));
+        const comprehensiveApplications: WithId<ComprehensiveApplicationData>[] = comprehensiveAppsSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as WithId<ComprehensiveApplicationData>));
 
         const loanComparisonData = JSON.parse(localStorage.getItem('loanReportData') || 'null');
 
         setReportData({
-          comprehensiveApplication: latestApplication,
-          simpleApplication: null, // No longer fetching simple application for the comprehensive report
-          loanComparisonData: loanComparisonData,
-          banksData: banksData,
+          comprehensiveApplications,
+          simpleApplications,
+          loanComparisonData,
+          banksData,
           loanTypes: LOAN_TYPES,
         });
 
