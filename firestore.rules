@@ -1,67 +1,54 @@
 /**
- * @file Firestore Security Rules
- * @description This ruleset enforces open access to all data. All `loanApplications`, `loanCategories`, and `dashboards` can be read and written by anyone.
+ * @description This ruleset provides global read access to the 'loanCategories' and 'dashboards' collections,
+ * as well as global read and write access to 'loanApplications'.
  *
  * Data Structure:
- * - /loanApplications/{loanApplicationId}
- * - /loanCategories/{loanCategoryId}
- * - /dashboards/{dashboardId}
+ * - /loanApplications/{loanApplicationId}: Stores all loan applications.
+ * - /loanCategories/{loanCategoryId}: Stores loan categories (e.g., Home Loan, Personal Loan).
+ * - /dashboards/{dashboardId}: Stores dashboard configurations for different locales.
  *
  * Key Security Decisions:
- * - Unauthenticated access is permitted for all read and write operations.
+ * - All data is globally accessible for reading and writing.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Allows anyone to read or write loan applications.
+     * @description Allows anyone to read and write loan applications.
      * @path /loanApplications/{loanApplicationId}
-     * @allow (get, list) Any unauthenticated user can read any loan application.
-     * @allow (create, update, delete) Any unauthenticated user can create, update, or delete any loan application.
-     * @deny None, all operations are permitted.
-     * @principle Open access for all data.
+     * @allow (get, list) User can read a loan application.
+     * @allow (create, update, delete) User can create, update, or delete a loan application.
+     * @deny None.
+     * @principle Global access.
      */
     match /loanApplications/{loanApplicationId} {
       allow get, list: if true;
       allow create, update, delete: if true;
     }
 
---- a/home/user/studio/firestore.rules
-+++ b/home/user/studio/firestore.rules
-@@ -27,6 +27,7 @@
-      * @principle Open access for all data.
-      */
-     match /loanApplications/{loanApplicationId} {
-+
-       allow get, list: if true;
-       allow create, update, delete: if true;
-     }
-
     /**
-     * @description Allows anyone to read or write loan categories.
+     * @description Allows anyone to read loan categories.
      * @path /loanCategories/{loanCategoryId}
-     * @allow (get, list) Any unauthenticated user can read any loan category.
-     * @allow (create, update, delete) Any unauthenticated user can create, update, or delete any loan category.
-     * @deny None, all operations are permitted.
-     * @principle Open access for all data.
+     * @allow (get, list) User can read a loan category.
+     * @deny (create, update, delete) No one can create, update, or delete a loan category.
+     * @principle Public read access.
      */
     match /loanCategories/{loanCategoryId} {
       allow get, list: if true;
-      allow create, update, delete: if true;
+      allow create, update, delete: if false;
     }
 
     /**
-     * @description Allows anyone to read or write dashboard configurations.
+     * @description Allows anyone to read dashboards.
      * @path /dashboards/{dashboardId}
-     * @allow (get, list) Any unauthenticated user can read any dashboard configuration.
-     * @allow (create, update, delete) Any unauthenticated user can create, update, or delete any dashboard configuration.
-     * @deny None, all operations are permitted.
-     * @principle Open access for all data.
+     * @allow (get, list) User can read a dashboard configuration.
+     * @deny (create, update, delete) No one can create, update, or delete a dashboard configuration.
+     * @principle Public read access.
      */
     match /dashboards/{dashboardId} {
       allow get, list: if true;
-      allow create, update, delete: if true;
+      allow create, update, delete: if false;
     }
   }
 }
