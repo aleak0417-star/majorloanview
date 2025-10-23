@@ -6,15 +6,15 @@ import { useState, useMemo, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
-import type { FilteredBankLoanProduct, Bank, ComprehensiveApplicationData, SimpleApplicationData } from '@/types';
+import type { FilteredBankLoanProduct, Bank } from '@/types';
 import { CollapsibleControls } from '@/components/dashboard/CollapsibleControls';
 import { KeyRateStats } from '@/components/dashboard/KeyRateStats';
-import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
-import { Building, Loader2, Download, Sparkles, Banknote } from 'lucide-react';
+import { BankShowcase } from '@/components/dashboard/BankShowcase';
+import { Building, Loader2, Download } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { LoanProductsTable } from '@/components/dashboard/LoanProductsTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
-import { collection, query, orderBy } from 'firebase/firestore';
+import { collection } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { useAuthState } from 'react-firebase-hooks/auth';
@@ -23,7 +23,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AiLoanAdvisor } from '@/components/dashboard/AiLoanAdvisor';
 import { RecentApplications } from '@/components/dashboard/RecentApplications';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
 
 
 export default function DashboardPage() {
@@ -114,14 +114,12 @@ export default function DashboardPage() {
         <Card className="w-full max-w-lg shadow-xl border-destructive">
             <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                    {/* <AlertTriangle className="h-6 w-6 text-destructive" /> */}
                     Firebase Connection Error
                 </CardTitle>
                 <CardDescription>Live data feed is unavailable.</CardDescription>
             </CardHeader>
             <CardContent>
                 <Alert variant="destructive">
-                    {/* <AlertTriangle className="h-4 w-4" /> */}
                     <AlertTitle>Action Required: Permissions Error</AlertTitle>
                     <AlertDescription>
                         <p>There was an issue connecting to the database. This is likely due to Firestore Security Rules denying access.</p>
@@ -178,8 +176,10 @@ export default function DashboardPage() {
           onMaxRateChange={setMaxRate}
       />
       
-      <KeyRateStats allLoanTypes={LOAN_TYPES} />
+      <BankShowcase banks={banksData} />
 
+      <KeyRateStats allLoanTypes={LOAN_TYPES} />
+      
       <LoanProductsTable loanProducts={filteredLoanProducts} />
       
       <div className="space-y-6">
