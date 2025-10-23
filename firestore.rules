@@ -1,54 +1,68 @@
 /**
- * @description This ruleset provides global read access to the 'loanCategories' and 'dashboards' collections,
- * as well as global read and write access to 'loanApplications'.
+ * @fileoverview Firestore Security Rules for Prototyping.
+ *
+ * Core Philosophy:
+ * This ruleset prioritizes rapid prototyping by granting public read access to all data.
+ * Write access is completely disabled, reflecting the documented intent to restrict all writes.
  *
  * Data Structure:
- * - /loanApplications/{loanApplicationId}: Stores all loan applications.
- * - /loanCategories/{loanCategoryId}: Stores loan categories (e.g., Home Loan, Personal Loan).
- * - /dashboards/{dashboardId}: Stores dashboard configurations for different locales.
+ * The Firestore database consists of three top-level collections: `loanApplications`, `loanCategories`, and `dashboards`.
+ * There are no user-specific subcollections or hierarchical data structures.
  *
  * Key Security Decisions:
- * - All data is globally accessible for reading and writing.
+ * - Public Read Access: All `get` and `list` operations are allowed for all users.
+ * - No Write Access: All `create`, `update`, and `delete` operations are explicitly denied to prevent accidental data modification.
+ *
+ * Access Control Pattern: Public Read with No Writes
+ * This ruleset uses a simplified access control pattern where all data is publicly readable, but all writes are forbidden. This is implemented by allowing all read operations (`get` and `list`) while denying all write operations (`create`, `update`, and `delete`).
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Allows anyone to read and write loan applications.
+     * @description Allows public read access to loan applications, but denies all writes.
      * @path /loanApplications/{loanApplicationId}
-     * @allow (get, list) User can read a loan application.
-     * @allow (create, update, delete) User can create, update, or delete a loan application.
-     * @deny None.
-     * @principle Global access.
+     * @allow (get, list) Any user can read loan applications.
+     * @deny (create, update, delete) No user can create, update, or delete loan applications.
+     * @principle Grants public read access and denies all writes for rapid prototyping.
      */
     match /loanApplications/{loanApplicationId} {
-      allow get, list: if true;
-      allow create, update, delete: if true;
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows anyone to read loan categories.
+     * @description Allows public read access to loan categories, but denies all writes.
      * @path /loanCategories/{loanCategoryId}
-     * @allow (get, list) User can read a loan category.
-     * @deny (create, update, delete) No one can create, update, or delete a loan category.
-     * @principle Public read access.
+     * @allow (get, list) Any user can read loan categories.
+     * @deny (create, update, delete) No user can create, update, or delete loan categories.
+     * @principle Grants public read access and denies all writes for rapid prototyping.
      */
     match /loanCategories/{loanCategoryId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows anyone to read dashboards.
+     * @description Allows public read access to dashboards, but denies all writes.
      * @path /dashboards/{dashboardId}
-     * @allow (get, list) User can read a dashboard configuration.
-     * @deny (create, update, delete) No one can create, update, or delete a dashboard configuration.
-     * @principle Public read access.
+     * @allow (get, list) Any user can read dashboards.
+     * @deny (create, update, delete) No user can create, update, or delete dashboards.
+     * @principle Grants public read access and denies all writes for rapid prototyping.
      */
     match /dashboards/{dashboardId} {
-      allow get, list: if true;
-      allow create, update, delete: if false;
+      allow get: if true;
+      allow list: if true;
+      allow create: if false;
+      allow update: if false;
+      allow delete: if false;
     }
   }
 }
