@@ -156,72 +156,21 @@
     "providers": []
   },
   "firestore": {
-    "structure": [
-      {
-        "path": "/loanApplications/{loanApplicationId}",
-        "definition": {
-          "entityName": "LoanApplication",
-          "schema": {
-            "$ref": "#/backend/entities/LoanApplication"
-          },
-          "description": "Stores all loan applications.",
-          "params": [
-            {
-              "name": "loanApplicationId",
-              "description": "The unique identifier of the loan application."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/loanCategories/{loanCategoryId}",
-        "definition": {
-          "entityName": "LoanCategory",
-          "schema": {
-            "$ref": "#/backend/entities/LoanCategory"
-          },
-          "description": "Stores loan categories, such as 'Home Loan' or 'Personal Loan'. This collection is globally accessible for reading.",
-          "params": [
-            {
-              "name": "loanCategoryId",
-              "description": "The unique identifier of the loan category."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/dashboards/{dashboardId}",
-        "definition": {
-          "entityName": "Dashboard",
-          "schema": {
-            "$ref": "#/backend/entities/Dashboard"
-          },
-          "description": "Stores dashboard configurations for different locales. This collection is globally accessible for reading.",
-          "params": [
-            {
-              "name": "dashboardId",
-              "description": "The unique identifier of the dashboard configuration."
-            }
-          ]
-        }
-      },
-      {
-        "path": "/banks/{bankId}",
-        "definition": {
-          "entityName": "Bank",
-          "schema": {
-            "$ref": "#/entities/Bank"
-          },
-          "description": "Stores all bank data, including their loan products. This collection is globally readable by authenticated users.",
-          "params": [
-            {
-              "name": "bankId",
-              "description": "The unique identifier for the bank (e.g., 'sbi')."
-            }
-          ]
-        }
-      }
-    ],
-    "reasoning": "The Firestore structure is designed for public access to all data, removing user-specific collections and path-based ownership. All data is globally accessible for reading and writing."
+    "/loanApplications/{loanApplicationId}": {
+      "schema": { "$ref": "#/entities/LoanApplication" },
+      "description": "Stores all loan applications."
+    },
+    "/loanCategories/{loanCategoryId}": {
+      "schema": { "$ref": "#/entities/LoanCategory" },
+      "description": "Stores loan categories, such as 'Home Loan' or 'Personal Loan'."
+    },
+    "/dashboards/{dashboardId}": {
+      "schema": { "$ref": "#/entities/Dashboard" },
+      "description": "Stores dashboard configurations for different locales."
+    },
+    "/banks/{bankId}": {
+      "schema": { "$ref": "#/entities/Bank" },
+      "description": "Stores all bank data, including their loan products."
+    }
   }
 }
