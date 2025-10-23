@@ -8,12 +8,12 @@ import { Banknote } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 const loanData = [
-  { type: "Personal Loan", interest: "10.5% – 16%", tenure: 5, amount: "₹10L", avgRate: 13.25 },
-  { type: "Home Loan", interest: "8.3% – 9.8%", tenure: 30, amount: "₹1 Cr", avgRate: 9.05 },
-  { type: "Education Loan", interest: "8% – 13%", tenure: 15, amount: "₹25L", avgRate: 10.5 },
-  { type: "Vehicle Loan", interest: "9% – 12%", tenure: 7, amount: "₹20L", avgRate: 10.5 },
-  { type: "Gold Loan", interest: "7% – 10%", tenure: 3, amount: "₹5L", avgRate: 8.5 },
-  { type: "Business Loan", interest: "11% – 18%", tenure: 10, amount: "₹50L", avgRate: 14.5 }
+  { type: "Personal Loan", interest: "10.5% – 16%", tenure: 5, avgRate: 13.25 },
+  { type: "Home Loan", interest: "8.3% – 9.8%", tenure: 30, avgRate: 9.05 },
+  { type: "Education Loan", interest: "8% – 13%", tenure: 15, avgRate: 10.5 },
+  { type: "Vehicle Loan", interest: "9% – 12%", tenure: 7, avgRate: 10.5 },
+  { type: "Gold Loan", interest: "7% – 10%", tenure: 3, avgRate: 8.5 },
+  { type: "Business Loan", interest: "11% – 18%", tenure: 10, avgRate: 14.5 }
 ];
 
 const getRateColorClass = (rate: number): string => {
@@ -44,7 +44,6 @@ export const LoanTypesSummary = () => {
                             <TableHead>Loan Type</TableHead>
                             <TableHead>Interest Rate (p.a.)</TableHead>
                             <TableHead>Max Tenure</TableHead>
-                            <TableHead>Max Amount</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -53,7 +52,6 @@ export const LoanTypesSummary = () => {
                                 <TableCell className="font-medium">{loan.type}</TableCell>
                                 <TableCell className={cn("font-semibold", getRateColorClass(loan.avgRate))}>{loan.interest}</TableCell>
                                 <TableCell>{loan.tenure} years</TableCell>
-                                <TableCell>{loan.amount}</TableCell>
                             </TableRow>
                         ))}
                     </TableBody>
