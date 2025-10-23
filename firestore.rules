@@ -2,87 +2,66 @@
  * @fileoverview Firestore Security Rules for Prototyping.
  *
  * Core Philosophy:
- * This ruleset is in prototyping mode. To facilitate rapid development,
- * data validation is relaxed, but authorization is strictly enforced.
- * All authenticated users can read public collections and any field.
- * Writes, creates, updates, and deletes are disallowed completely in the absence of a proper ownership/role field within the documents.
+ * This ruleset is in prototyping mode, so data shape validation is relaxed.
+ * However, authentication checks are still enforced to ensure only signed-in users can interact with the database.
+ * All data can be accessed by any signed-in user.
  *
  * Data Structure:
- * The Firestore database contains the following top-level collections:
- * - /loanApplications/{loanApplicationId}: Stores loan applications.
+ * The database contains three top-level collections:
+ * - /loanApplications/{loanApplicationId}: Stores loan application data.
  * - /loanCategories/{loanCategoryId}: Stores loan categories.
  * - /dashboards/{dashboardId}: Stores dashboard configurations.
  *
  * Key Security Decisions:
- * - Public Read Access: All collections are publicly readable to facilitate prototyping.
- * - Deny All Writes: All write operations (create, update, delete) are denied unless a clear ownerhip structure is defined on the document.
- * - No User Listing: Listing users is not permitted.
+ * - Read access is public for all collections.
+ * - Write access is allowed for any authenticated user for all collections.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Checks if the user is signed in.
-     */
-    function isSignedIn() {
-      return request.auth != null;
-    }
-
-    /**
-     * @description Enforces document ownership.
-     */
-    function isOwner(resourceOwnerId) {
-      return isSignedIn() && request.auth.uid == resourceOwnerId;
-    }
-
-    /**
-     * @description Enforces document ownership and existence for update/delete operations.
-     */
-    function isExistingOwner(resourceOwnerId) {
-        return isOwner(resourceOwnerId) && existsAfter( /databases/$(database)/documents/$(resource.path));
-    }
-
-    /**
-     * @description Rules for the /loanApplications collection.
+     * @description Allows any authenticated user to read and write loan applications.
      * @path /loanApplications/{loanApplicationId}
-     * @allow (get, list) All authenticated users can read loan applications.
-     * @deny (create, update, delete) No unauthenticated users can write loan applications.
-     * @principle Public read, restricted writes.
+     * @allow (read) Any authenticated user can read any loan application.
+     * @allow (create) Any authenticated user can create a new loan application.
+     * @deny (create) Request without authentication.
+     * @principle Allows public read access and authenticated write access for loan applications.
      */
     match /loanApplications/{loanApplicationId} {
       allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
-      allow update: if false;
-      allow delete: if false;
+      allow create, update, delete: if isSignedIn();
     }
 
     /**
-     * @description Rules for the /loanCategories collection.
+     * @description Allows any authenticated user to read and write loan categories.
      * @path /loanCategories/{loanCategoryId}
-     * @allow (get, list) All authenticated users can read loan categories.
-     * @deny (create, update, delete) No unauthenticated users can write loan categories.
-     * @principle Public read, restricted writes.
+     * @allow (read) Any authenticated user can read any loan category.
+     * @allow (create) Any authenticated user can create a new loan category.
+     * @deny (create) Request without authentication.
+     * @principle Allows public read access and authenticated write access for loan categories.
      */
     match /loanCategories/{loanCategoryId} {
       allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
-      allow update: if false;
-      allow delete: if false;
+      allow create, update, delete: if isSignedIn();
     }
 
     /**
-     * @description Rules for the /dashboards collection.
+     * @description Allows any authenticated user to read and write dashboards.
      * @path /dashboards/{dashboardId}
-     * @allow (get, list) All authenticated users can read dashboards.
-     * @deny (create, update, delete) No unauthenticated users can write dashboards.
-     * @principle Public read, restricted writes.
+     * @allow (read) Any authenticated user can read any dashboard.
+     * @allow (create) Any authenticated user can create a new dashboard.
+     * @deny (create) Request without authentication.
+     * @principle Allows public read access and authenticated write access for dashboards.
      */
     match /dashboards/{dashboardId} {
       allow get, list: if isSignedIn();
-      allow create: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
-      allow update: if false;
-      allow delete: if false;
+      allow create, update, delete: if isSignedIn();
+    }
+
+    // Helper function to check if a user is signed in
+    function isSignedIn() {
+      return request.auth != null;
     }
   }
 }

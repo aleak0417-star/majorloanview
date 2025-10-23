@@ -47,41 +47,55 @@ export default function DashboardPage() {
 
   const productsQuery = useMemoFirebase(() => {
     if (!db) return null;
-    const constraints: QueryConstraint[] = [];
-    if (selectedBank !== 'all') {
-      constraints.push(where('bankId', '==', selectedBank));
-    }
-    if (selectedLoanType !== 'all') {
-      constraints.push(where('loanTypeId', '==', selectedLoanType));
-    }
-    if (selectedBankCategory !== 'all') {
-        constraints.push(where('bankCategory', '==', selectedBankCategory));
-    }
-    if (minRate) {
-        constraints.push(where('interestRate', '>=', parseFloat(minRate)));
-    }
-    if (maxRate) {
-        constraints.push(where('interestRate', '<=', parseFloat(maxRate)));
-    }
     
-    return query(collection(db, 'loanProducts'), ...constraints);
-  }, [db, selectedBank, selectedLoanType, selectedBankCategory, minRate, maxRate]);
+    // We will query the 'banks' collection and extract products client-side for simplicity with the current data structure.
+    // A more scalable approach would be a separate top-level 'loanProducts' collection.
+    return collection(db, 'banks');
 
-  const { data: rawProductsData, isLoading: productsLoading } = useCollection<BankLoanProduct & { bankId: string, bankName: string, bankCategory: string }>(productsQuery);
+  }, [db]);
+
+  const { data: rawBanksDataForProducts, isLoading: productsLoading } = useCollection<Bank>(productsQuery);
+
+  const allLoanProducts = useMemo((): (BankLoanProduct & { bankId: string, bankName: string, bankCategory: string, bankLogoUrl?: string })[] => {
+    if (!rawBanksDataForProducts) return [];
+    return rawBanksDataForProducts.flatMap(bank =>
+      bank.loanProducts.map(product => ({
+        ...product,
+        bankId: bank.id,
+        bankName: bank.name,
+        bankCategory: bank.bankCategory,
+        bankLogoUrl: bank.logoUrl
+      }))
+    );
+  }, [rawBanksDataForProducts]);
+
 
   const filteredLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
-    if (!rawProductsData || !banksData) return [];
-    
-    const bankMap = new Map(banksData.map(b => [b.id, b]));
+    if (!allLoanProducts) return [];
 
-    const mappedProducts = rawProductsData.map(product => {
-      const bank = bankMap.get(product.bankId);
+    let products = allLoanProducts;
+
+    // Apply server-side style filters
+    if (selectedBank !== 'all') {
+      products = products.filter(p => p.bankId === selectedBank);
+    }
+    if (selectedLoanType !== 'all') {
+      products = products.filter(p => p.loanTypeId === selectedLoanType);
+    }
+    if (selectedBankCategory !== 'all') {
+        products = products.filter(p => p.bankCategory === selectedBankCategory);
+    }
+    if (minRate) {
+        products = products.filter(p => p.interestRate >= parseFloat(minRate));
+    }
+    if (maxRate) {
+        products = products.filter(p => p.interestRate <= parseFloat(maxRate));
+    }
+
+    const mappedProducts = products.map(product => {
       const loanTypeDetails = LOAN_TYPES.find(lt => lt.id === product.loanTypeId);
       return {
         ...product,
-        bankName: bank?.name || product.bankName,
-        bankLogoUrl: bank?.logoUrl,
-        bankCategory: bank?.bankCategory || product.bankCategory,
         loanTypeNameKey: loanTypeDetails?.nameKey || product.loanTypeId,
         loanTypeDescriptionKey: loanTypeDetails?.descriptionKey || '',
         loanTypeIcon: loanTypeDetails?.icon,
@@ -100,7 +114,7 @@ export default function DashboardPage() {
       return bankNameMatch || loanTypeNameMatch;
     });
 
-  }, [rawProductsData, banksData, searchTerm, t]);
+  }, [allLoanProducts, selectedBank, selectedLoanType, selectedBankCategory, minRate, maxRate, searchTerm, t]);
 
   const handleDownloadCsv = useCallback(() => {
     const filename = t('appName') + '_' + t('dashboard.bankLoanRates.title');

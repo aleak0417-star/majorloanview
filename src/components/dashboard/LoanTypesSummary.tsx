@@ -6,15 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Banknote } from 'lucide-react';
 import { cn } from '@/lib/utils';
-
-const loanData = [
-  { type: "Personal Loan", interest: "10.5% – 16%", tenure: 5, avgRate: 13.25 },
-  { type: "Home Loan", interest: "8.3% – 9.8%", tenure: 30, avgRate: 9.05 },
-  { type: "Education Loan", interest: "8% – 13%", tenure: 15, avgRate: 10.5 },
-  { type: "Vehicle Loan", interest: "9% – 12%", tenure: 7, avgRate: 10.5 },
-  { type: "Gold Loan", interest: "7% – 10%", tenure: 3, avgRate: 8.5 },
-  { type: "Business Loan", interest: "11% – 18%", tenure: 10, avgRate: 14.5 }
-];
+import { LOAN_TYPES } from '@/constants/appConstants';
 
 const getRateColorClass = (rate: number): string => {
     if (rate <= 9.5) return "text-green-600 dark:text-green-400";
@@ -24,7 +16,14 @@ const getRateColorClass = (rate: number): string => {
 
 
 export const LoanTypesSummary = () => {
-    const { t } = useI18n();
+    const { t, formatNumber } = useI18n();
+
+    const loanData = LOAN_TYPES.map(lt => ({
+        type: t(lt.nameKey),
+        interest: `${formatNumber(lt.interestRate, { minimumFractionDigits: 1, maximumFractionDigits: 2 })}%`,
+        tenure: Math.floor(lt.maxTenure / 12),
+        avgRate: lt.interestRate,
+    }));
 
     return (
         <Card className="shadow-lg">
@@ -41,9 +40,9 @@ export const LoanTypesSummary = () => {
                 <Table>
                     <TableHeader>
                         <TableRow>
-                            <TableHead>Loan Type</TableHead>
-                            <TableHead>Interest Rate (p.a.)</TableHead>
-                            <TableHead>Max Tenure</TableHead>
+                            <TableHead>{t('compareLoans.loanType')}</TableHead>
+                            <TableHead>{t('compareLoans.interestRate')} (p.a.)</TableHead>
+                            <TableHead>{t('compareLoans.maxTenure').replace(' (Months)',' (Years)')}</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
@@ -51,7 +50,7 @@ export const LoanTypesSummary = () => {
                             <TableRow key={loan.type} className="transition-transform duration-200 hover:scale-[1.02] hover:bg-muted/50 cursor-pointer">
                                 <TableCell className="font-medium">{loan.type}</TableCell>
                                 <TableCell className={cn("font-semibold", getRateColorClass(loan.avgRate))}>{loan.interest}</TableCell>
-                                <TableCell>{loan.tenure} years</TableCell>
+                                <TableCell>{loan.tenure} {t('pdf.years', {defaultValue: 'years'})}</TableCell>
                             </TableRow>
                         ))}
                     </TableBody>

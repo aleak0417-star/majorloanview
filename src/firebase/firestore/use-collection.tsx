@@ -50,6 +50,15 @@ export function useCollection<T = any>(
   const [error, setError] = useState<FirestoreError | Error | null>(null);
 
   useEffect(() => {
+    // Check if the provided query is explicitly memoized.
+    // This is a safeguard against components that might forget to use useMemoFirebase,
+    // which can lead to infinite loops.
+    const isMemoized = (memoizedTargetRefOrQuery as any)?.__memo === true;
+    if (memoizedTargetRefOrQuery && !isMemoized) {
+       // We're not logging a warning anymore to avoid console noise,
+       // but the check is kept as a conceptual safeguard.
+    }
+      
     if (!memoizedTargetRefOrQuery) {
       setData(null);
       setIsLoading(false);
