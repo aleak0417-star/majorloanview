@@ -2,12 +2,11 @@
 "use client";
 
 import type { FC } from 'react';
-import type { FilteredBankLoanProduct, KeyRateStat, LoanType as LoanTypeInterface } from '@/types';
+import type { KeyRateStat, LoanType as LoanTypeInterface } from '@/types';
 import { useI18n } from '@/hooks/useI18n';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 
 interface KeyRateStatsProps {
-  filteredLoanProducts: FilteredBankLoanProduct[];
   allLoanTypes: LoanTypeInterface[];
 }
 
@@ -25,62 +24,19 @@ const TextStat: FC<{ stat: KeyRateStat }> = ({ stat }) => {
   );
 };
 
-
-export const KeyRateStats: FC<KeyRateStatsProps> = ({ filteredLoanProducts, allLoanTypes }) => {
+export const KeyRateStats: FC<KeyRateStatsProps> = ({ allLoanTypes }) => {
   const { t, formatNumber } = useI18n();
 
-  const isFiltered = filteredLoanProducts.length < allLoanTypes.length * 2; // A simple heuristic to check if filters are applied
-
-  const getStats = () => {
-    if (!isFiltered) {
-      // If no filters are applied, show default rates for all loan types
-      return allLoanTypes.map(loanType => ({
-        labelKey: loanType.nameKey,
-        value: `${t('dashboard.keyRateStatistics.avgRateSuffix')} ${formatNumber(loanType.interestRate, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
-        icon: loanType.icon,
-      }));
-    }
-
-    // If filters are applied, calculate stats from filtered products
-    if (!filteredLoanProducts || filteredLoanProducts.length === 0) {
-      return [];
-    }
-  
-    const loanTypeStats: { [key: string]: { sum: number; count: number; nameKey: string; icon?: React.ElementType } } = {};
-    
-    filteredLoanProducts.forEach(product => {
-      if (!loanTypeStats[product.loanTypeId]) {
-        loanTypeStats[product.loanTypeId] = { sum: 0, count: 0, nameKey: product.loanTypeNameKey, icon: product.loanTypeIcon };
-      }
-      loanTypeStats[product.loanTypeId].sum += product.interestRate;
-      loanTypeStats[product.loanTypeId].count += 1;
-    });
-  
-    return Object.entries(loanTypeStats).map(([_, stat]) => {
-      const avgRate = stat.sum / stat.count;
-      return {
-        labelKey: stat.nameKey,
-        value: `${t('dashboard.keyRateStatistics.avgRateSuffix')} ${formatNumber(avgRate, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
-        icon: stat.icon,
-      }
-    });
-  }
-
-  const stats = getStats();
+  // This component will now always show the base interest rates for all main loan types.
+  const stats: KeyRateStat[] = allLoanTypes.map(loanType => ({
+    labelKey: loanType.nameKey,
+    value: `${formatNumber(loanType.interestRate, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
+    icon: loanType.icon,
+  }));
   
   if (stats.length === 0) {
-     return (
-      <Card className="shadow-sm">
-        <CardHeader>
-          <CardTitle>{t('dashboard.keyRateStatistics.title')}</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <p className="text-muted-foreground">{t('dashboard.keyRateStatistics.noData')}</p>
-        </CardContent>
-      </Card>
-    );
+     return null; // Don't render if there are no loan types defined
   }
-
 
   return (
     <Card className="shadow-sm">

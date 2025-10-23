@@ -178,34 +178,22 @@ export default function DashboardPage() {
           onMaxRateChange={setMaxRate}
       />
       
-      <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
-      
+      <KeyRateStats allLoanTypes={LOAN_TYPES} />
+
       <LoanProductsTable loanProducts={filteredLoanProducts} />
       
-      <Tabs defaultValue="charts" className="w-full">
-        <TabsList className="grid w-full grid-cols-2">
-          <TabsTrigger value="charts">
-            <Banknote className="mr-2 h-4 w-4" />
-            {t('dashboard.tabs.loanOfferings')}
-          </TabsTrigger>
-          <TabsTrigger value="ai-advisor">
-            <Sparkles className="mr-2 h-4 w-4" />
-            {t('dashboard.tabs.aiLoanAdvisor')}
-          </TabsTrigger>
-        </TabsList>
-        <TabsContent value="charts" className="mt-6 space-y-6">
-            <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
-                <BankRatesComparisonChart filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
-                <RecentApplications />
-            </section>
-            <section>
-                <LoanInterestRatesChart />
-            </section>
-        </TabsContent>
-        <TabsContent value="ai-advisor" className="mt-6">
+      <div className="space-y-6">
+        <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
+            <BankRatesComparisonChart filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
+            <RecentApplications />
+        </section>
+        <section>
+            <LoanInterestRatesChart />
+        </section>
+        <section>
             <AiLoanAdvisor />
-        </TabsContent>
-      </Tabs>
+        </section>
+      </div>
     </div>
   );
 }

@@ -85,8 +85,8 @@
       "toggle": "Toggle theme"
     },
     "keyRateStatistics": {
-      "title": "Key Rate Statistics",
-      "description": "Summary of interest rates based on current filters.",
+      "title": "Standard Loan Interest Rates",
+      "description": "Representative interest rates for major loan categories.",
       "overallAvgRate": "Overall Avg. Rate",
       "overallMinRate": "Overall Min. Rate",
       "overallMaxRate": "Overall Max. Rate",
