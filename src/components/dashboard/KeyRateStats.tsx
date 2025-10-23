@@ -5,41 +5,35 @@ import type { FC } from 'react';
 import type { FilteredBankLoanProduct, KeyRateStat, LoanType as LoanTypeInterface } from '@/types';
 import { useI18n } from '@/hooks/useI18n';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { TrendingUp, TrendingDown, Percent, BarChartHorizontalBig, Banknote } from 'lucide-react'; // Added BarChartHorizontalBig, Banknote
 
 interface KeyRateStatsProps {
   filteredLoanProducts: FilteredBankLoanProduct[];
   allLoanTypes: LoanTypeInterface[];
 }
 
-const StatCard: FC<{ stat: KeyRateStat }> = ({ stat }) => {
+const TextStat: FC<{ stat: KeyRateStat }> = ({ stat }) => {
   const { t } = useI18n();
   const Icon = stat.icon;
   return (
-    <Card className="shadow-md hover:shadow-lg transition-shadow duration-200 bg-card/50 dark:bg-card/70">
-      <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground">
-          {t(stat.labelKey)}
-        </CardTitle>
-        {Icon && <Icon className="h-4 w-4 text-primary" />}
-      </CardHeader>
-      <CardContent>
-        <div className="text-xl font-bold text-foreground">{stat.value}</div>
-        {stat.descriptionKey && <p className="text-xs text-muted-foreground">{t(stat.descriptionKey)}</p>}
-      </CardContent>
-    </Card>
+    <div className="flex items-center gap-2 p-2 rounded-md hover:bg-muted/50 transition-colors">
+      {Icon && <Icon className="h-5 w-5 text-primary shrink-0" />}
+      <div className="flex flex-wrap items-baseline gap-x-2">
+        <p className="text-sm font-semibold text-foreground whitespace-nowrap">{t(stat.labelKey)}:</p>
+        <p className="text-sm text-muted-foreground">{stat.value}</p>
+      </div>
+    </div>
   );
 };
+
 
 export const KeyRateStats: FC<KeyRateStatsProps> = ({ filteredLoanProducts, allLoanTypes }) => {
   const { t, formatNumber } = useI18n();
 
   if (!filteredLoanProducts || filteredLoanProducts.length === 0) {
     return (
-      <Card className="shadow-xl">
+      <Card className="shadow-sm">
         <CardHeader>
           <CardTitle>{t('dashboard.keyRateStatistics.title')}</CardTitle>
-          <CardDescription>{t('dashboard.keyRateStatistics.description')}</CardDescription>
         </CardHeader>
         <CardContent>
           <p className="text-muted-foreground">{t('dashboard.keyRateStatistics.noData')}</p>
@@ -62,22 +56,21 @@ export const KeyRateStats: FC<KeyRateStatsProps> = ({ filteredLoanProducts, allL
     const avgRate = stat.sum / stat.count;
     return {
       labelKey: stat.nameKey,
-      value: `${formatNumber(avgRate, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
+      value: `${t('dashboard.keyRateStatistics.avgRateSuffix')} ${formatNumber(avgRate, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
       icon: stat.icon,
-      descriptionKey: 'dashboard.keyRateStatistics.avgRateSuffix'
     }
   });
 
 
   return (
-    <Card className="shadow-xl">
-      <CardHeader>
-        <CardTitle>{t('dashboard.keyRateStatistics.title')}</CardTitle>
-        <CardDescription>{t('dashboard.keyRateStatistics.description')}</CardDescription>
+    <Card className="shadow-sm">
+      <CardHeader className="pb-2">
+        <CardTitle className="text-base">{t('dashboard.keyRateStatistics.title')}</CardTitle>
+        <CardDescription className="text-xs">{t('dashboard.keyRateStatistics.description')}</CardDescription>
       </CardHeader>
-      <CardContent className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+      <CardContent className="flex flex-wrap items-center gap-x-4 gap-y-1">
         {stats.map(stat => (
-          <StatCard key={stat.labelKey} stat={stat} />
+          <TextStat key={stat.labelKey} stat={stat} />
         ))}
       </CardContent>
     </Card>
