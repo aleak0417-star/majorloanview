@@ -153,6 +153,12 @@ export default function DashboardPage() {
             {t('dashboard.title')}
           </h1>
         </div>
+         <div className="flex justify-end">
+          <Button onClick={handleDownloadCsv} variant="outline" disabled={filteredLoanProducts.length === 0}>
+              <Download className="mr-2 h-4 w-4" />
+              {t('dashboard.bankLoanRates.downloadCsv')}
+          </Button>
+        </div>
       </div>
       
       <Tabs defaultValue="offerings" className="w-full">
@@ -167,12 +173,6 @@ export default function DashboardPage() {
           </TabsTrigger>
         </TabsList>
         <TabsContent value="offerings" className="mt-6 space-y-6">
-            <div className="flex justify-end">
-              <Button onClick={handleDownloadCsv} variant="outline" disabled={filteredLoanProducts.length === 0}>
-                  <Download className="mr-2 h-4 w-4" />
-                  {t('dashboard.bankLoanRates.downloadCsv')}
-              </Button>
-            </div>
             <CollapsibleControls
                 banks={banksData || []}
                 loanTypes={LOAN_TYPES}
@@ -206,4 +206,3 @@ export default function DashboardPage() {
     </div>
   );
 }
-
