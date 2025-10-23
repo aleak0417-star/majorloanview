@@ -1,3 +1,4 @@
+
 // src/app/page.tsx
 "use client";
 
@@ -97,7 +98,7 @@ export default function DashboardPage() {
     }
   }, [user, userLoading, router]);
 
-  if (userLoading || banksLoading || !user) {
+  if (userLoading || banksLoading) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -205,3 +206,4 @@ export default function DashboardPage() {
     </div>
   );
 }
+
