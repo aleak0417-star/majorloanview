@@ -34,42 +34,48 @@ export const LoanProductsTable: FC<LoanProductsTableProps> = ({ loanProducts }) 
       </CardHeader>
       <CardContent>
         {loanProducts.length > 0 ? (
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>{t('dashboard.bankLoanRates.loanType')}</TableHead>
-                  <TableHead className="text-right">{t('dashboard.bankLoanRates.interestRate')}</TableHead>
-                  <TableHead className="text-right">{t('pdf.loanSummary.tenure')} (Yrs)</TableHead>
-                  <TableHead className="text-right">{t('dashboard.bankLoanRates.tooltip.processingFee').split(':')[0].trim()}</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {loanProducts.map((product, index) => {
-                  const LoanIcon = product.loanTypeIcon;
-                  const rateColor = getRateColorClass(product.interestRate);
-
-                  return (
-                    <TableRow key={`${product.bankId}-${product.loanTypeId}-${index}`}>
-                       <TableCell>
-                        <div className="flex items-center font-medium">
-                          {LoanIcon && <LoanIcon className="mr-2 h-5 w-5 text-primary" />}
-                          {t(product.loanTypeNameKey)}
-                        </div>
-                      </TableCell>
-                      <TableCell className={cn("text-right font-semibold", rateColor)}>
-                        {formatNumber(product.interestRate, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
-                      </TableCell>
-                      <TableCell className="text-right">
-                        {(product.maxTenure / 12).toFixed(0)}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        {formatNumber(product.processingFee, { style: 'currency', currency: 'INR', minimumFractionDigits: 0 })}
-                      </TableCell>
+            <div className="max-h-[500px] overflow-y-auto">
+                <Table>
+                <TableHeader className="sticky top-0 bg-card">
+                    <TableRow>
+                    <TableHead>{t('dashboard.bankLoanRates.bankName')}</TableHead>
+                    <TableHead>{t('dashboard.bankLoanRates.loanType')}</TableHead>
+                    <TableHead className="text-right">{t('dashboard.bankLoanRates.interestRate')}</TableHead>
+                    <TableHead className="text-right">{t('pdf.loanSummary.tenure')} (Yrs)</TableHead>
+                    <TableHead className="text-right">{t('dashboard.bankLoanRates.tooltip.processingFee').split(':')[0].trim()}</TableHead>
                     </TableRow>
-                  );
-                })}
-              </TableBody>
-            </Table>
+                </TableHeader>
+                <TableBody>
+                    {loanProducts.map((product, index) => {
+                    const LoanIcon = product.loanTypeIcon;
+                    const rateColor = getRateColorClass(product.interestRate);
+
+                    return (
+                        <TableRow key={`${product.bankId}-${product.loanTypeId}-${index}`}>
+                        <TableCell>
+                            <div className="font-medium">{product.bankName}</div>
+                        </TableCell>
+                        <TableCell>
+                            <div className="flex items-center font-medium">
+                            {LoanIcon && <LoanIcon className="mr-2 h-5 w-5 text-primary" />}
+                            {t(product.loanTypeNameKey)}
+                            </div>
+                        </TableCell>
+                        <TableCell className={cn("text-right font-semibold", rateColor)}>
+                            {formatNumber(product.interestRate, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%
+                        </TableCell>
+                        <TableCell className="text-right">
+                            {(product.maxTenure / 12).toFixed(0)}
+                        </TableCell>
+                        <TableCell className="text-right">
+                            {formatNumber(product.processingFee, { style: 'currency', currency: 'INR', minimumFractionDigits: 0 })}
+                        </TableCell>
+                        </TableRow>
+                    );
+                    })}
+                </TableBody>
+                </Table>
+            </div>
         ) : (
           <p className="text-sm text-muted-foreground text-center py-4">
             {t('dashboard.bankLoanRates.noResults')}
