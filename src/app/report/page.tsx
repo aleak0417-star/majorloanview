@@ -6,9 +6,9 @@ import { useI18n } from '@/hooks/useI18n';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { generateLoanReportPdf, type LoanReportData } from '@/lib/pdfUtils';
-import type { DetailedApplicationData, SimpleApplicationData, Bank } from '@/types';
+import type { DetailedApplicationData, SimpleApplicationData, Bank, WithId } from '@/types';
 import { FileDown, DownloadCloud, Loader2, AlertTriangle } from 'lucide-react';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, query, orderBy, limit, getDocs } from 'firebase/firestore';
 import { LOAN_TYPES } from '@/constants/appConstants';
 import { useFirestore, useCollection } from '@/firebase';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
@@ -19,39 +19,56 @@ export default function ReportPage() {
   const db = useFirestore();
   const [reportData, setReportData] = useState<LoanReportData | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
-
-  const banksCollectionRef = useMemo(() => {
-    if (!db) return null;
-    return collection(db, 'banks');
-  }, [db]);
-
-  const { data: banksData, isLoading: banksLoading, error: banksError } = useCollection<Bank>(banksCollectionRef as any);
+  const [isLoading, setIsLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    const loadLocalData = () => {
+    const fetchAllData = async () => {
+      if (!db) {
+        setIsLoading(false);
+        setError("Firebase is not initialized.");
+        return;
+      }
+      
       try {
-        const detailedApps: DetailedApplicationData[] = JSON.parse(localStorage.getItem('detailedApplications') || '[]');
-        const simpleApps: SimpleApplicationData[] = JSON.parse(localStorage.getItem('simpleApplications') || '[]');
+        setIsLoading(true);
+
+        // Fetch banks
+        const banksSnapshot = await getDocs(collection(db, 'banks'));
+        const banksData: Bank[] = banksSnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as WithId<Bank>));
+
+        // Fetch latest detailed application
+        const detailedQuery = query(collection(db, 'loanApplications'), orderBy('submissionDate', 'desc'), limit(1));
+        const detailedSnapshot = await getDocs(detailedQuery);
+        let latestApplication: DetailedApplicationData | SimpleApplicationData | null = null;
+        if (!detailedSnapshot.empty) {
+          latestApplication = detailedSnapshot.docs[0].data() as DetailedApplicationData | SimpleApplicationData;
+        }
+
+        // Get comparison data from localStorage
         const loanComparisonData = JSON.parse(localStorage.getItem('loanReportData') || 'null');
-        
+
         setReportData({
-          detailedApplication: detailedApps.length > 0 ? detailedApps[detailedApps.length - 1] : null,
-          simpleApplication: simpleApps.length > 0 ? simpleApps[simpleApps.length - 1] : null,
+          // Separate applications based on type for the PDF utility
+          detailedApplication: latestApplication?.applicationType === 'detailed' ? latestApplication : null,
+          simpleApplication: latestApplication?.applicationType === 'simple' ? latestApplication : null,
           loanComparisonData: loanComparisonData,
-          banksData: banksData || [],
+          banksData: banksData,
           loanTypes: LOAN_TYPES,
         });
 
-      } catch (error) {
-        console.error("Failed to load local data for report:", error);
+      } catch (err: any) {
+        console.error("Failed to load data for report:", err);
+        setError(err.message || "An unknown error occurred while fetching data.");
+      } finally {
+        setIsLoading(false);
       }
     };
     
-    if (!banksLoading) {
-      loadLocalData();
-    }
+    fetchAllData();
 
-  }, [banksData, banksLoading]);
+  }, [db]);
+
 
   const handleDownloadPdf = () => {
     if (!reportData) return;
@@ -65,8 +82,6 @@ export default function ReportPage() {
     }
   };
   
-  const isLoading = banksLoading;
-
   if (isLoading) {
     return (
        <div className="flex items-center justify-center min-h-[calc(100vh-200px)]">
@@ -92,12 +107,12 @@ export default function ReportPage() {
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col items-center justify-center space-y-6 py-12">
-          {!db && !isLoading && (
+          {error && (
             <Alert variant="destructive" className="max-w-md">
               <AlertTriangle className="h-4 w-4" />
-              <AlertTitle>Live Data Disabled</AlertTitle>
+              <AlertTitle>Error Loading Data</AlertTitle>
               <AlertDescription>
-                Firebase is not configured. The report will be generated using only locally saved application and calculation data.
+                {error}
               </AlertDescription>
             </Alert>
           )}
@@ -112,7 +127,7 @@ export default function ReportPage() {
             onClick={handleDownloadPdf} 
             size="lg" 
             className="shadow-md hover:shadow-lg transition-shadow" 
-            disabled={isGenerating || !reportData}
+            disabled={isGenerating || !reportData || !!error}
           >
             {isGenerating ? (
               <>

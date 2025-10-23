@@ -46,8 +46,6 @@ export default function DashboardPage() {
   const [minRate, setMinRate] = useState('');
   const [maxRate, setMaxRate] = useState('');
   
-  const loading = userLoading || banksLoading;
-
   useEffect(() => {
     if (!userLoading && !user) {
       router.push('/login');
@@ -99,7 +97,7 @@ export default function DashboardPage() {
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
 
-  if (loading || !user) {
+  if (userLoading || banksLoading) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -143,6 +141,15 @@ export default function DashboardPage() {
         </Card>
       </div>
     )
+  }
+  
+  if (!user) {
+    // This can briefly appear while the redirection is happening.
+    return (
+      <div className="flex items-center justify-center h-[calc(100vh-200px)]">
+        <Loader2 className="h-12 w-12 animate-spin text-primary" />
+      </div>
+    );
   }
 
   return (
