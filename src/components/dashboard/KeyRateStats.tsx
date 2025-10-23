@@ -48,68 +48,25 @@ export const KeyRateStats: FC<KeyRateStatsProps> = ({ filteredLoanProducts, allL
     );
   }
 
-  const rates = filteredLoanProducts.map(p => p.interestRate);
-  const averageRate = rates.reduce((acc, rate) => acc + rate, 0) / rates.length;
-  const minRate = Math.min(...rates);
-  const maxRate = Math.max(...rates);
-
-  const loanTypeStats: { [key: string]: { sum: number; count: number; nameKey: string } } = {};
+  const loanTypeStats: { [key: string]: { sum: number; count: number; nameKey: string; icon?: React.ElementType } } = {};
+  
   filteredLoanProducts.forEach(product => {
     if (!loanTypeStats[product.loanTypeId]) {
-      loanTypeStats[product.loanTypeId] = { sum: 0, count: 0, nameKey: product.loanTypeNameKey };
+      loanTypeStats[product.loanTypeId] = { sum: 0, count: 0, nameKey: product.loanTypeNameKey, icon: product.loanTypeIcon };
     }
     loanTypeStats[product.loanTypeId].sum += product.interestRate;
     loanTypeStats[product.loanTypeId].count += 1;
   });
 
-  let lowestAvgRateLoanType: { name: string; rate: number } | null = null;
-  let highestAvgRateLoanType: { name: string; rate: number } | null = null;
-
-  Object.entries(loanTypeStats).forEach(([_, stat]) => {
-    const avg = stat.sum / stat.count;
-    const translatedName = t(stat.nameKey);
-    if (!lowestAvgRateLoanType || avg < lowestAvgRateLoanType.rate) {
-      lowestAvgRateLoanType = { name: translatedName, rate: avg };
-    }
-    if (!highestAvgRateLoanType || avg > highestAvgRateLoanType.rate) {
-      highestAvgRateLoanType = { name: translatedName, rate: avg };
+  const stats: KeyRateStat[] = Object.entries(loanTypeStats).map(([_, stat]) => {
+    const avgRate = stat.sum / stat.count;
+    return {
+      labelKey: stat.nameKey,
+      value: `${formatNumber(avgRate, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
+      icon: stat.icon,
+      descriptionKey: 'dashboard.keyRateStatistics.avgRateSuffix'
     }
   });
-  
-  const stats: KeyRateStat[] = [
-    {
-      labelKey: 'dashboard.keyRateStatistics.overallMinRate',
-      value: `${formatNumber(minRate, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
-      icon: TrendingDown,
-    },
-    {
-      labelKey: 'dashboard.keyRateStatistics.overallAvgRate',
-      value: `${formatNumber(averageRate, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
-      icon: Percent,
-    },
-    {
-      labelKey: 'dashboard.keyRateStatistics.overallMaxRate',
-      value: `${formatNumber(maxRate, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`,
-      icon: TrendingUp,
-    },
-  ];
-
-  if (lowestAvgRateLoanType) {
-    stats.push({
-      labelKey: 'dashboard.keyRateStatistics.lowestAvgRateLoanType',
-      value: `${lowestAvgRateLoanType.name} (${formatNumber(lowestAvgRateLoanType.rate, {minimumFractionDigits: 2, maximumFractionDigits: 2})}%)`,
-      icon: BarChartHorizontalBig,
-      descriptionKey: 'dashboard.keyRateStatistics.avgRateSuffix'
-    });
-  }
-   if (highestAvgRateLoanType && highestAvgRateLoanType.name !== lowestAvgRateLoanType?.name) { // Avoid duplicate if only one loan type
-    stats.push({
-      labelKey: 'dashboard.keyRateStatistics.highestAvgRateLoanType',
-      value: `${highestAvgRateLoanType.name} (${formatNumber(highestAvgRateLoanType.rate, {minimumFractionDigits: 2, maximumFractionDigits: 2})}%)`,
-      icon: Banknote,
-      descriptionKey: 'dashboard.keyRateStatistics.avgRateSuffix'
-    });
-  }
 
 
   return (

@@ -177,7 +177,9 @@ export default function DashboardPage() {
           maxRate={maxRate}
           onMaxRateChange={setMaxRate}
       />
+      
       <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
+      
       <LoanProductsTable loanProducts={filteredLoanProducts} />
       
       <Tabs defaultValue="charts" className="w-full">
