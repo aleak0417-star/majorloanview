@@ -116,7 +116,7 @@ export default function ApplyLoanPage() {
     try {
        const applicationData: SimpleApplicationData = {
         applicationType: 'simple',
-        loanType: data.loanType,
+        loanType: data.loanType as any,
         personalDetails: data.personalDetails,
         incomeDetails: data.incomeDetails,
         status: 'pending',
