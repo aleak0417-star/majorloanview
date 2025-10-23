@@ -38,7 +38,6 @@ export const LoanProductsTable: FC<LoanProductsTableProps> = ({ loanProducts }) 
                 <Table>
                 <TableHeader className="sticky top-0 bg-card">
                     <TableRow>
-                    <TableHead>{t('dashboard.bankLoanRates.bankName')}</TableHead>
                     <TableHead>{t('dashboard.bankLoanRates.loanType')}</TableHead>
                     <TableHead className="text-right">{t('dashboard.bankLoanRates.interestRate')}</TableHead>
                     <TableHead className="text-right">{t('pdf.loanSummary.tenure')} (Yrs)</TableHead>
@@ -52,9 +51,6 @@ export const LoanProductsTable: FC<LoanProductsTableProps> = ({ loanProducts }) 
 
                     return (
                         <TableRow key={`${product.bankId}-${product.loanTypeId}-${index}`}>
-                        <TableCell>
-                            <div className="font-medium">{product.bankName}</div>
-                        </TableCell>
                         <TableCell>
                             <div className="flex items-center font-medium">
                             {LoanIcon && <LoanIcon className="mr-2 h-5 w-5 text-primary" />}
