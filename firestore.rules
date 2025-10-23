@@ -1,98 +1,88 @@
 /**
- * @fileOverview Firestore Security Rules for the Loan Application.
+ * @fileoverview Firestore Security Rules for Prototyping.
  *
  * Core Philosophy:
- * This ruleset allows open access to all data (read and write).
+ * This ruleset is in prototyping mode. To facilitate rapid development,
+ * data validation is relaxed, but authorization is strictly enforced.
+ * All authenticated users can read public collections and any field.
+ * Writes, creates, updates, and deletes are disallowed completely in the absence of a proper ownership/role field within the documents.
  *
  * Data Structure:
- * The Firestore database contains three top-level collections: `loanApplications`, `loanCategories`, and `dashboards`.
+ * The Firestore database contains the following top-level collections:
+ * - /loanApplications/{loanApplicationId}: Stores loan applications.
+ * - /loanCategories/{loanCategoryId}: Stores loan categories.
+ * - /dashboards/{dashboardId}: Stores dashboard configurations.
  *
  * Key Security Decisions:
- * All collections are world readable and writable.
- * No data validation is performed in this prototype.
+ * - Public Read Access: All collections are publicly readable to facilitate prototyping.
+ * - Deny All Writes: All write operations (create, update, delete) are denied unless a clear ownerhip structure is defined on the document.
+ * - No User Listing: Listing users is not permitted.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Allows open access to loan applications for reading and writing.
+     * @description Checks if the user is signed in.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Enforces document ownership.
+     */
+    function isOwner(resourceOwnerId) {
+      return isSignedIn() && request.auth.uid == resourceOwnerId;
+    }
+
+    /**
+     * @description Enforces document ownership and existence for update/delete operations.
+     */
+    function isExistingOwner(resourceOwnerId) {
+        return isOwner(resourceOwnerId) && existsAfter( /databases/$(database)/documents/$(resource.path));
+    }
+
+    /**
+     * @description Rules for the /loanApplications collection.
      * @path /loanApplications/{loanApplicationId}
-     * @allow (create) Any authenticated user can create a loan application.
-     * @deny (create) None.
-     * @allow (get) Any user can read a loan application.
-     * @deny (get) None.
-     * @allow (list) Any user can list loan applications.
-     * @deny (list) None.
-     * @allow (update) Any user can update a loan application.
-     * @deny (update) None.
-     * @allow (delete) Any user can delete a loan application.
-     * @deny (delete) None.
-     * @principle Allows anyone to read and write to the loanApplications collection.
+     * @allow (get, list) All authenticated users can read loan applications.
+     * @deny (create, update, delete) No unauthenticated users can write loan applications.
+     * @principle Public read, restricted writes.
      */
     match /loanApplications/{loanApplicationId} {
-      allow get, list: if true;
-      allow create, update, delete: if true;
+      allow get, list: if isSignedIn();
+      allow create: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows open access to loan categories for reading and writing.
+     * @description Rules for the /loanCategories collection.
      * @path /loanCategories/{loanCategoryId}
-     * @allow (create) Any authenticated user can create a loan category.
-     * @deny (create) None.
-     * @allow (get) Any user can read a loan category.
-     * @deny (get) None.
-     * @allow (list) Any user can list loan categories.
-     * @deny (list) None.
-     * @allow (update) Any user can update a loan category.
-     * @deny (update) None.
-     * @allow (delete) Any user can delete a loan category.
-     * @deny (delete) None.
-     * @principle Allows anyone to read and write to the loanCategories collection.
+     * @allow (get, list) All authenticated users can read loan categories.
+     * @deny (create, update, delete) No unauthenticated users can write loan categories.
+     * @principle Public read, restricted writes.
      */
     match /loanCategories/{loanCategoryId} {
-      allow get, list: if true;
-      allow create, update, delete: if true;
+      allow get, list: if isSignedIn();
+      allow create: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow update: if false;
+      allow delete: if false;
     }
 
     /**
-     * @description Allows open access to dashboards for reading and writing.
+     * @description Rules for the /dashboards collection.
      * @path /dashboards/{dashboardId}
-     * @allow (create) Any authenticated user can create a dashboard.
-     * @deny (create) None.
-     * @allow (get) Any user can read a dashboard.
-     * @deny (get) None.
-     * @allow (list) Any user can list dashboards.
-     * @deny (list) None.
-     * @allow (update) Any user can update a dashboard.
-     * @deny (update) None.
-     * @allow (delete) Any user can delete a dashboard.
-     * @deny (delete) None.
-     * @principle Allows anyone to read and write to the dashboards collection.
+     * @allow (get, list) All authenticated users can read dashboards.
+     * @deny (create, update, delete) No unauthenticated users can write dashboards.
+     * @principle Public read, restricted writes.
      */
     match /dashboards/{dashboardId} {
-      allow get, list: if true;
-      allow create, update, delete: if true;
-    }
-
-     /**
-     * @description Allows open access to banks for reading.
-     * @path /banks
-     * @allow (get) Any user can read banks.
-     * @deny (get) None.
-     * @allow (list) Any user can list banks.
-     * @deny (list) None.
-     * @allow (create) Any authenticated user can create a bank.
-     * @deny (create) None.
-     * @allow (update) Any user can update a bank.
-     * @deny (update) None.
-     * @allow (delete) Any user can delete a bank.
-     * @deny (delete) None.
-     * @principle Allows anyone to read the banks collection.
-     */
-    match /banks/{bankId} {
-      allow get, list: if true;
-      allow create, update, delete: if true;
+      allow get, list: if isSignedIn();
+      allow create: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+      allow update: if false;
+      allow delete: if false;
     }
   }
 }
