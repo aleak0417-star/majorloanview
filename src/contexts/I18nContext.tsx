@@ -5,9 +5,40 @@ import type { Language } from '@/types';
 import { SUPPORTED_LANGUAGES, DEFAULT_LANGUAGE } from '@/constants/appConstants';
 import React, { createContext, useState, useEffect, useCallback, ReactNode } from 'react';
 
+// Statically import all translations
+import en from '@/locales/en.json';
+import hi from '@/locales/hi.json';
+import bn from '@/locales/bn.json';
+import te from '@/locales/te.json';
+import mr from '@/locales/mr.json';
+import ta from '@/locales/ta.json';
+import ur from '@/locales/ur.json';
+import gu from '@/locales/gu.json';
+import kn from '@/locales/kn.json';
+import or from '@/locales/or.json';
+import ml from '@/locales/ml.json';
+import pa from '@/locales/pa.json';
+import as from '@/locales/as.json';
+import sa from '@/locales/sa.json';
+import kok from '@/locales/kok.json';
+import ne from '@/locales/ne.json';
+import sd from '@/locales/sd.json';
+import mai from '@/locales/mai.json';
+import doi from '@/locales/doi.json';
+import ks from '@/locales/ks.json';
+import mni from '@/locales/mni.json';
+import brx from '@/locales/brx.json';
+import sat from '@/locales/sat.json';
+
+
 interface Translations {
   [key: string]: string | Translations;
 }
+
+const allTranslations: Record<Language, Translations> = {
+  en, hi, bn, te, mr, ta, ur, gu, kn, or, ml, pa, as, sa, kok, ne, sd, mai, doi, ks, mni, brx, sat
+};
+
 
 export interface I18nContextType {
   language: Language;
@@ -25,23 +56,11 @@ interface I18nProviderProps {
 
 export const I18nProvider: React.FC<I18nProviderProps> = ({ children }) => {
   const [language, setLanguageState] = useState<Language>(DEFAULT_LANGUAGE);
-  const [translations, setTranslations] = useState<Translations>({});
+  const [translations, setTranslations] = useState<Translations>(allTranslations[DEFAULT_LANGUAGE]);
 
   useEffect(() => {
-    const loadTranslations = async (lang: Language) => {
-      try {
-        const module = await import(`@/locales/${lang}.json`);
-        setTranslations(module.default);
-      } catch (error) {
-        console.error(`Could not load translations for ${lang}:`, error);
-        // Fallback to default language if current language translations fail
-        if (lang !== DEFAULT_LANGUAGE) {
-          const fallbackModule = await import(`@/locales/${DEFAULT_LANGUAGE}.json`);
-          setTranslations(fallbackModule.default);
-        }
-      }
-    };
-    loadTranslations(language);
+    const desiredTranslations = allTranslations[language] || allTranslations[DEFAULT_LANGUAGE];
+    setTranslations(desiredTranslations);
   }, [language]);
 
   const setLanguage = useCallback((lang: Language) => {
