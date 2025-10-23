@@ -6,14 +6,6 @@ import { Firestore } from 'firebase/firestore';
 import { Auth } from 'firebase/auth';
 import { FirebaseErrorListener } from '@/components/FirebaseErrorListener'
 
-// Combined state for the Firebase context
-export interface FirebaseContextState {
-  areServicesAvailable: boolean; // True if core services (app, firestore, auth instance) are provided
-  firebaseApp: FirebaseApp | null;
-  firestore: Firestore | null;
-  auth: Auth | null; // The Auth service instance
-}
-
 // Return type for useFirebase()
 export interface FirebaseServices {
   firebaseApp: FirebaseApp;
@@ -21,9 +13,8 @@ export interface FirebaseServices {
   auth: Auth;
 }
 
-
 // React Context
-export const FirebaseContext = createContext<FirebaseContextState | undefined>(undefined);
+export const FirebaseContext = createContext<FirebaseServices | undefined>(undefined);
 
 /**
  * FirebaseProvider manages and provides Firebase services.
@@ -36,14 +27,11 @@ export const FirebaseProvider: React.FC<FirebaseProviderProps> = ({
 }) => {
 
   // Memoize the context value
-  const contextValue = useMemo((): FirebaseContextState => {
-    const servicesAvailable = !!(firebaseApp && firestore && auth);
-    return {
-      areServicesAvailable: servicesAvailable,
-      firebaseApp: servicesAvailable ? firebaseApp : null,
-      firestore: servicesAvailable ? firestore : null,
-      auth: servicesAvailable ? auth : null,
-    };
+  const contextValue = useMemo((): FirebaseServices | undefined => {
+    if (firebaseApp && firestore && auth) {
+      return { firebaseApp, firestore, auth };
+    }
+    return undefined;
   }, [firebaseApp, firestore, auth]);
 
   return (
@@ -58,40 +46,23 @@ export const FirebaseProvider: React.FC<FirebaseProviderProps> = ({
  * Hook to access core Firebase services.
  * Throws error if core services are not available or used outside provider.
  */
-export const useFirebase = (): FirebaseServices => {
-  const context = useContext(FirebaseContext);
-
-  if (context === undefined) {
-    throw new Error('useFirebase must be used within a FirebaseProvider.');
-  }
-
-  if (!context.areServicesAvailable || !context.firebaseApp || !context.firestore || !context.auth) {
-    throw new Error('Firebase core services not available. Check FirebaseProvider props.');
-  }
-
-  return {
-    firebaseApp: context.firebaseApp,
-    firestore: context.firestore,
-    auth: context.auth,
-  };
+export const useFirebase = (): FirebaseServices | undefined => {
+  return useContext(FirebaseContext);
 };
 
 /** Hook to access Firebase Auth instance. */
-export const useAuth = (): Auth => {
-  const { auth } = useFirebase();
-  return auth;
+export const useAuth = (): Auth | undefined => {
+  return useContext(FirebaseContext)?.auth;
 };
 
 /** Hook to access Firestore instance. */
-export const useFirestore = (): Firestore => {
-  const { firestore } = useFirebase();
-  return firestore;
+export const useFirestore = (): Firestore | undefined => {
+  return useContext(FirebaseContext)?.firestore;
 };
 
 /** Hook to access Firebase App instance. */
-export const useFirebaseApp = (): FirebaseApp => {
-  const { firebaseApp } = useFirebase();
-  return firebaseApp;
+export const useFirebaseApp = (): FirebaseApp | undefined => {
+  return useContext(FirebaseContext)?.firebaseApp;
 };
 
 type MemoFirebase <T> = T & {__memo?: boolean};
