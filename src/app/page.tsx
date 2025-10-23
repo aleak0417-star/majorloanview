@@ -22,7 +22,6 @@ import { auth } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AiLoanAdvisor } from '@/components/dashboard/AiLoanAdvisor';
-import ClientOnly from '@/components/shared/ClientOnly';
 import { RecentApplications } from '@/components/dashboard/RecentApplications';
 
 export default function DashboardPage() {
@@ -31,9 +30,7 @@ export default function DashboardPage() {
   const router = useRouter();
   const db = useFirestore();
   const [user, userLoading, userError] = useAuthState(auth);
-  const [isClient, setIsClient] = useState(false);
-
-
+  
   const banksCollectionRef = useMemoFirebase(() => {
     // Important: Only create the query if both db and user are available.
     if (!db || !user) return null;
@@ -52,7 +49,6 @@ export default function DashboardPage() {
   const loading = userLoading || banksLoading;
 
   useEffect(() => {
-    setIsClient(true);
     if (!userLoading && !user) {
       router.push('/login');
     }
@@ -103,7 +99,7 @@ export default function DashboardPage() {
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
 
-  if (!isClient || loading || !user) {
+  if (loading || !user) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -188,9 +184,7 @@ export default function DashboardPage() {
       <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
          <AiLoanAdvisor />
          <BankRatesComparisonChart filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
-         <ClientOnly>
-            <RecentApplications />
-         </ClientOnly>
+         <RecentApplications />
       </section>
 
       <section>
