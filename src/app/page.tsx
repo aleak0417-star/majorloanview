@@ -8,7 +8,6 @@ import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
 import type { FilteredBankLoanProduct, Bank } from '@/types';
 import { CollapsibleControls } from '@/components/dashboard/CollapsibleControls';
-import { KeyRateStats } from '@/components/dashboard/KeyRateStats';
 import { BankShowcase } from '@/components/dashboard/BankShowcase';
 import { Building, Loader2, Download } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
@@ -24,6 +23,7 @@ import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AiLoanAdvisor } from '@/components/dashboard/AiLoanAdvisor';
 import { RecentApplications } from '@/components/dashboard/RecentApplications';
 import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
+import { LoanTypesSummary } from '@/components/dashboard/LoanTypesSummary';
 
 
 export default function DashboardPage() {
@@ -159,6 +159,8 @@ export default function DashboardPage() {
         </div>
       </div>
       
+      <LoanTypesSummary />
+
       <CollapsibleControls
           banks={banksData || []}
           loanTypes={LOAN_TYPES}
@@ -177,8 +179,6 @@ export default function DashboardPage() {
       />
       
       <BankShowcase banks={banksData} />
-
-      <KeyRateStats allLoanTypes={LOAN_TYPES} />
       
       <LoanProductsTable loanProducts={filteredLoanProducts} />
       
