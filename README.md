@@ -71,4 +71,4 @@ Start the Next.js development server:
 npm run dev
 ```
 
-The application should now be running on [http://localhost:9002](http://localhost:9002).
+The application will now start, usually on [http://localhost:3000](http://localhost:3000). If that port is busy, Next.js will automatically pick a new one and show it to you in the terminal.
