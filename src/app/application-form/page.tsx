@@ -10,9 +10,11 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from "@/hooks/use-toast";
 import { FileEdit, CheckCircle, Loader2 } from 'lucide-react';
-import type { DetailedApplicationData } from '@/types';
+import type { ComprehensiveApplicationData, LoanTypeId } from '@/types';
 import { useFirestore } from '@/firebase';
 import { collection, addDoc } from 'firebase/firestore';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { LOAN_TYPES } from '@/constants/appConstants';
 
 const FormSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <section className="space-y-4">
@@ -23,20 +25,21 @@ const FormSection = ({ title, children }: { title: string; children: React.React
   </section>
 );
 
-const FormField = ({ label, id, placeholder, component = "input", value, onChange }: { 
+const FormField = ({ label, id, placeholder, component = "input", value, onChange, disabled = false }: { 
   label: string; 
   id: string; 
   placeholder?: string; 
   component?: 'input' | 'textarea';
   value: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => void;
+  disabled?: boolean;
 }) => {
   const { t } = useI18n();
   const Component = component === 'textarea' ? Textarea : Input;
   return (
     <div className="space-y-1">
       <Label htmlFor={id} className="text-sm font-medium">{t(label)}</Label>
-      <Component id={id} name={id} placeholder={placeholder ? t(placeholder) : ''} value={value} onChange={onChange} />
+      <Component id={id} name={id} placeholder={placeholder ? t(placeholder) : ''} value={value} onChange={onChange} disabled={disabled} />
     </div>
   );
 };
@@ -49,7 +52,7 @@ export default function ApplicationFormPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const db = useFirestore();
 
-  const initialFormState: Omit<DetailedApplicationData, 'submissionDate' | 'status' | 'applicationType'> = {
+  const initialFormState: Omit<ComprehensiveApplicationData, 'submissionDate' | 'status' | 'applicationType'> = {
     personalDetails: {
       fullName: '', fatherHusbandName: '', dob: '', gender: '', maritalStatus: '', currentAddress: '', permanentAddress: '', phone: '', email: '', idNumber: ''
     },
@@ -63,7 +66,7 @@ export default function ApplicationFormPage() {
       bankNameBranch: '', accountNumber: '', accountType: '', avgBalance: ''
     },
     loanRequirement: {
-      purpose: '', amount: '', repaymentPeriod: '', loanType: ''
+      purpose: '', amount: '', repaymentPeriod: '', loanType: 'personal' // Default value
     },
     creditworthiness: {
       creditScore: '', collateral: '', guarantor: ''
@@ -71,15 +74,22 @@ export default function ApplicationFormPage() {
     govSchemes: {
       eligibleSchemes: ''
     },
-    verification: {
-      borrowerSignature: '',
-    },
   };
 
-  const [formData, setFormData] = useState<Omit<DetailedApplicationData, 'submissionDate' | 'status' | 'applicationType'>>(initialFormState);
+  const [formData, setFormData] = useState<Omit<ComprehensiveApplicationData, 'submissionDate' | 'status' | 'applicationType'>>(initialFormState);
 
   const handleChange = (section: keyof typeof formData, field: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const value = e.target.value;
+    setFormData(prev => ({
+      ...prev,
+      [section]: {
+        ...(prev[section] as any),
+        [field]: value
+      }
+    }));
+  };
+
+   const handleSelectChange = (section: keyof typeof formData, field: string) => (value: string) => {
     setFormData(prev => ({
       ...prev,
       [section]: {
@@ -101,9 +111,9 @@ export default function ApplicationFormPage() {
     }
     setIsSubmitting(true);
     try {
-      const newApplication: DetailedApplicationData = { 
+      const newApplication: ComprehensiveApplicationData = { 
         ...formData, 
-        applicationType: 'detailed',
+        applicationType: 'comprehensive',
         submissionDate: new Date().toISOString(),
         status: 'pending'
       };
@@ -168,10 +178,6 @@ export default function ApplicationFormPage() {
               <FormField label="applicationForm.sections.personalDetails.permanentAddress" id="permanentAddress" component="textarea" value={formData.personalDetails.permanentAddress} onChange={handleChange('personalDetails', 'permanentAddress')} />
               <FormField label="applicationForm.sections.personalDetails.phone" id="phone" value={formData.personalDetails.phone} onChange={handleChange('personalDetails', 'phone')} />
               <FormField label="applicationForm.sections.personalDetails.email" id="email" value={formData.personalDetails.email} onChange={handleChange('personalDetails', 'email')} />
-              <div className="space-y-1">
-                <Label htmlFor="photo" className="text-sm font-medium">{t("applicationForm.sections.personalDetails.photo")}</Label>
-                <div id="photo" className="h-10 w-full rounded-md border border-input bg-background/50 px-3 py-2 text-sm"></div>
-              </div>
               <FormField label="applicationForm.sections.personalDetails.idNumber" id="idNumber" value={formData.personalDetails.idNumber} onChange={handleChange('personalDetails', 'idNumber')} />
             </FormSection>
 
@@ -199,7 +205,24 @@ export default function ApplicationFormPage() {
               <FormField label="applicationForm.sections.loanRequirement.purpose" id="loanPurpose" component="textarea" value={formData.loanRequirement.purpose} onChange={handleChange('loanRequirement', 'purpose')} />
               <FormField label="applicationForm.sections.loanRequirement.amount" id="loanAmountNeeded" value={formData.loanRequirement.amount} onChange={handleChange('loanRequirement', 'amount')} />
               <FormField label="applicationForm.sections.loanRequirement.repaymentPeriod" id="repaymentPeriod" value={formData.loanRequirement.repaymentPeriod} onChange={handleChange('loanRequirement', 'repaymentPeriod')} />
-              <FormField label="applicationForm.sections.loanRequirement.loanType" id="loanTypeRequired" value={formData.loanRequirement.loanType} onChange={handleChange('loanRequirement', 'loanType')} />
+               <div className="space-y-1">
+                  <Label htmlFor="loanTypeRequired" className="text-sm font-medium">{t('applicationForm.sections.loanRequirement.loanType')}</Label>
+                   <Select
+                      value={formData.loanRequirement.loanType}
+                      onValueChange={handleSelectChange('loanRequirement', 'loanType')}
+                    >
+                      <SelectTrigger id="loanTypeRequired">
+                        <SelectValue placeholder={t('loanApplication.selectLoanTypePlaceholder')} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {LOAN_TYPES.map(type => (
+                          <SelectItem key={type.id} value={type.id}>
+                            {t(type.nameKey)}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+               </div>
             </FormSection>
 
              <FormSection title={t('applicationForm.sections.creditworthiness.title')}>
@@ -211,10 +234,6 @@ export default function ApplicationFormPage() {
              <FormSection title={t('applicationForm.sections.govSchemes.title')}>
                <FormField label="applicationForm.sections.govSchemes.eligibleSchemes" id="eligibleSchemes" component="textarea" value={formData.govSchemes.eligibleSchemes} onChange={handleChange('govSchemes', 'eligibleSchemes')} />
             </FormSection>
-
-             <FormSection title={t('applicationForm.sections.verification.title')}>
-               <FormField label="applicationForm.sections.verification.borrowerSignature" id="borrowerSignature" value={formData.verification.borrowerSignature} onChange={handleChange('verification', 'borrowerSignature')} />
-             </FormSection>
 
             <div className="flex justify-end pt-6 border-t">
                <Button type="submit" size="lg" disabled={isSubmitting}>

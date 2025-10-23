@@ -3,7 +3,7 @@
 
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
-import type { SimpleApplicationData, DetailedApplicationData, LoanType, WithId } from '@/types';
+import type { SimpleApplicationData, ComprehensiveApplicationData, WithId } from '@/types';
 import { collection, query, orderBy, limit } from 'firebase/firestore';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,7 +11,7 @@ import { Loader2, List, Badge, FileText } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 
-type AnyApplicationData = SimpleApplicationData | DetailedApplicationData;
+type AnyApplicationData = SimpleApplicationData | ComprehensiveApplicationData;
 
 export function RecentApplications() {
     const { t, formatDate } = useI18n();
@@ -29,16 +29,12 @@ export function RecentApplications() {
     const { data: recentApplications, isLoading, error } = useCollection<AnyApplicationData>(recentApplicationsQuery);
 
     const getLoanTypeName = (app: AnyApplicationData): string => {
-        const loanIdentifier = app.applicationType === 'simple' ? app.loanType : app.loanRequirement?.loanType;
+        const loanTypeId = app.applicationType === 'simple' ? app.loanType : app.loanRequirement.loanType;
 
-        if (!loanIdentifier) return t('dashboard.unknownLoanType');
+        if (!loanTypeId) return t('dashboard.unknownLoanType');
 
-        const loanType = LOAN_TYPES.find(lt =>
-            lt.id.toLowerCase() === loanIdentifier.toLowerCase() ||
-            t(lt.nameKey).toLowerCase() === loanIdentifier.toLowerCase()
-        );
-
-        return loanType ? t(loanType.nameKey) : loanIdentifier;
+        const loanType = LOAN_TYPES.find(lt => lt.id === loanTypeId);
+        return loanType ? t(loanType.nameKey) : loanTypeId;
     };
 
     const getApplicantName = (app: AnyApplicationData): string => {

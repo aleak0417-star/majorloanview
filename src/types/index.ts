@@ -43,7 +43,7 @@ export interface LoanMetric {
 export type LoanTypeId = 'home' | 'personal' | 'education' | 'vehicle' | 'business' | 'gold';
 
 export type RateType = 'fixed' | 'floating';
-export type BankCategory = 'Public Sector' | 'Private Sector' | 'Small Finance Bank' | 'Payment Bank' | 'NBFC' | 'Foreign Bank';
+export type BankCategory = 'Public Sector' | 'Private Sector' | 'Small Finance Bank' | 'Foreign Bank' | 'NBFC';
 
 
 export interface LoanType {
@@ -73,7 +73,7 @@ export interface LoanApplicationFormState {
 
 export interface SimpleApplicationData {
   applicationType: 'simple';
-  loanType: string;
+  loanType: LoanTypeId;
   personalDetails: {
     fullName: string;
     email: string;
@@ -87,8 +87,8 @@ export interface SimpleApplicationData {
   status: 'pending' | 'approved' | 'rejected';
 }
 
-export interface DetailedApplicationData {
-  applicationType: 'detailed';
+export interface ComprehensiveApplicationData {
+  applicationType: 'comprehensive';
   personalDetails: {
     fullName: string;
     fatherHusbandName: string;
@@ -122,7 +122,7 @@ export interface DetailedApplicationData {
     purpose: string;
     amount: string;
     repaymentPeriod: string;
-    loanType: string;
+    loanType: LoanTypeId;
   };
   creditworthiness: {
     creditScore: string;

@@ -2,7 +2,7 @@
 import jsPDF from 'jspdf';
 import 'jspdf-autotable';
 import type { I18nContextType } from '@/contexts/I18nContext';
-import type { DetailedApplicationData, SimpleApplicationData, Bank, LoanType } from '@/types';
+import type { ComprehensiveApplicationData, SimpleApplicationData, Bank, LoanType, WithId } from '@/types';
 import { DASHBOARD_METRICS } from '@/constants/appConstants';
 
 // --- DOCUMENT CONSTANTS ---
@@ -17,10 +17,10 @@ let i18n: I18nContextType;
 let finalY = PAGE_MARGIN;
 
 export interface LoanReportData {
-    detailedApplication: DetailedApplicationData | null;
-    simpleApplication: SimpleApplicationData | null;
+    comprehensiveApplication: ComprehensiveApplicationData | null;
+    simpleApplication: SimpleApplicationData | null; // Keep for potential future use, but will be null for now
     loanComparisonData: any | null;
-    banksData: Bank[];
+    banksData: WithId<Bank>[];
     loanTypes: LoanType[];
 }
 
@@ -107,7 +107,7 @@ const createCoverPage = (data: LoanReportData) => {
     doc.setTextColor(TEXT_COLOR);
     doc.text(i18n.t('pdf.report.mainTitle'), pageWidth / 2, 75, { align: 'center' });
 
-    const applicantName = data.detailedApplication?.personalDetails.fullName || data.simpleApplication?.personalDetails.fullName;
+    const applicantName = data.comprehensiveApplication?.personalDetails.fullName;
     
     doc.setFontSize(12);
     doc.text(`${i18n.t('pdf.report.reportFor')}: ${applicantName || i18n.t('pdf.report.sampleData')}`, pageWidth / 2, 120, { align: 'center' });
@@ -115,11 +115,11 @@ const createCoverPage = (data: LoanReportData) => {
 };
 
 const createPersonalDetailsPage = (data: LoanReportData) => {
-    if (!data.detailedApplication) return;
+    if (!data.comprehensiveApplication) return;
     doc.addPage();
     finalY = PAGE_MARGIN;
     
-    const { personalDetails, employmentIncome, financialPosition, bankDetails } = data.detailedApplication;
+    const { personalDetails, employmentIncome, financialPosition, bankDetails } = data.comprehensiveApplication;
 
     addHeader(i18n.t('pdf.report.sectionTitles.personalDetails'));
     
@@ -170,12 +170,13 @@ const createMarketAndApplicationSummaryPage = (data: LoanReportData) => {
     // Application Summary
     finalY = checkPageBreak(finalY);
     addHeader(i18n.t('pdf.report.sectionTitles.applicationSummary'));
-    if (data.simpleApplication) {
-        addSubHeader(i18n.t('viewApplications.simpleApplications'));
-        const { personalDetails, incomeDetails, loanType } = data.simpleApplication;
-        addKeyValue(i18n.t('compareLoans.loanType'), loanType);
+    if (data.comprehensiveApplication) {
+        addSubHeader(i18n.t('viewApplications.detailedApplications'));
+        const { personalDetails, loanRequirement } = data.comprehensiveApplication;
+        const loanType = data.loanTypes.find(lt => lt.id === loanRequirement.loanType);
+        addKeyValue(i18n.t('compareLoans.loanType'), loanType ? i18n.t(loanType.nameKey) : loanRequirement.loanType);
         addKeyValue(i18n.t('loanApplication.personalDetailsForm.fullName'), personalDetails.fullName);
-        addKeyValue(i18n.t('loanApplication.incomeDetailsForm.monthlyIncome'), i18n.formatNumber(incomeDetails.monthlyIncome, { style: 'currency', currency: 'INR' }));
+        addKeyValue(i18n.t('applicationForm.sections.loanRequirement.amount'), i18n.formatNumber(Number(loanRequirement.amount), { style: 'currency', currency: 'INR' }));
     } else {
         doc.text(i18n.t('pdf.report.noSimpleApplication'), PAGE_MARGIN, finalY);
         finalY += 7;
@@ -188,17 +189,6 @@ const createLoanDetailsPage = (data: LoanReportData) => {
     finalY = PAGE_MARGIN;
 
     addHeader(i18n.t('pdf.report.sectionTitles.loanDetails'));
-
-    // Loan Requirement from Detailed App
-    if (data.detailedApplication) {
-        const { loanRequirement, creditworthiness } = data.detailedApplication;
-        addSubHeader(i18n.t('applicationForm.sections.loanRequirement.title'));
-        addKeyValue(i18n.t('applicationForm.sections.loanRequirement.purpose'), loanRequirement.purpose);
-        addKeyValue(i18n.t('applicationForm.sections.loanRequirement.amount'), i18n.formatNumber(Number(loanRequirement.amount), { style: 'currency', currency: 'INR' }));
-        addKeyValue(i18n.t('applicationForm.sections.loanRequirement.repaymentPeriod'), loanRequirement.repaymentPeriod);
-        addKeyValue(i18n.t('applicationForm.sections.creditworthiness.collateral'), creditworthiness.collateral);
-        finalY += 5;
-    }
 
     // EMI Comparison Summary
     if (data.loanComparisonData) {
@@ -246,8 +236,10 @@ export const generateLoanReportPdf = (
     // Page 1: Cover Page
     createCoverPage(data);
     
-    // Page 2: Personal Details
-    createPersonalDetailsPage(data);
+    // Page 2: Personal Details (only if a comprehensive application exists)
+    if (data.comprehensiveApplication) {
+      createPersonalDetailsPage(data);
+    }
 
     // Page 3: Market & Application Summary
     createMarketAndApplicationSummaryPage(data);

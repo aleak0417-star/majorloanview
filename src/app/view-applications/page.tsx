@@ -2,7 +2,7 @@
 "use client";
 
 import { useI18n } from '@/hooks/useI18n';
-import type { DetailedApplicationData, SimpleApplicationData, WithId } from '@/types';
+import type { ComprehensiveApplicationData, SimpleApplicationData, WithId } from '@/types';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { FileSearch, Loader2, AlertTriangle, Trash2 } from 'lucide-react';
@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { collection, writeBatch, doc } from 'firebase/firestore';
 import { useToast } from '@/hooks/use-toast';
-
+import { LOAN_TYPES } from '@/constants/appConstants';
 
 const DetailRow = ({ label, value }: { label: string; value: string | number | undefined | null }) => (
   <div className="grid grid-cols-2 gap-2 text-sm">
@@ -20,11 +20,11 @@ const DetailRow = ({ label, value }: { label: string; value: string | number | u
   </div>
 );
 
-const DetailedApplicationCard = ({ application }: { application: WithId<DetailedApplicationData>}) => {
+const ComprehensiveApplicationCard = ({ application }: { application: WithId<ComprehensiveApplicationData>}) => {
   const { t, formatDate } = useI18n();
   const { personalDetails, loanRequirement, submissionDate } = application;
-  // Filter out metadata fields
   const allSections = Object.entries(application).filter(([key]) => !['id', 'submissionDate', 'status', 'applicationType'].includes(key));
+  const loanType = LOAN_TYPES.find(lt => lt.id === loanRequirement.loanType);
 
   return (
     <Card className="shadow-lg">
@@ -46,13 +46,19 @@ const DetailedApplicationCard = ({ application }: { application: WithId<Detailed
                 <AccordionTrigger>{t(`applicationForm.sections.${sectionKey}.title`)}</AccordionTrigger>
                 <AccordionContent>
                   <div className="space-y-2 p-4 bg-secondary/50 rounded-md">
-                    {fields.map(([fieldKey, fieldValue]) => (
-                      <DetailRow
-                        key={fieldKey}
-                        label={t(`applicationForm.sections.${sectionKey}.${fieldKey}`)}
-                        value={String(fieldValue)}
-                      />
-                    ))}
+                    {fields.map(([fieldKey, fieldValue]) => {
+                       let displayValue = String(fieldValue);
+                       if (sectionKey === 'loanRequirement' && fieldKey === 'loanType') {
+                           displayValue = loanType ? t(loanType.nameKey) : String(fieldValue);
+                       }
+                      return (
+                        <DetailRow
+                            key={fieldKey}
+                            label={t(`applicationForm.sections.${sectionKey}.${fieldKey}`)}
+                            value={displayValue}
+                        />
+                      )
+                    })}
                   </div>
                 </AccordionContent>
               </AccordionItem>
@@ -66,14 +72,16 @@ const DetailedApplicationCard = ({ application }: { application: WithId<Detailed
 
 const SimpleApplicationCard = ({ application }: { application: WithId<SimpleApplicationData> }) => {
   const { t, formatDate, formatNumber } = useI18n();
-  const { personalDetails, incomeDetails, submissionDate, loanType } = application;
+  const { personalDetails, incomeDetails, submissionDate, loanType: loanTypeId } = application;
+  const loanType = LOAN_TYPES.find(lt => lt.id === loanTypeId);
+  const loanTypeName = loanType ? t(loanType.nameKey) : loanTypeId;
 
   return (
     <Card className="shadow-lg">
       <CardHeader>
         <CardTitle>{personalDetails?.fullName || `Application ${application.id}`}</CardTitle>
         <CardDescription>
-           {t('compareLoans.loanType')}: {loanType} | {t('viewApplications.submittedOn')}: {formatDate(new Date(submissionDate))}
+           {t('compareLoans.loanType')}: {loanTypeName} | {t('viewApplications.submittedOn')}: {formatDate(new Date(submissionDate))}
         </CardDescription>
       </CardHeader>
       <CardContent className="space-y-2 p-4">
@@ -81,7 +89,7 @@ const SimpleApplicationCard = ({ application }: { application: WithId<SimpleAppl
           <DetailRow label={t('loanApplication.personalDetailsForm.email')} value={personalDetails?.email} />
           <DetailRow label={t('loanApplication.personalDetailsForm.phone')} value={personalDetails?.phone} />
           <DetailRow label={t('loanApplication.incomeDetailsForm.monthlyIncome')} value={incomeDetails?.monthlyIncome ? formatNumber(incomeDetails.monthlyIncome, { style: 'currency', currency: 'INR' }) : 'N/A'} />
-          <DetailRow label={t('loanApplication.incomeDetailsForm.employmentStatus')} value={incomeDetails?.employmentStatus} />
+          <DetailRow label={t('loanApplication.incomeDetailsForm.employmentStatus')} value={t(`loanApplication.incomeDetailsForm.${incomeDetails?.employmentStatus.toLowerCase().replace('-', '')}`)} />
       </CardContent>
     </Card>
   );
@@ -98,10 +106,10 @@ export default function ViewApplicationsPage() {
     return collection(db, 'loanApplications');
   }, [db]);
 
-  const { data: applications, isLoading, error } = useCollection<SimpleApplicationData | DetailedApplicationData>(applicationsQuery);
+  const { data: applications, isLoading, error } = useCollection<SimpleApplicationData | ComprehensiveApplicationData>(applicationsQuery);
 
   const simpleApplications = applications?.filter(app => app.applicationType === 'simple') as WithId<SimpleApplicationData>[] | undefined;
-  const detailedApplications = applications?.filter(app => app.applicationType === 'detailed') as WithId<DetailedApplicationData>[] | undefined;
+  const comprehensiveApplications = applications?.filter(app => app.applicationType === 'comprehensive') as WithId<ComprehensiveApplicationData>[] | undefined;
   
   const handleClearAll = async () => {
     if (!db || !applications || applications.length === 0) return;
@@ -178,10 +186,10 @@ export default function ViewApplicationsPage() {
                 )}
             </TabsContent>
             <TabsContent value="detailed">
-                {detailedApplications && detailedApplications.length > 0 ? (
+                {comprehensiveApplications && comprehensiveApplications.length > 0 ? (
                     <div className="grid gap-6 md:grid-cols-1 lg:grid-cols-1 mt-6">
-                    {detailedApplications.map((app) => (
-                        <DetailedApplicationCard key={app.id} application={app} />
+                    {comprehensiveApplications.map((app) => (
+                        <ComprehensiveApplicationCard key={app.id} application={app} />
                     ))}
                     </div>
                 ) : (
