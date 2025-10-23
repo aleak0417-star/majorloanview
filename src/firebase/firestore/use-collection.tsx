@@ -93,9 +93,5 @@ export function useCollection<T = any>(
     return () => unsubscribe();
   }, [memoizedTargetRefOrQuery]); // Re-run if the target query/reference changes.
   
-  if(memoizedTargetRefOrQuery && !(memoizedTargetRefOrQuery as any).__memo) {
-    console.warn('useCollection was passed a query that was not memoized with useMemoFirebase. This can lead to infinite loops and performance issues.', memoizedTargetRefOrQuery);
-  }
-  
   return { data, isLoading, error };
 }
