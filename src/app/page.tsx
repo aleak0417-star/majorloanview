@@ -1,11 +1,11 @@
 // src/app/page.tsx
 "use client";
 
-import React, { useState, useMemo, useCallback } from 'react';
+import React, { useState, useMemo, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
-import type { FilteredBankLoanProduct, Bank, BankLoanProduct } from '@/types';
+import type { FilteredBankLoanProduct, Bank, BankLoanProduct, WithId } from '@/types';
 import { CollapsibleControls } from '@/components/dashboard/CollapsibleControls';
 import { BankShowcase } from '@/components/dashboard/BankShowcase';
 import { Building, Loader2, Download } from 'lucide-react';
@@ -43,15 +43,11 @@ export default function DashboardPage() {
     return collection(db, 'banks');
   }, [db]);
 
-  const { data: banksData, isLoading: banksLoading, error: banksError } = useCollection<Bank>(banksQuery);
+  const { data: banksData, isLoading: banksLoading, error: banksError } = useCollection<WithId<Bank>>(banksQuery);
 
   const productsQuery = useMemoFirebase(() => {
     if (!db) return null;
-    
-    // We will query the 'banks' collection and extract products client-side for simplicity with the current data structure.
-    // A more scalable approach would be a separate top-level 'loanProducts' collection.
     return collection(db, 'banks');
-
   }, [db]);
 
   const { data: rawBanksDataForProducts, isLoading: productsLoading } = useCollection<Bank>(productsQuery);
@@ -59,7 +55,7 @@ export default function DashboardPage() {
   const allLoanProducts = useMemo((): (BankLoanProduct & { bankId: string, bankName: string, bankCategory: string, bankLogoUrl?: string })[] => {
     if (!rawBanksDataForProducts) return [];
     return rawBanksDataForProducts.flatMap(bank =>
-      bank.loanProducts.map(product => ({
+      (bank.loanProducts || []).map(product => ({
         ...product,
         bankId: bank.id,
         bankName: bank.name,
@@ -75,7 +71,6 @@ export default function DashboardPage() {
 
     let products = allLoanProducts;
 
-    // Apply server-side style filters
     if (selectedBank !== 'all') {
       products = products.filter(p => p.bankId === selectedBank);
     }
@@ -121,7 +116,7 @@ export default function DashboardPage() {
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
 
-   React.useEffect(() => {
+   useEffect(() => {
     if (!userLoading && !user) {
       router.push('/login');
     }

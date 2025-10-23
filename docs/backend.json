@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "LoanApplication": {
@@ -122,6 +123,33 @@
         "approvalRate",
         "visualizationSuggestions"
       ]
+    },
+     "Bank": {
+      "title": "Bank",
+      "description": "Represents a bank and its loan products.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "logoUrl": { "type": "string", "format": "uri" },
+        "bankCategory": { "type": "string" },
+        "loanProducts": {
+          "type": "array",
+          "items": { "$ref": "#/entities/BankLoanProduct" }
+        }
+      },
+       "required": ["name", "bankCategory", "loanProducts"]
+    },
+    "BankLoanProduct": {
+        "title": "BankLoanProduct",
+        "description": "A specific loan product offered by a bank.",
+        "type": "object",
+        "properties": {
+            "loanTypeId": { "type": "string" },
+            "interestRate": { "type": "number" },
+            "rateType": { "type": "string" },
+            "processingFee": { "type": "number" }
+        },
+        "required": ["loanTypeId", "interestRate", "rateType", "processingFee"]
     }
   },
   "auth": {
@@ -173,6 +201,22 @@
             {
               "name": "dashboardId",
               "description": "The unique identifier of the dashboard configuration."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/banks/{bankId}",
+        "definition": {
+          "entityName": "Bank",
+          "schema": {
+            "$ref": "#/entities/Bank"
+          },
+          "description": "Stores all bank data, including their loan products. This collection is globally readable by authenticated users.",
+          "params": [
+            {
+              "name": "bankId",
+              "description": "The unique identifier for the bank (e.g., 'sbi')."
             }
           ]
         }
