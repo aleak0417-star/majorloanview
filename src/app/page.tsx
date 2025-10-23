@@ -1,19 +1,18 @@
-
 // src/app/page.tsx
 "use client";
 
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import React, { useState, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
-import type { FilteredBankLoanProduct, Bank } from '@/types';
+import type { FilteredBankLoanProduct, Bank, BankLoanProduct } from '@/types';
 import { CollapsibleControls } from '@/components/dashboard/CollapsibleControls';
 import { BankShowcase } from '@/components/dashboard/BankShowcase';
 import { Building, Loader2, Download } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { LoanProductsTable } from '@/components/dashboard/LoanProductsTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
-import { collection } from 'firebase/firestore';
+import { collection, query, where, QueryConstraint } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { useAuthState } from 'react-firebase-hooks/auth';
@@ -25,20 +24,12 @@ import { RecentApplications } from '@/components/dashboard/RecentApplications';
 import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
 import { LoanTypesSummary } from '@/components/dashboard/LoanTypesSummary';
 
-
 export default function DashboardPage() {
   const i18n = useI18n();
   const { t } = i18n;
   const router = useRouter();
   const db = useFirestore();
-  const [user, userLoading, userError] = useAuthState(auth);
-  
-  const banksCollectionRef = useMemoFirebase(() => {
-    if (!db) return null;
-    return collection(db, 'banks');
-  }, [db]);
-
-  const { data: banksData, isLoading: banksLoading, error: banksError } = useCollection<Bank>(banksCollectionRef);
+  const [user, userLoading] = useAuthState(auth);
 
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedBank, setSelectedBank] = useState('all');
@@ -47,58 +38,85 @@ export default function DashboardPage() {
   const [minRate, setMinRate] = useState('');
   const [maxRate, setMaxRate] = useState('');
   
-  const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
-    if (!banksData) return [];
-    return banksData.flatMap(bank => 
-      (bank.loanProducts || []).map(product => {
-        const loanTypeDetails = LOAN_TYPES.find(lt => lt.id === product.loanTypeId);
-        return {
-          ...product,
-          bankId: bank.id,
-          bankName: bank.name,
-          bankLogoUrl: bank.logoUrl,
-          bankCategory: bank.bankCategory,
-          loanTypeNameKey: loanTypeDetails?.nameKey || product.loanTypeId,
-          loanTypeDescriptionKey: loanTypeDetails?.descriptionKey || '',
-          loanTypeIcon: loanTypeDetails?.icon,
-          minTenure: loanTypeDetails?.minTenure || 0,
-          maxTenure: loanTypeDetails?.maxTenure || 0,
-          maxAmount: loanTypeDetails?.maxAmount || 0,
-          processingFee: product.processingFee || 0,
-        };
-      })
-    );
-  }, [banksData]);
+  const banksQuery = useMemoFirebase(() => {
+    if (!db) return null;
+    return collection(db, 'banks');
+  }, [db]);
 
-  const filteredLoanProducts = useMemo(() => {
-    return allBankLoanProducts.filter(product => {
+  const { data: banksData, isLoading: banksLoading, error: banksError } = useCollection<Bank>(banksQuery);
+
+  const productsQuery = useMemoFirebase(() => {
+    if (!db) return null;
+    const constraints: QueryConstraint[] = [];
+    if (selectedBank !== 'all') {
+      constraints.push(where('bankId', '==', selectedBank));
+    }
+    if (selectedLoanType !== 'all') {
+      constraints.push(where('loanTypeId', '==', selectedLoanType));
+    }
+    if (selectedBankCategory !== 'all') {
+        constraints.push(where('bankCategory', '==', selectedBankCategory));
+    }
+    if (minRate) {
+        constraints.push(where('interestRate', '>=', parseFloat(minRate)));
+    }
+    if (maxRate) {
+        constraints.push(where('interestRate', '<=', parseFloat(maxRate)));
+    }
+    
+    return query(collection(db, 'loanProducts'), ...constraints);
+  }, [db, selectedBank, selectedLoanType, selectedBankCategory, minRate, maxRate]);
+
+  const { data: rawProductsData, isLoading: productsLoading } = useCollection<BankLoanProduct & { bankId: string, bankName: string, bankCategory: string }>(productsQuery);
+
+  const filteredLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
+    if (!rawProductsData || !banksData) return [];
+    
+    const bankMap = new Map(banksData.map(b => [b.id, b]));
+
+    const mappedProducts = rawProductsData.map(product => {
+      const bank = bankMap.get(product.bankId);
+      const loanTypeDetails = LOAN_TYPES.find(lt => lt.id === product.loanTypeId);
+      return {
+        ...product,
+        bankName: bank?.name || product.bankName,
+        bankLogoUrl: bank?.logoUrl,
+        bankCategory: bank?.bankCategory || product.bankCategory,
+        loanTypeNameKey: loanTypeDetails?.nameKey || product.loanTypeId,
+        loanTypeDescriptionKey: loanTypeDetails?.descriptionKey || '',
+        loanTypeIcon: loanTypeDetails?.icon,
+        minTenure: loanTypeDetails?.minTenure || 0,
+        maxTenure: loanTypeDetails?.maxTenure || 0,
+        maxAmount: loanTypeDetails?.maxAmount || 0,
+        processingFee: product.processingFee || 0,
+      };
+    });
+
+    if (searchTerm === '') return mappedProducts;
+
+    return mappedProducts.filter(product => {
       const bankNameMatch = product.bankName.toLowerCase().includes(searchTerm.toLowerCase());
       const loanTypeNameMatch = t(product.loanTypeNameKey).toLowerCase().includes(searchTerm.toLowerCase());
-      const searchMatch = searchTerm === '' || bankNameMatch || loanTypeNameMatch;
-
-      const bankFilterMatch = selectedBank === 'all' || product.bankId === selectedBank;
-      const loanTypeFilterMatch = selectedLoanType === 'all' || product.loanTypeId === selectedLoanType;
-      const bankCategoryFilterMatch = selectedBankCategory === 'all' || product.bankCategory === selectedBankCategory;
-      
-      const minRateFilter = minRate === '' || product.interestRate >= parseFloat(minRate);
-      const maxRateFilter = maxRate === '' || product.interestRate <= parseFloat(maxRate);
-
-      return searchMatch && bankFilterMatch && loanTypeFilterMatch && bankCategoryFilterMatch && minRateFilter && maxRateFilter;
+      return bankNameMatch || loanTypeNameMatch;
     });
-  }, [allBankLoanProducts, searchTerm, selectedBank, selectedLoanType, selectedBankCategory, minRate, maxRate, t]);
+
+  }, [rawProductsData, banksData, searchTerm, t]);
 
   const handleDownloadCsv = useCallback(() => {
     const filename = t('appName') + '_' + t('dashboard.bankLoanRates.title');
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
 
-   useEffect(() => {
+   React.useEffect(() => {
     if (!userLoading && !user) {
       router.push('/login');
     }
   }, [user, userLoading, router]);
 
-  if (userLoading || banksLoading || !banksData) {
+  const isLoading = userLoading || banksLoading || productsLoading;
+  const error = banksError;
+
+  if (isLoading) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -107,8 +125,7 @@ export default function DashboardPage() {
     );
   }
   
-  if (banksError || userError) {
-    const error = banksError || userError;
+  if (error) {
     return (
        <div className="flex items-center justify-center min-h-[calc(100vh-200px)] p-4">
         <Card className="w-full max-w-lg shadow-xl border-destructive">
@@ -178,7 +195,7 @@ export default function DashboardPage() {
           onMaxRateChange={setMaxRate}
       />
       
-      <BankShowcase banks={banksData} />
+      <BankShowcase banks={banksData || []} />
       
       <LoanProductsTable loanProducts={filteredLoanProducts} />
       
