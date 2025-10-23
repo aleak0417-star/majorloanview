@@ -56,7 +56,7 @@ export interface LoanType {
   minTenure: number; // In months
   maxTenure: number; // In months
   maxAmount: number; // In INR
-  typicalProcessingFeeKey?: string; // Translation key for processing fee info
+  processingFee: number;
 }
 
 export interface LoanApplicationFormState {
@@ -132,9 +132,6 @@ export interface DetailedApplicationData {
   govSchemes: {
     eligibleSchemes: string;
   };
-  verification: {
-    borrowerSignature: string;
-  };
   submissionDate: string;
   status: 'pending' | 'approved' | 'rejected';
 }
@@ -144,6 +141,7 @@ export interface BankLoanProduct {
   loanTypeId: LoanTypeId; 
   interestRate: number; // Bank-specific interest rate
   rateType: RateType;
+  processingFee: number; // In INR
 }
 
 export interface Bank {
@@ -165,7 +163,6 @@ export interface FilteredBankLoanProduct extends BankLoanProduct {
   minTenure: number;
   maxTenure: number;
   maxAmount: number;
-  typicalProcessingFeeKey?: string;
 }
 
 export interface KeyRateStat {

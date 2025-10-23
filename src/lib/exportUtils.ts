@@ -36,18 +36,18 @@ export function exportDataToCsv(
     bankName: t('dashboard.bankLoanRates.bankName'),
     loanTypeNameKey: t('dashboard.bankLoanRates.loanType'), // This will be the key, map to translated name below
     interestRate: t('dashboard.bankLoanRates.interestRate'),
-    minTenure: t('compareLoans.maxTenure'), // Assuming Max Tenure refers to general tenure info
+    maxTenure: t('compareLoans.maxTenure'), // Assuming Max Tenure refers to general tenure info
     maxAmount: t('compareLoans.maxAmount'),
-    typicalProcessingFeeKey: t('dashboard.bankLoanRates.tooltip.processingFee').split(':')[0].trim() // "Processing Fee"
+    processingFee: t('dashboard.bankLoanRates.tooltip.processingFee').split(':')[0].trim() // "Processing Fee"
   };
   
   const processedData = data.map(item => ({
     bankName: item.bankName,
     loanTypeNameKey: t(item.loanTypeNameKey), // Translate loan type name
     interestRate: formatNumber(item.interestRate, {minimumFractionDigits: 2, maximumFractionDigits: 2}),
-    minTenure: `${item.minTenure} - ${item.maxTenure}`, // Combine tenure
+    maxTenure: `${item.maxTenure}`, // tenure in months
     maxAmount: formatNumber(item.maxAmount, {style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 0 }),
-    typicalProcessingFeeKey: item.typicalProcessingFeeKey ? t(item.typicalProcessingFeeKey) : t('N/A')
+    processingFee: formatNumber(item.processingFee, {style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 0 })
   }));
 
 

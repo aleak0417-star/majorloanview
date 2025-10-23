@@ -1,6 +1,5 @@
-
 import type { Language, NavItem, LoanMetric, LoanType, Bank, LoanTypeId, RateType, BankCategory } from '@/types';
-import { Home, User, GraduationCap, Car, Landmark, Percent, FileText, GitCompareArrows, HandCoins, FileDown, BadgeIndianRupee, Briefcase, Gem, Building, FileEdit, Calculator, Archive, Sparkles } from 'lucide-react';
+import { Home, User, GraduationCap, Car, Landmark, Percent, FileText, GitCompareArrows, HandCoins, FileDown, BadgeIndianRupee, Briefcase, Gem, Building, FileEdit, Archive, Sparkles } from 'lucide-react';
 
 export const APP_NAME_KEY = "appName";
 
@@ -61,7 +60,7 @@ export const LOAN_TYPES: LoanType[] = [
     minTenure: 60, 
     maxTenure: 360, 
     maxAmount: 7500000,
-    typicalProcessingFeeKey: 'loanTypes.home.processingFee'
+    processingFee: 5000
   },
   { 
     id: 'personal', 
@@ -73,7 +72,7 @@ export const LOAN_TYPES: LoanType[] = [
     minTenure: 12, 
     maxTenure: 60, 
     maxAmount: 1000000,
-    typicalProcessingFeeKey: 'loanTypes.personal.processingFee'
+    processingFee: 2000
   },
   { 
     id: 'education', 
@@ -85,7 +84,7 @@ export const LOAN_TYPES: LoanType[] = [
     minTenure: 24, 
     maxTenure: 180, 
     maxAmount: 4000000,
-    typicalProcessingFeeKey: 'loanTypes.education.processingFee'
+    processingFee: 1000
   },
   { 
     id: 'vehicle', 
@@ -97,7 +96,7 @@ export const LOAN_TYPES: LoanType[] = [
     minTenure: 12, 
     maxTenure: 84, 
     maxAmount: 2000000,
-    typicalProcessingFeeKey: 'loanTypes.vehicle.processingFee'
+    processingFee: 1500
   },
   {
     id: 'business',
@@ -109,7 +108,7 @@ export const LOAN_TYPES: LoanType[] = [
     minTenure: 12,
     maxTenure: 120,
     maxAmount: 10000000, // 1 Crore INR
-    typicalProcessingFeeKey: 'loanTypes.business.processingFee'
+    processingFee: 10000
   },
   {
     id: 'gold',
@@ -121,7 +120,7 @@ export const LOAN_TYPES: LoanType[] = [
     minTenure: 6,
     maxTenure: 36,
     maxAmount: 5000000, // 50 Lakh INR
-    typicalProcessingFeeKey: 'loanTypes.gold.processingFee'
+    processingFee: 5500
   }
 ];
 
@@ -132,12 +131,12 @@ export const BANKS_DATA: Bank[] = [
     logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Public Sector',
     loanProducts: [
-      { loanTypeId: 'home', interestRate: 8.60, rateType: 'floating' },
-      { loanTypeId: 'personal', interestRate: 11.15, rateType: 'fixed' },
-      { loanTypeId: 'vehicle', interestRate: 8.85, rateType: 'fixed' },
-      { loanTypeId: 'education', interestRate: 9.20, rateType: 'fixed' },
-      { loanTypeId: 'business', interestRate: 12.00, rateType: 'floating' },
-      { loanTypeId: 'gold', interestRate: 7.50, rateType: 'fixed' },
+      { loanTypeId: 'home', interestRate: 8.60, rateType: 'floating', processingFee: 6000 },
+      { loanTypeId: 'personal', interestRate: 11.15, rateType: 'fixed', processingFee: 2500 },
+      { loanTypeId: 'vehicle', interestRate: 8.85, rateType: 'fixed', processingFee: 1800 },
+      { loanTypeId: 'education', interestRate: 9.20, rateType: 'fixed', processingFee: 1000 },
+      { loanTypeId: 'business', interestRate: 12.00, rateType: 'floating', processingFee: 10000 },
+      { loanTypeId: 'gold', interestRate: 7.50, rateType: 'fixed', processingFee: 5500 },
     ]
   },
   {
@@ -146,11 +145,11 @@ export const BANKS_DATA: Bank[] = [
     logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Private Sector',
     loanProducts: [
-      { loanTypeId: 'home', interestRate: 8.70, rateType: 'floating' },
-      { loanTypeId: 'personal', interestRate: 10.50, rateType: 'fixed' },
-      { loanTypeId: 'vehicle', interestRate: 9.40, rateType: 'fixed' },
-      { loanTypeId: 'business', interestRate: 11.50, rateType: 'floating' },
-      { loanTypeId: 'gold', interestRate: 9.00, rateType: 'fixed' },
+      { loanTypeId: 'home', interestRate: 8.70, rateType: 'floating', processingFee: 6000 },
+      { loanTypeId: 'personal', interestRate: 10.50, rateType: 'fixed', processingFee: 2500 },
+      { loanTypeId: 'vehicle', interestRate: 9.40, rateType: 'fixed', processingFee: 1800 },
+      { loanTypeId: 'business', interestRate: 11.50, rateType: 'floating', processingFee: 10000 },
+      { loanTypeId: 'gold', interestRate: 9.00, rateType: 'fixed', processingFee: 5500 },
     ]
   },
   {
@@ -159,12 +158,12 @@ export const BANKS_DATA: Bank[] = [
     logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Private Sector',
     loanProducts: [
-      { loanTypeId: 'home', interestRate: 8.75, rateType: 'floating' },
-      { loanTypeId: 'personal', interestRate: 10.75, rateType: 'fixed' },
-      { loanTypeId: 'vehicle', interestRate: 9.00, rateType: 'fixed' },
-      { loanTypeId: 'education', interestRate: 9.50, rateType: 'fixed' },
-      { loanTypeId: 'business', interestRate: 12.25, rateType: 'floating' },
-      { loanTypeId: 'gold', interestRate: 8.00, rateType: 'fixed' },
+      { loanTypeId: 'home', interestRate: 8.75, rateType: 'floating', processingFee: 6000 },
+      { loanTypeId: 'personal', interestRate: 10.75, rateType: 'fixed', processingFee: 2500 },
+      { loanTypeId: 'vehicle', interestRate: 9.00, rateType: 'fixed', processingFee: 1800 },
+      { loanTypeId: 'education', interestRate: 9.50, rateType: 'fixed', processingFee: 1000 },
+      { loanTypeId: 'business', interestRate: 12.25, rateType: 'floating', processingFee: 10000 },
+      { loanTypeId: 'gold', interestRate: 8.00, rateType: 'fixed', processingFee: 5500 },
     ]
   },
   {
@@ -173,10 +172,10 @@ export const BANKS_DATA: Bank[] = [
     logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Private Sector',
     loanProducts: [
-      { loanTypeId: 'home', interestRate: 8.80, rateType: 'floating' },
-      { loanTypeId: 'personal', interestRate: 10.99, rateType: 'fixed' },
-      { loanTypeId: 'vehicle', interestRate: 9.20, rateType: 'fixed' },
-      { loanTypeId: 'business', interestRate: 11.75, rateType: 'floating' },
+      { loanTypeId: 'home', interestRate: 8.80, rateType: 'floating', processingFee: 6000 },
+      { loanTypeId: 'personal', interestRate: 10.99, rateType: 'fixed', processingFee: 2500 },
+      { loanTypeId: 'vehicle', interestRate: 9.20, rateType: 'fixed', processingFee: 1800 },
+      { loanTypeId: 'business', interestRate: 11.75, rateType: 'floating', processingFee: 10000 },
     ]
   },
   {
@@ -185,11 +184,11 @@ export const BANKS_DATA: Bank[] = [
     logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Public Sector',
     loanProducts: [
-      { loanTypeId: 'home', interestRate: 8.50, rateType: 'floating' },
-      { loanTypeId: 'personal', interestRate: 11.80, rateType: 'fixed' },
-      { loanTypeId: 'education', interestRate: 8.90, rateType: 'fixed' },
-      { loanTypeId: 'business', interestRate: 12.50, rateType: 'floating' },
-      { loanTypeId: 'gold', interestRate: 7.75, rateType: 'fixed' },
+      { loanTypeId: 'home', interestRate: 8.50, rateType: 'floating', processingFee: 5000 },
+      { loanTypeId: 'personal', interestRate: 11.80, rateType: 'fixed', processingFee: 2000 },
+      { loanTypeId: 'education', interestRate: 8.90, rateType: 'fixed', processingFee: 1000 },
+      { loanTypeId: 'business', interestRate: 12.50, rateType: 'floating', processingFee: 10000 },
+      { loanTypeId: 'gold', interestRate: 7.75, rateType: 'fixed', processingFee: 5500 },
     ]
   },
   {
@@ -198,11 +197,11 @@ export const BANKS_DATA: Bank[] = [
     logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Private Sector',
     loanProducts: [
-      { loanTypeId: 'home', interestRate: 8.70, rateType: 'floating' },
-      { loanTypeId: 'personal', interestRate: 10.99, rateType: 'fixed' },
-      { loanTypeId: 'vehicle', interestRate: 9.50, rateType: 'fixed' },
-      { loanTypeId: 'business', interestRate: 11.90, rateType: 'floating' },
-      { loanTypeId: 'gold', interestRate: 8.25, rateType: 'fixed' },
+      { loanTypeId: 'home', interestRate: 8.70, rateType: 'floating', processingFee: 6000 },
+      { loanTypeId: 'personal', interestRate: 10.99, rateType: 'fixed', processingFee: 2500 },
+      { loanTypeId: 'vehicle', interestRate: 9.50, rateType: 'fixed', processingFee: 1800 },
+      { loanTypeId: 'business', interestRate: 11.90, rateType: 'floating', processingFee: 10000 },
+      { loanTypeId: 'gold', interestRate: 8.25, rateType: 'fixed', processingFee: 5500 },
     ]
   },
   {
@@ -211,11 +210,11 @@ export const BANKS_DATA: Bank[] = [
     logoUrl: 'https://placehold.co/40x40.png',
     bankCategory: 'Public Sector',
     loanProducts: [
-      { loanTypeId: 'home', interestRate: 8.40, rateType: 'floating' },
-      { loanTypeId: 'personal', interestRate: 11.50, rateType: 'fixed' },
-      { loanTypeId: 'vehicle', interestRate: 8.75, rateType: 'fixed' },
-      { loanTypeId: 'education', interestRate: 9.15, rateType: 'fixed' },
-      { loanTypeId: 'gold', interestRate: 7.85, rateType: 'fixed' },
+      { loanTypeId: 'home', interestRate: 8.40, rateType: 'floating', processingFee: 5000 },
+      { loanTypeId: 'personal', interestRate: 11.50, rateType: 'fixed', processingFee: 2000 },
+      { loanTypeId: 'vehicle', interestRate: 8.75, rateType: 'fixed', processingFee: 1500 },
+      { loanTypeId: 'education', interestRate: 9.15, rateType: 'fixed', processingFee: 1000 },
+      { loanTypeId: 'gold', interestRate: 7.85, rateType: 'fixed', processingFee: 5500 },
     ]
   }
 ];
