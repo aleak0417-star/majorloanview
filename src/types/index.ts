@@ -99,7 +99,6 @@ export interface DetailedApplicationData {
     permanentAddress: string;
     phone: string;
     email: string;
-    photo: string;
     idNumber: string;
   };
   employmentIncome: {
@@ -107,7 +106,6 @@ export interface DetailedApplicationData {
     employerName: string;
     monthlyIncome: string;
     additionalIncome: string;
-    proofOfIncome: string;
   };
   financialPosition: {
     assets: string;
@@ -119,7 +117,6 @@ export interface DetailedApplicationData {
     accountNumber: string;
     accountType: string;
     avgBalance: string;
-    statementAttached: string;
   };
   loanRequirement: {
     purpose: string;
@@ -137,8 +134,6 @@ export interface DetailedApplicationData {
   };
   verification: {
     borrowerSignature: string;
-    communityVerification: string;
-    bankOfficerVerification: string;
   };
   submissionDate: string;
   status: 'pending' | 'approved' | 'rejected';

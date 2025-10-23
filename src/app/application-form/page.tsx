@@ -51,16 +51,16 @@ export default function ApplicationFormPage() {
 
   const initialFormState: Omit<DetailedApplicationData, 'submissionDate' | 'status' | 'applicationType'> = {
     personalDetails: {
-      fullName: '', fatherHusbandName: '', dob: '', gender: '', maritalStatus: '', currentAddress: '', permanentAddress: '', phone: '', email: '', photo: '', idNumber: ''
+      fullName: '', fatherHusbandName: '', dob: '', gender: '', maritalStatus: '', currentAddress: '', permanentAddress: '', phone: '', email: '', idNumber: ''
     },
     employmentIncome: {
-      occupation: '', employerName: '', monthlyIncome: '', additionalIncome: '', proofOfIncome: ''
+      occupation: '', employerName: '', monthlyIncome: '', additionalIncome: ''
     },
     financialPosition: {
       assets: '', liabilities: '', netWorth: ''
     },
     bankDetails: {
-      bankNameBranch: '', accountNumber: '', accountType: '', avgBalance: '', statementAttached: ''
+      bankNameBranch: '', accountNumber: '', accountType: '', avgBalance: ''
     },
     loanRequirement: {
       purpose: '', amount: '', repaymentPeriod: '', loanType: ''
@@ -72,7 +72,7 @@ export default function ApplicationFormPage() {
       eligibleSchemes: ''
     },
     verification: {
-      borrowerSignature: '', communityVerification: '', bankOfficerVerification: ''
+      borrowerSignature: '',
     },
   };
 
@@ -168,7 +168,10 @@ export default function ApplicationFormPage() {
               <FormField label="applicationForm.sections.personalDetails.permanentAddress" id="permanentAddress" component="textarea" value={formData.personalDetails.permanentAddress} onChange={handleChange('personalDetails', 'permanentAddress')} />
               <FormField label="applicationForm.sections.personalDetails.phone" id="phone" value={formData.personalDetails.phone} onChange={handleChange('personalDetails', 'phone')} />
               <FormField label="applicationForm.sections.personalDetails.email" id="email" value={formData.personalDetails.email} onChange={handleChange('personalDetails', 'email')} />
-              <FormField label="applicationForm.sections.personalDetails.photo" id="photo" value={formData.personalDetails.photo} onChange={handleChange('personalDetails', 'photo')} />
+              <div className="space-y-1">
+                <Label htmlFor="photo" className="text-sm font-medium">{t("applicationForm.sections.personalDetails.photo")}</Label>
+                <div id="photo" className="h-10 w-full rounded-md border border-input bg-background/50 px-3 py-2 text-sm"></div>
+              </div>
               <FormField label="applicationForm.sections.personalDetails.idNumber" id="idNumber" value={formData.personalDetails.idNumber} onChange={handleChange('personalDetails', 'idNumber')} />
             </FormSection>
 
@@ -177,7 +180,6 @@ export default function ApplicationFormPage() {
               <FormField label="applicationForm.sections.employmentIncome.employerName" id="employerName" value={formData.employmentIncome.employerName} onChange={handleChange('employmentIncome', 'employerName')} />
               <FormField label="applicationForm.sections.employmentIncome.monthlyIncome" id="monthlyIncome" value={formData.employmentIncome.monthlyIncome} onChange={handleChange('employmentIncome', 'monthlyIncome')} />
               <FormField label="applicationForm.sections.employmentIncome.additionalIncome" id="additionalIncome" value={formData.employmentIncome.additionalIncome} onChange={handleChange('employmentIncome', 'additionalIncome')} />
-              <FormField label="applicationForm.sections.employmentIncome.proofOfIncome" id="proofOfIncome" value={formData.employmentIncome.proofOfIncome} onChange={handleChange('employmentIncome', 'proofOfIncome')} />
             </FormSection>
 
             <FormSection title={t('applicationForm.sections.financialPosition.title')}>
@@ -191,7 +193,6 @@ export default function ApplicationFormPage() {
               <FormField label="applicationForm.sections.bankDetails.accountNumber" id="accountNumber" value={formData.bankDetails.accountNumber} onChange={handleChange('bankDetails', 'accountNumber')} />
               <FormField label="applicationForm.sections.bankDetails.accountType" id="accountType" value={formData.bankDetails.accountType} onChange={handleChange('bankDetails', 'accountType')} />
               <FormField label="applicationForm.sections.bankDetails.avgBalance" id="avgBalance" value={formData.bankDetails.avgBalance} onChange={handleChange('bankDetails', 'avgBalance')} />
-              <FormField label="applicationForm.sections.bankDetails.statementAttached" id="statementAttached" value={formData.bankDetails.statementAttached} onChange={handleChange('bankDetails', 'statementAttached')} />
             </FormSection>
 
             <FormSection title={t('applicationForm.sections.loanRequirement.title')}>
@@ -213,9 +214,7 @@ export default function ApplicationFormPage() {
 
              <FormSection title={t('applicationForm.sections.verification.title')}>
                <FormField label="applicationForm.sections.verification.borrowerSignature" id="borrowerSignature" value={formData.verification.borrowerSignature} onChange={handleChange('verification', 'borrowerSignature')} />
-               <FormField label="applicationForm.sections.verification.communityVerification" id="communityVerification" value={formData.verification.communityVerification} onChange={handleChange('verification', 'communityVerification')} />
-               <FormField label="applicationForm.sections.verification.bankOfficerVerification" id="bankOfficerVerification" value={formData.verification.bankOfficerVerification} onChange={handleChange('verification', 'bankOfficerVerification')} />
-            </FormSection>
+             </FormSection>
 
             <div className="flex justify-end pt-6 border-t">
                <Button type="submit" size="lg" disabled={isSubmitting}>

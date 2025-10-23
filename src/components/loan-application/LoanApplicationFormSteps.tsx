@@ -3,7 +3,6 @@
 
 import type { Control } from "react-hook-form";
 import type { LoanApplicationFormState } from "@/types";
-import { useI18n } from "@/hooks/useI18n";
 import { LOAN_TYPES } from "@/constants/appConstants";
 import {
   FormControl,
@@ -20,7 +19,6 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { UploadCloud } from "lucide-react";
 
 type StepProps = {
   control: Control<LoanApplicationFormState & { loanType: string }>;
