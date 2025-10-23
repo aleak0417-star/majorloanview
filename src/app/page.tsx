@@ -31,6 +31,8 @@ export default function DashboardPage() {
   const router = useRouter();
   const db = useFirestore();
   const [user, userLoading, userError] = useAuthState(auth);
+  const [isClient, setIsClient] = useState(false);
+
 
   const banksCollectionRef = useMemoFirebase(() => {
     // Important: Only create the query if both db and user are available.
@@ -50,6 +52,7 @@ export default function DashboardPage() {
   const loading = userLoading || banksLoading;
 
   useEffect(() => {
+    setIsClient(true);
     if (!userLoading && !user) {
       router.push('/login');
     }
@@ -100,7 +103,7 @@ export default function DashboardPage() {
     exportDataToCsv(filteredLoanProducts, filename.replace(/\s+/g, '_'), i18n);
   }, [filteredLoanProducts, t, i18n]);
 
-  if (loading || !user) {
+  if (!isClient || loading || !user) {
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
