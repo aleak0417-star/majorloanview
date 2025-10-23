@@ -2,7 +2,7 @@
 // src/app/page.tsx
 "use client";
 
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { useI18n } from '@/hooks/useI18n';
 import { LOAN_TYPES } from '@/constants/appConstants';
@@ -10,11 +10,11 @@ import type { FilteredBankLoanProduct, Bank } from '@/types';
 import { CollapsibleControls } from '@/components/dashboard/CollapsibleControls';
 import { KeyRateStats } from '@/components/dashboard/KeyRateStats';
 import { BankRatesComparisonChart } from '@/components/dashboard/BankRatesComparisonChart';
-import { Building, Loader2, Download, AlertTriangle } from 'lucide-react';
+import { Building, Loader2, Download, AlertTriangle, Sparkles, Banknote } from 'lucide-react';
 import { LoanInterestRatesChart } from '@/components/dashboard/LoanInterestRatesChart';
 import { BankLoanRatesTable } from '@/components/dashboard/BankLoanRatesTable';
 import { exportDataToCsv } from '@/lib/exportUtils';
-import { collection, Query } from 'firebase/firestore';
+import { collection } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { useFirestore, useCollection, useMemoFirebase } from '@/firebase';
 import { useAuthState } from 'react-firebase-hooks/auth';
@@ -23,6 +23,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { AiLoanAdvisor } from '@/components/dashboard/AiLoanAdvisor';
 import { RecentApplications } from '@/components/dashboard/RecentApplications';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
 
 export default function DashboardPage() {
   const i18n = useI18n();
@@ -32,10 +34,9 @@ export default function DashboardPage() {
   const [user, userLoading, userError] = useAuthState(auth);
   
   const banksCollectionRef = useMemoFirebase(() => {
-    // Important: Only create the query if both db and user are available.
-    if (!db || !user) return null;
+    if (!db) return null;
     return collection(db, 'banks');
-  }, [db, user]);
+  }, [db]);
 
   const { data: banksData, isLoading: banksLoading, error: banksError } = useCollection<Bank>(banksCollectionRef);
 
@@ -46,12 +47,6 @@ export default function DashboardPage() {
   const [minRate, setMinRate] = useState('');
   const [maxRate, setMaxRate] = useState('');
   
-  useEffect(() => {
-    if (!userLoading && !user) {
-      router.push('/login');
-    }
-  }, [user, userLoading, router]);
-
   const allBankLoanProducts = useMemo((): FilteredBankLoanProduct[] => {
     if (!banksData) return [];
     return banksData.flatMap(bank => 
@@ -132,9 +127,9 @@ export default function DashboardPage() {
                     <p>
                         1. Go to the Firestore Rules tab in your Firebase Console.
                         <br />
-                        2. Ensure your rules allow authenticated users to `read` the `banks` collection.
+                        2. Ensure your rules allow authenticated users to `read` collections.
                         <br />
-                        3. A sample rule could be: `match /banks/{bankId} {'{ allow read: if request.auth != null; }'}`
+                        3. A sample rule could be: `match /{'databases/{database}/documents'} {'{ match /{document=**} { allow read: if request.auth != null; } }'}`
                     </p>
                 </div>
             </CardContent>
@@ -143,8 +138,8 @@ export default function DashboardPage() {
     )
   }
   
-  if (!user) {
-    // This can briefly appear while the redirection is happening.
+  if (!user && !userLoading) {
+    router.push('/login');
     return (
       <div className="flex items-center justify-center h-[calc(100vh-200px)]">
         <Loader2 className="h-12 w-12 animate-spin text-primary" />
@@ -161,42 +156,56 @@ export default function DashboardPage() {
             {t('dashboard.title')}
           </h1>
         </div>
-         <Button onClick={handleDownloadCsv} variant="outline" disabled={filteredLoanProducts.length === 0}>
-            <Download className="mr-2 h-4 w-4" />
-            {t('dashboard.bankLoanRates.downloadCsv')}
-          </Button>
       </div>
-
-      <CollapsibleControls
-        banks={banksData || []}
-        loanTypes={LOAN_TYPES}
-        searchTerm={searchTerm}
-        onSearchTermChange={setSearchTerm}
-        selectedBank={selectedBank}
-        onSelectedBankChange={setSelectedBank}
-        selectedLoanType={selectedLoanType}
-        onSelectedLoanTypeChange={setSelectedLoanType}
-        selectedBankCategory={selectedBankCategory}
-        onSelectedBankCategoryChange={setSelectedBankCategory}
-        minRate={minRate}
-        onMinRateChange={setMinRate}
-        maxRate={maxRate}
-        onMaxRateChange={setMaxRate}
-      />
       
-      <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
-      
-      <BankLoanRatesTable banksLoanProducts={filteredLoanProducts} />
-      
-      <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-3">
-         <AiLoanAdvisor />
-         <BankRatesComparisonChart filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
-         <RecentApplications />
-      </section>
-
-      <section>
-        <LoanInterestRatesChart />
-      </section>
+      <Tabs defaultValue="offerings" className="w-full">
+        <TabsList className="grid w-full grid-cols-2">
+          <TabsTrigger value="offerings">
+            <Banknote className="mr-2 h-4 w-4" />
+            {t('dashboard.tabs.loanOfferings')}
+          </TabsTrigger>
+          <TabsTrigger value="ai-advisor">
+            <Sparkles className="mr-2 h-4 w-4" />
+            {t('dashboard.tabs.aiLoanAdvisor')}
+          </TabsTrigger>
+        </TabsList>
+        <TabsContent value="offerings" className="mt-6 space-y-6">
+            <div className="flex justify-end">
+              <Button onClick={handleDownloadCsv} variant="outline" disabled={filteredLoanProducts.length === 0}>
+                  <Download className="mr-2 h-4 w-4" />
+                  {t('dashboard.bankLoanRates.downloadCsv')}
+              </Button>
+            </div>
+            <CollapsibleControls
+                banks={banksData || []}
+                loanTypes={LOAN_TYPES}
+                searchTerm={searchTerm}
+                onSearchTermChange={setSearchTerm}
+                selectedBank={selectedBank}
+                onSelectedBankChange={setSelectedBank}
+                selectedLoanType={selectedLoanType}
+                onSelectedLoanTypeChange={setSelectedLoanType}
+                selectedBankCategory={selectedBankCategory}
+                onSelectedBankCategoryChange={setSelectedBankCategory}
+                minRate={minRate}
+                onMinRateChange={setMinRate}
+                maxRate={maxRate}
+                onMaxRateChange={setMaxRate}
+            />
+            <KeyRateStats filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
+            <BankLoanRatesTable banksLoanProducts={filteredLoanProducts} />
+            <section className="grid gap-6 md:grid-cols-1 lg:grid-cols-2">
+                <BankRatesComparisonChart filteredLoanProducts={filteredLoanProducts} allLoanTypes={LOAN_TYPES} />
+                <RecentApplications />
+            </section>
+            <section>
+                <LoanInterestRatesChart />
+            </section>
+        </TabsContent>
+        <TabsContent value="ai-advisor" className="mt-6">
+            <AiLoanAdvisor />
+        </TabsContent>
+      </Tabs>
     </div>
   );
 }

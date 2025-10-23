@@ -18,7 +18,7 @@ interface BankRatesComparisonChartProps {
 
 export const BankRatesComparisonChart: FC<BankRatesComparisonChartProps> = ({ filteredLoanProducts, allLoanTypes }) => {
   const { t, formatNumber } = useI18n();
-  const [selectedLoanTypeId, setSelectedLoanTypeId] = useState<LoanTypeId | 'all'>('all');
+  const [selectedLoanTypeId, setSelectedLoanTypeId] = useState<LoanTypeId | 'all'>('home');
 
   const availableLoanTypesInProducts = useMemo(() => {
     const uniqueLoanTypeIds = new Set(filteredLoanProducts.map(p => p.loanTypeId));
@@ -27,7 +27,17 @@ export const BankRatesComparisonChart: FC<BankRatesComparisonChartProps> = ({ fi
 
   const chartData = useMemo(() => {
     if (selectedLoanTypeId === 'all' || !availableLoanTypesInProducts.find(lt => lt.id === selectedLoanTypeId)) {
-      return [];
+      // Find the first available loan type and use it as default if the selected one is not available
+      const firstAvailable = availableLoanTypesInProducts[0]?.id;
+      if (!firstAvailable) return [];
+      
+      return filteredLoanProducts
+        .filter(product => product.loanTypeId === firstAvailable)
+        .map(product => ({
+          bankName: product.bankName,
+          interestRate: product.interestRate,
+        }))
+        .sort((a,b) => a.interestRate - b.interestRate);
     }
     
     return filteredLoanProducts
@@ -47,7 +57,7 @@ export const BankRatesComparisonChart: FC<BankRatesComparisonChartProps> = ({ fi
   } satisfies ChartConfig;
 
   return (
-    <Card className="shadow-xl">
+    <Card className="shadow-lg h-full">
       <CardHeader>
         <div className="flex items-center gap-2">
           <BarChart3 className="h-6 w-6 text-primary" />
@@ -64,12 +74,11 @@ export const BankRatesComparisonChart: FC<BankRatesComparisonChartProps> = ({ fi
             <SelectValue placeholder={t('dashboard.bankRatesComparisonChart.selectLoanTypePlaceholder')} />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all" disabled>{t('dashboard.bankRatesComparisonChart.selectLoanTypePlaceholder')}</SelectItem>
-            {availableLoanTypesInProducts.map(loanType => (
+            {availableLoanTypesInProducts.length > 0 ? availableLoanTypesInProducts.map(loanType => (
               <SelectItem key={loanType.id} value={loanType.id}>
                 {t(loanType.nameKey)}
               </SelectItem>
-            ))}
+            )) : <SelectItem value="all" disabled>{t('dashboard.bankRatesComparisonChart.selectLoanTypePlaceholder')}</SelectItem>}
           </SelectContent>
         </Select>
 
@@ -103,7 +112,7 @@ export const BankRatesComparisonChart: FC<BankRatesComparisonChartProps> = ({ fi
                                 if (name === 'interestRate' && typeof value === 'number') {
                                   return `${formatNumber(value, {minimumFractionDigits: 2, maximumFractionDigits: 2})}%`;
                                 }
-                                return value;
+                                return String(value);
                               }}
                               indicator="dot" 
                           />}
@@ -118,7 +127,7 @@ export const BankRatesComparisonChart: FC<BankRatesComparisonChartProps> = ({ fi
             </ResponsiveContainer>
           </ChartContainer>
         ) : (
-           selectedLoanTypeId !== 'all' && <p className="text-sm text-muted-foreground text-center py-4">{t('dashboard.bankRatesComparisonChart.noData')}</p>
+           <p className="text-sm text-muted-foreground text-center py-4">{t('dashboard.bankRatesComparisonChart.noData')}</p>
         )}
       </CardContent>
     </Card>
