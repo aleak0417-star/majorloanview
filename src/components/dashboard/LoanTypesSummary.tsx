@@ -9,12 +9,12 @@ import { Button } from '../ui/button';
 import { useToast } from '@/hooks/use-toast';
 
 const loanData = [
-  { type: "Personal Loan", interest: "10.5% – 16%", tenure: "5 years", amount: "₹10L", features: "No collateral, quick approval" },
-  { type: "Home Loan", interest: "8.3% – 9.8%", tenure: "30 years", amount: "₹1 Cr", features: "Tax benefits on interest" },
-  { type: "Education Loan", interest: "8% – 13%", tenure: "15 years", amount: "₹25L", features: "Moratorium during study period" },
-  { type: "Vehicle Loan", interest: "9% – 12%", tenure: "7 years", amount: "₹20L", features: "New/used vehicles covered" },
-  { type: "Gold Loan", interest: "7% – 10%", tenure: "3 years", amount: "₹5L", features: "Secured by gold ornaments" },
-  { type: "Business Loan", interest: "11% – 18%", tenure: "10 years", amount: "₹50L", features: "For startups or expansion" }
+  { type: "Personal Loan", interest: "10.5% – 16%", tenure: 5, amount: "₹10L", features: "No collateral, quick approval" },
+  { type: "Home Loan", interest: "8.3% – 9.8%", tenure: 30, amount: "₹1 Cr", features: "Tax benefits on interest" },
+  { type: "Education Loan", interest: "8% – 13%", tenure: 15, amount: "₹25L", features: "Moratorium during study period" },
+  { type: "Vehicle Loan", interest: "9% – 12%", tenure: 7, amount: "₹20L", features: "New/used vehicles covered" },
+  { type: "Gold Loan", interest: "7% – 10%", tenure: 3, amount: "₹5L", features: "Secured by gold ornaments" },
+  { type: "Business Loan", interest: "11% – 18%", tenure: 10, amount: "₹50L", features: "For startups or expansion" }
 ];
 
 export const LoanTypesSummary = () => {
@@ -61,7 +61,7 @@ export const LoanTypesSummary = () => {
                             <TableRow key={loan.type}>
                                 <TableCell className="font-medium">{loan.type}</TableCell>
                                 <TableCell>{loan.interest}</TableCell>
-                                <TableCell>{loan.tenure}</TableCell>
+                                <TableCell>{loan.tenure} years</TableCell>
                                 <TableCell>{loan.amount}</TableCell>
                                 <TableCell>{loan.features}</TableCell>
                             </TableRow>
