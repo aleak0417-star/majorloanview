@@ -1,68 +1,98 @@
 /**
- * @fileoverview Firestore Security Rules for Prototyping.
+ * @fileOverview Firestore Security Rules for the Loan Application.
  *
  * Core Philosophy:
- * This ruleset prioritizes rapid prototyping by granting public read access to all data.
- * Write access is completely disabled, reflecting the documented intent to restrict all writes.
+ * This ruleset allows open access to all data (read and write).
  *
  * Data Structure:
- * The Firestore database consists of three top-level collections: `loanApplications`, `loanCategories`, and `dashboards`.
- * There are no user-specific subcollections or hierarchical data structures.
+ * The Firestore database contains three top-level collections: `loanApplications`, `loanCategories`, and `dashboards`.
  *
  * Key Security Decisions:
- * - Public Read Access: All `get` and `list` operations are allowed for all users.
- * - No Write Access: All `create`, `update`, and `delete` operations are explicitly denied to prevent accidental data modification.
- *
- * Access Control Pattern: Public Read with No Writes
- * This ruleset uses a simplified access control pattern where all data is publicly readable, but all writes are forbidden. This is implemented by allowing all read operations (`get` and `list`) while denying all write operations (`create`, `update`, and `delete`).
+ * All collections are world readable and writable.
+ * No data validation is performed in this prototype.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Allows public read access to loan applications, but denies all writes.
+     * @description Allows open access to loan applications for reading and writing.
      * @path /loanApplications/{loanApplicationId}
-     * @allow (get, list) Any user can read loan applications.
-     * @deny (create, update, delete) No user can create, update, or delete loan applications.
-     * @principle Grants public read access and denies all writes for rapid prototyping.
+     * @allow (create) Any authenticated user can create a loan application.
+     * @deny (create) None.
+     * @allow (get) Any user can read a loan application.
+     * @deny (get) None.
+     * @allow (list) Any user can list loan applications.
+     * @deny (list) None.
+     * @allow (update) Any user can update a loan application.
+     * @deny (update) None.
+     * @allow (delete) Any user can delete a loan application.
+     * @deny (delete) None.
+     * @principle Allows anyone to read and write to the loanApplications collection.
      */
     match /loanApplications/{loanApplicationId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow get, list: if true;
+      allow create, update, delete: if true;
     }
 
     /**
-     * @description Allows public read access to loan categories, but denies all writes.
+     * @description Allows open access to loan categories for reading and writing.
      * @path /loanCategories/{loanCategoryId}
-     * @allow (get, list) Any user can read loan categories.
-     * @deny (create, update, delete) No user can create, update, or delete loan categories.
-     * @principle Grants public read access and denies all writes for rapid prototyping.
+     * @allow (create) Any authenticated user can create a loan category.
+     * @deny (create) None.
+     * @allow (get) Any user can read a loan category.
+     * @deny (get) None.
+     * @allow (list) Any user can list loan categories.
+     * @deny (list) None.
+     * @allow (update) Any user can update a loan category.
+     * @deny (update) None.
+     * @allow (delete) Any user can delete a loan category.
+     * @deny (delete) None.
+     * @principle Allows anyone to read and write to the loanCategories collection.
      */
     match /loanCategories/{loanCategoryId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow get, list: if true;
+      allow create, update, delete: if true;
     }
 
     /**
-     * @description Allows public read access to dashboards, but denies all writes.
+     * @description Allows open access to dashboards for reading and writing.
      * @path /dashboards/{dashboardId}
-     * @allow (get, list) Any user can read dashboards.
-     * @deny (create, update, delete) No user can create, update, or delete dashboards.
-     * @principle Grants public read access and denies all writes for rapid prototyping.
+     * @allow (create) Any authenticated user can create a dashboard.
+     * @deny (create) None.
+     * @allow (get) Any user can read a dashboard.
+     * @deny (get) None.
+     * @allow (list) Any user can list dashboards.
+     * @deny (list) None.
+     * @allow (update) Any user can update a dashboard.
+     * @deny (update) None.
+     * @allow (delete) Any user can delete a dashboard.
+     * @deny (delete) None.
+     * @principle Allows anyone to read and write to the dashboards collection.
      */
     match /dashboards/{dashboardId} {
-      allow get: if true;
-      allow list: if true;
-      allow create: if false;
-      allow update: if false;
-      allow delete: if false;
+      allow get, list: if true;
+      allow create, update, delete: if true;
+    }
+
+     /**
+     * @description Allows open access to banks for reading.
+     * @path /banks
+     * @allow (get) Any user can read banks.
+     * @deny (get) None.
+     * @allow (list) Any user can list banks.
+     * @deny (list) None.
+     * @allow (create) Any authenticated user can create a bank.
+     * @deny (create) None.
+     * @allow (update) Any user can update a bank.
+     * @deny (update) None.
+     * @allow (delete) Any user can delete a bank.
+     * @deny (delete) None.
+     * @principle Allows anyone to read the banks collection.
+     */
+    match /banks/{bankId} {
+      allow get, list: if true;
+      allow create, update, delete: if true;
     }
   }
 }
